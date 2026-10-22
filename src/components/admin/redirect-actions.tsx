@@ -83,7 +83,7 @@ export function RedirectActions() {
             id="csv"
             name="csv"
             rows={5}
-            className="mt-1 w-full rounded-md border px-3 py-2 font-mono text-xs"
+            className="mt-1 w-full rounded-md border px-3 py-2 text-xs"
             placeholder={"from,to,status\n/old-page,/new-page,301"}
             required
           />

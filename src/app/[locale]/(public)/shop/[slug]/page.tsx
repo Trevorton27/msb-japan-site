@@ -103,7 +103,7 @@ export default async function ProductDetailPage({
                           : "Digital download"}
                       </span>
                     )}
-                    <p className="text-burgundy-600 font-mono text-sm">
+                    <p className="text-burgundy-600 text-sm">
                       ¥{variant.priceAmount.toLocaleString()}
                     </p>
                     {!variant.digital && (

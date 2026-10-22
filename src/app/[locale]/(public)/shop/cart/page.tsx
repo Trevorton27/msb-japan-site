@@ -64,7 +64,7 @@ export default async function CartPage({
             <span className="text-lg font-semibold text-charcoal-900">
               {locale === "ja" ? "合計" : "Total"}
             </span>
-            <span className="text-xl font-bold font-mono text-charcoal-900">
+            <span className="text-xl font-bold text-charcoal-900">
               ¥{totalAmount.toLocaleString()}
             </span>
           </div>

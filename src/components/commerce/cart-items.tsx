@@ -68,7 +68,7 @@ export function CartItems({ items, locale }: CartItemsProps) {
             <div className="flex-1">
               <p className="font-medium text-charcoal-900">{productName}</p>
               <p className="text-sm text-charcoal-500">{variantName}</p>
-              <p className="text-sm font-mono text-charcoal-700">
+              <p className="text-sm text-charcoal-700">
                 ¥{item.variant.priceAmount.toLocaleString()}
               </p>
             </div>
@@ -89,7 +89,7 @@ export function CartItems({ items, locale }: CartItemsProps) {
                 +
               </button>
             </div>
-            <p className="w-24 text-right font-mono text-sm font-medium">
+            <p className="w-24 text-right text-sm font-medium">
               ¥{(item.variant.priceAmount * item.quantity).toLocaleString()}
             </p>
             <Button

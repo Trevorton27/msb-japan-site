@@ -19,9 +19,13 @@
   --color-mist-300: var(--mist-300);
   --color-navy-700: var(--navy-700);
   --color-navy-800: var(--navy-800);
-  --font-heading: var(--font-sans);
-  --font-brand: var(--font-brand-serif), "Noto Serif JP", serif;
-  --font-sans: var(--font-sans);
+  /* Only two fonts site-wide: Shippori Mincho (headings) and Noto Sans JP
+     (body). Every other font utility resolves to one of these. */
+  --font-heading: var(--font-shippori-mincho), serif;
+  --font-brand: var(--font-shippori-mincho), serif;
+  --font-serif: var(--font-shippori-mincho), serif;
+  --font-sans: var(--font-noto-sans-jp), sans-serif;
+  --font-mono: var(--font-noto-sans-jp), sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -98,7 +102,12 @@ html.fade-pending :where(main h1, main h2)[data-fade-in] {
 }
 
 body {
-  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-synthesis-weight: none;
+}
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-heading);
 }
 
 /* Rich HTML bodies for content migrated from the old site */

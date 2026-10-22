@@ -103,7 +103,7 @@ export default async function AdminOrdersPage({
                   <td className="px-4 py-3 text-gray-600">
                     {order.items.length} {l.items.toLowerCase()}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-right font-mono">
+                  <td className="whitespace-nowrap px-4 py-3 text-right">
                     ¥{order.totalAmount.toLocaleString()}
                   </td>
                   <td className="px-4 py-3">

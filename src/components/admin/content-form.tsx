@@ -109,11 +109,11 @@ export function ContentForm({ initialData, teachers = [] }: ContentFormProps) {
 
         <div>
           <Label htmlFor="bodyJa">Body (JA)</Label>
-          <textarea id="bodyJa" name="bodyJa" rows={10} className="mt-1 w-full rounded-md border px-3 py-2 text-sm font-mono" defaultValue={initialData?.bodyJa} />
+          <textarea id="bodyJa" name="bodyJa" rows={10} className="mt-1 w-full rounded-md border px-3 py-2 text-sm" defaultValue={initialData?.bodyJa} />
         </div>
         <div>
           <Label htmlFor="bodyEn">Body (EN)</Label>
-          <textarea id="bodyEn" name="bodyEn" rows={10} className="mt-1 w-full rounded-md border px-3 py-2 text-sm font-mono" defaultValue={initialData?.bodyEn} />
+          <textarea id="bodyEn" name="bodyEn" rows={10} className="mt-1 w-full rounded-md border px-3 py-2 text-sm" defaultValue={initialData?.bodyEn} />
         </div>
       </fieldset>
 

@@ -112,7 +112,7 @@ export default async function AdminDonationsPage({
                   </td>
                   <td className="px-4 py-3">{donation.donorName ?? "—"}</td>
                   <td className="px-4 py-3">{donation.email}</td>
-                  <td className="px-4 py-3 text-right font-mono whitespace-nowrap">
+                  <td className="px-4 py-3 text-right whitespace-nowrap">
                     ¥{donation.amount.toLocaleString()}
                   </td>
                   <td className="px-4 py-3">

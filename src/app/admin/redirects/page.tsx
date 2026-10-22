@@ -31,8 +31,8 @@ export default async function AdminRedirectsPage() {
           <tbody>
             {redirects.map((r) => (
               <tr key={r.id} className="border-b last:border-0">
-                <td className="px-4 py-3 font-mono text-xs">{r.fromPath}</td>
-                <td className="px-4 py-3 font-mono text-xs">{r.toPath}</td>
+                <td className="px-4 py-3 text-xs">{r.fromPath}</td>
+                <td className="px-4 py-3 text-xs">{r.toPath}</td>
                 <td className="px-4 py-3">{r.statusCode}</td>
                 <td className="px-4 py-3">{r.active ? l.active : l.inactive}</td>
               </tr>

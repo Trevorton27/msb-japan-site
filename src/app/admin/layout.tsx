@@ -7,6 +7,7 @@ import { ThemeToggle } from "@/components/admin/theme-toggle";
 import { AdminAssistant } from "@/components/admin/admin-assistant";
 import { getAdminLocale } from "@/lib/admin-locale";
 import { getLabels } from "@/lib/admin-labels";
+import { fontVariables } from "@/lib/fonts";
 
 export const metadata: Metadata = {
   title: "Admin - MSB Japan",
@@ -24,7 +25,7 @@ export default async function AdminLayout({
   const l = getLabels(locale);
 
   return (
-    <html lang="ja" className="h-full antialiased" suppressHydrationWarning>
+    <html lang="ja" className={`${fontVariables} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

@@ -83,9 +83,9 @@ export default async function AdminOrderDetailPage({
                     <td className="py-2 text-gray-600">
                       {t(locale, item.variant.nameJa, item.variant.nameEn)}
                     </td>
-                    <td className="py-2 text-right font-mono">¥{item.unitPrice.toLocaleString()}</td>
+                    <td className="py-2 text-right">¥{item.unitPrice.toLocaleString()}</td>
                     <td className="py-2 text-right">{item.quantity}</td>
-                    <td className="py-2 text-right font-mono font-medium">
+                    <td className="py-2 text-right font-medium">
                       ¥{(item.unitPrice * item.quantity).toLocaleString()}
                     </td>
                   </tr>
@@ -94,7 +94,7 @@ export default async function AdminOrderDetailPage({
               <tfoot>
                 <tr className="border-t">
                   <td colSpan={4} className="py-2 text-right font-medium">{l.total}</td>
-                  <td className="py-2 text-right font-mono font-bold">
+                  <td className="py-2 text-right font-bold">
                     ¥{order.totalAmount.toLocaleString()}
                   </td>
                 </tr>

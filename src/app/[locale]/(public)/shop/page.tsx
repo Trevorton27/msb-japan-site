@@ -78,7 +78,7 @@ export default async function ShopPage({
                         {description}
                       </CardDescription>
                     )}
-                    <p className="mt-2 font-mono text-sm font-medium text-burgundy-600">
+                    <p className="mt-2 text-sm font-medium text-burgundy-600">
                       {minPrice === maxPrice
                         ? `¥${minPrice.toLocaleString()}`
                         : `¥${minPrice.toLocaleString()} – ¥${maxPrice.toLocaleString()}`}

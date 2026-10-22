@@ -46,7 +46,7 @@ export default async function AdminProductsPage() {
                     <div className="font-medium">{t(locale, product.nameJa, product.nameEn)}</div>
                   </td>
                   <td className="px-4 py-3 text-gray-600">{product.variants.length}</td>
-                  <td className="px-4 py-3 font-mono text-gray-600">
+                  <td className="px-4 py-3 text-gray-600">
                     {minPrice === maxPrice
                       ? `¥${minPrice.toLocaleString()}`
                       : `¥${minPrice.toLocaleString()} – ¥${maxPrice.toLocaleString()}`}

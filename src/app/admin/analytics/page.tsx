@@ -141,7 +141,7 @@ export default async function AdminAnalyticsPage() {
                           key={i}
                           className="flex items-center justify-between text-sm"
                         >
-                          <span className="truncate font-mono text-gray-700 dark:text-gray-300">
+                          <span className="truncate text-gray-700 dark:text-gray-300">
                             {row.path}
                           </span>
                           <div className="ml-2 flex gap-2">
@@ -269,10 +269,10 @@ export default async function AdminAnalyticsPage() {
                     <td className="px-4 py-2">
                       <Badge variant="outline">{log.action}</Badge>
                     </td>
-                    <td className="px-4 py-2 font-mono text-gray-600 dark:text-gray-400">
+                    <td className="px-4 py-2 text-gray-600 dark:text-gray-400">
                       {log.entity}
                     </td>
-                    <td className="px-4 py-2 font-mono text-xs text-gray-400">
+                    <td className="px-4 py-2 text-xs text-gray-400">
                       {log.entityId ?? "—"}
                     </td>
                   </tr>

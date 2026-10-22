@@ -199,7 +199,7 @@ export function MemberResourceForm({ initialData }: { initialData?: InitialData 
           name="contentJa"
           defaultValue={initialData?.contentJa}
           rows={8}
-          className="mt-4 w-full rounded-md border px-3 py-2 text-sm font-mono"
+          className="mt-4 w-full rounded-md border px-3 py-2 text-sm"
           placeholder="HTML or plain text content (Japanese)"
         />
       </fieldset>
@@ -210,7 +210,7 @@ export function MemberResourceForm({ initialData }: { initialData?: InitialData 
           name="contentEn"
           defaultValue={initialData?.contentEn}
           rows={8}
-          className="mt-4 w-full rounded-md border px-3 py-2 text-sm font-mono"
+          className="mt-4 w-full rounded-md border px-3 py-2 text-sm"
           placeholder="HTML or plain text content (English)"
         />
       </fieldset>

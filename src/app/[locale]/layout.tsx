@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
-import { Noto_Serif_JP } from "next/font/google";
 import { notFound } from "next/navigation";
 import { isValidLocale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { FadeIn } from "@/components/public/fade-in";
-
-const brandSerif = Noto_Serif_JP({
-  subsets: ["latin"],
-  weight: ["300", "400"],
-  variable: "--font-brand-serif",
-  display: "swap",
-});
+import { fontVariables } from "@/lib/fonts";
 
 // Hides images and section headings until FadeIn reveals them. Added before
 // first paint so nothing flashes; removed again if FadeIn never starts.
@@ -84,7 +77,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${brandSerif.variable} h-full antialiased`}
+      className={`${fontVariables} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
