@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { splitListItem } from "@/lib/content/list-item";
+import { PageHeading } from "@/components/public/editorial";
 
 export type LineageBlock =
   | { kind: "paragraph"; text: string }
@@ -18,14 +19,14 @@ export function LineageArticle({
   backLabel: string;
 }) {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-      <h1 className="text-charcoal-900 text-3xl font-bold">{title}</h1>
-      <div className="mt-8 space-y-5">
+    <article className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <PageHeading>{title}</PageHeading>
+      <div className="mt-10 space-y-6">
         {blocks.map((block, idx) => {
           switch (block.kind) {
             case "paragraph":
               return (
-                <p key={idx} className="text-charcoal-600 leading-relaxed">
+                <p key={idx} className="text-charcoal-600 leading-loose">
                   {block.text}
                 </p>
               );
@@ -33,7 +34,7 @@ export function LineageArticle({
               return (
                 <ul
                   key={idx}
-                  className="border-burgundy-500 space-y-3 border-l-2 pl-5"
+                  className="border-rust-400 space-y-3 border-l-2 pl-6"
                 >
                   {block.items.map((item) => {
                     const { label, sep, text } = splitListItem(item);
@@ -42,7 +43,7 @@ export function LineageArticle({
                         key={item}
                         className="text-charcoal-600 leading-relaxed"
                       >
-                        <span className="text-charcoal-900 font-semibold">
+                        <span className="text-charcoal-900">
                           {label}
                         </span>
                         {sep}
@@ -56,7 +57,7 @@ export function LineageArticle({
               return (
                 <p
                   key={idx}
-                  className="border-charcoal-200 text-charcoal-500 border-t pt-5 text-sm italic"
+                  className="border-charcoal-200 text-charcoal-500 border-t pt-6 text-sm"
                 >
                   {block.text}
                 </p>
@@ -66,7 +67,7 @@ export function LineageArticle({
       </div>
       <Link
         href={backHref}
-        className="text-burgundy-600 hover:text-burgundy-700 mt-12 inline-block text-sm font-semibold transition-colors"
+        className="text-burgundy-500 hover:text-burgundy-700 mt-14 inline-block text-sm tracking-wide underline-offset-4 transition-colors hover:underline"
       >
         ← {backLabel}
       </Link>

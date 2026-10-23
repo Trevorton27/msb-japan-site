@@ -45,7 +45,7 @@ export default async function MemberSanghaPage({
             {announcements.map((a) => (
               <li
                 key={a.id}
-                className={`rounded-lg border bg-white p-5 ${
+                className={`border-t pt-6 ${
                   a.pinned ? "border-saffron-500/40" : "border-charcoal-200"
                 }`}
               >
@@ -67,7 +67,7 @@ export default async function MemberSanghaPage({
             ))}
           </ul>
         ) : (
-          <div className="rounded-lg border border-charcoal-200 bg-white p-12 text-center">
+          <div className="border-l-2 border-gold-500 py-1 pl-6">
             <p className="text-charcoal-400">{s.noAnnouncements}</p>
           </div>
         )}

@@ -63,7 +63,7 @@ export default async function ProductDetailPage({
           <img
             src={product.imageUrl}
             alt={name}
-            className="w-full rounded-lg object-cover"
+            className="w-full object-cover"
           />
         )}
 
@@ -90,14 +90,14 @@ export default async function ProductDetailPage({
               return (
                 <div
                   key={variant.id}
-                  className="flex items-center justify-between rounded-lg border p-4"
+                  className="flex items-center justify-between border-b border-charcoal-200 py-4"
                 >
                   <div>
                     <p className="text-charcoal-900 font-medium">
                       {variantName}
                     </p>
                     {variant.digital && (
-                      <span className="bg-saffron-500/15 text-saffron-600 mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap">
+                      <span className="text-gold-700 mt-1 inline-block text-xs tracking-wide whitespace-nowrap">
                         {locale === "ja"
                           ? "デジタル（ダウンロード）"
                           : "Digital download"}

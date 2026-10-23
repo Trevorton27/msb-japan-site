@@ -3,7 +3,7 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { isValidLocale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
-import { Badge } from "@/components/ui/badge";
+import { EntryList, EntryRow, MetaList, NoteBlock, PageHeading } from "@/components/public/editorial";
 import { getPublishedVideos } from "@/server/queries/videos";
 
 export async function generateMetadata({
@@ -62,21 +62,22 @@ export default async function VideosPage({
   const labels = categoryLabels[locale] ?? categoryLabels.en ?? {};
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold text-charcoal-900">
+    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <PageHeading lead={dict.resources.videoArchiveIntro}>
         {dict.common.videoAudioArchive}
-      </h1>
-      <p className="mt-2 text-charcoal-600">{dict.resources.videoArchiveIntro}</p>
+      </PageHeading>
 
       {isPlaceholder && (
-        <p className="mt-8 rounded-md border border-dashed border-charcoal-300 bg-charcoal-50 px-4 py-2 text-sm text-charcoal-500">
-          {locale === "ja"
-            ? "表示イメージ用のサンプルです。動画を公開すると置き換わります。"
-            : "Sample layout preview. These will be replaced once videos are published."}
-        </p>
+        <NoteBlock className="mt-10">
+          <p className="text-sm text-charcoal-500">
+            {locale === "ja"
+              ? "表示イメージ用のサンプルです。動画を公開すると置き換わります。"
+              : "Sample layout preview. These will be replaced once videos are published."}
+          </p>
+        </NoteBlock>
       )}
 
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <EntryList className="mt-12">
         {videos.map((video) => {
           const title = locale === "en" && video.titleEn ? video.titleEn : video.titleJa;
           const description =
@@ -90,61 +91,25 @@ export default async function VideosPage({
               ? `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`
               : null);
 
-          const Card = isPlaceholder ? "div" : "a";
-          const linkProps = isPlaceholder
-            ? {}
-            : { href: video.youtubeUrl, target: "_blank", rel: "noopener noreferrer" };
-
           return (
-            <Card
+            <EntryRow
               key={video.id}
-              {...linkProps}
-              className="group overflow-hidden rounded-lg border border-charcoal-200 bg-white shadow-sm transition-shadow hover:shadow-md"
-            >
-              {/* Thumbnail */}
-              <div className="relative aspect-video bg-charcoal-100">
-                {thumbnail && (
-                  <img
-                    src={thumbnail}
-                    alt={title}
-                    className="h-full w-full object-cover"
-                  />
-                )}
-                {/* Play button overlay */}
-                <div className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity group-hover:opacity-100">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 shadow-lg">
-                    <svg
-                      className="ml-1 h-6 w-6 text-charcoal-900"
-                      fill="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </div>
+              href={isPlaceholder ? undefined : video.youtubeUrl}
+              external
+              title={title}
+              media={
+                <div className="aspect-video bg-charcoal-200">
+                  {thumbnail && (
+                    <img src={thumbnail} alt={title} className="h-full w-full object-cover" />
+                  )}
                 </div>
-                {/* Category badge */}
-                <div className="absolute left-2 top-2">
-                  <Badge variant="secondary" className="bg-white/90 text-xs">
-                    {labels[video.category] ?? video.category}
-                  </Badge>
-                </div>
-              </div>
-
-              {/* Content */}
-              <div className="p-4">
-                <h3 className="font-semibold text-charcoal-900 line-clamp-2">
-                  {title}
-                </h3>
-                {description && (
-                  <p className="mt-1 text-sm text-charcoal-500 line-clamp-2">
-                    {description}
-                  </p>
-                )}
-              </div>
-            </Card>
+              }
+              meta={<MetaList items={[labels[video.category] ?? video.category]} />}
+              description={description && <span className="line-clamp-2">{description}</span>}
+            />
           );
         })}
-      </div>
+      </EntryList>
     </div>
   );
 }

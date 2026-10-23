@@ -60,7 +60,7 @@ export default async function BookDetailPage({
             <img
               src={book.imageUrl}
               alt={title}
-              className="w-full max-w-xs rounded-sm shadow-lg"
+              className="w-full max-w-xs"
             />
           </div>
         )}

@@ -44,7 +44,7 @@ export default async function MemberResourceDetailPage({
         ← {s.title}
       </Link>
 
-      <div className="rounded-lg border border-charcoal-200 bg-white p-6 sm:p-8">
+      <div className="border-t border-charcoal-200 pt-8">
         <div className="mb-2">
           <span className="text-xs font-medium text-charcoal-400">
             {typeLabels[resource.resourceType] ?? resource.resourceType}

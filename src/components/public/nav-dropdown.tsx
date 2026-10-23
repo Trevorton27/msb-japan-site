@@ -90,7 +90,7 @@ export function NavDropdown({
       {open && (
         <div className="absolute top-full left-0 z-50 pt-1">
           <div
-            className={`border-charcoal-200 rounded-md border bg-ivory-50 py-1 whitespace-nowrap shadow-lg ${hasGroups ? "min-w-[220px]" : "min-w-[180px]"}`}
+            className={`border-charcoal-200 rounded-sm border bg-ivory-50 py-1 whitespace-nowrap shadow-sm ${hasGroups ? "min-w-[220px]" : "min-w-[180px]"}`}
           >
             {items.map((item, idx) => {
               const isGroup = item.children && item.children.length > 0;

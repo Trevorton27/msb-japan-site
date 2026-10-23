@@ -33,7 +33,7 @@ export function BookSlider({
           className="group shrink-0 w-44 sm:w-52"
           style={{ scrollSnapAlign: "start" }}
         >
-          <div className="overflow-hidden rounded-sm bg-charcoal-200 shadow-md transition-shadow group-hover:shadow-lg">
+          <div className="overflow-hidden bg-charcoal-200">
             {book.imageUrl ? (
               <img
                 src={book.imageUrl}

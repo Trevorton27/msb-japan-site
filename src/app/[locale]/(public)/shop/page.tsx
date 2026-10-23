@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { isValidLocale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
 import { getPublishedProducts } from "@/server/queries/products";
-import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { EntryList, EntryRow, PageHeading } from "@/components/public/editorial";
 
 export async function generateMetadata({
   params,
@@ -35,19 +34,17 @@ export default async function ShopPage({
   const products = await getPublishedProducts();
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold text-charcoal-900">
-        {dict.common?.shop}
-      </h1>
+    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <PageHeading>{dict.common?.shop}</PageHeading>
 
       {products.length === 0 ? (
-        <p className="mt-8 text-charcoal-500">
+        <p className="mt-10 text-charcoal-500">
           {locale === "ja"
             ? "現在販売中の商品はありません。"
             : "No products available at this time."}
         </p>
       ) : (
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <EntryList className="mt-12">
           {products.map((product) => {
             const slug =
               locale === "en" && product.slugEn ? product.slugEn : product.slugJa;
@@ -62,33 +59,30 @@ export default async function ShopPage({
             const maxPrice = Math.max(...prices);
 
             return (
-              <Link key={product.id} href={`/${locale}/shop/${slug}`}>
-                <Card className="h-full transition-shadow hover:shadow-md">
-                  {product.imageUrl && (
+              <EntryRow
+                key={product.id}
+                href={`/${locale}/shop/${slug}`}
+                title={name}
+                media={
+                  product.imageUrl && (
                     <img
                       src={product.imageUrl}
                       alt={name}
-                      className="h-48 w-full rounded-t-lg object-cover"
+                      className="aspect-[4/3] w-full object-cover"
                     />
-                  )}
-                  <CardHeader>
-                    <CardTitle className="text-lg">{name}</CardTitle>
-                    {description && (
-                      <CardDescription className="line-clamp-2">
-                        {description}
-                      </CardDescription>
-                    )}
-                    <p className="mt-2 text-sm font-medium text-burgundy-600">
-                      {minPrice === maxPrice
-                        ? `¥${minPrice.toLocaleString()}`
-                        : `¥${minPrice.toLocaleString()} – ¥${maxPrice.toLocaleString()}`}
-                    </p>
-                  </CardHeader>
-                </Card>
-              </Link>
+                  )
+                }
+                description={description && <span className="line-clamp-2">{description}</span>}
+              >
+                <p className="mt-3 text-sm text-burgundy-500">
+                  {minPrice === maxPrice
+                    ? `¥${minPrice.toLocaleString()}`
+                    : `¥${minPrice.toLocaleString()} – ¥${maxPrice.toLocaleString()}`}
+                </p>
+              </EntryRow>
             );
           })}
-        </div>
+        </EntryList>
       )}
     </div>
   );

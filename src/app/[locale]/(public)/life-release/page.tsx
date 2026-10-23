@@ -4,6 +4,7 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { isValidLocale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
+import { PageHeading, ctaButton } from "@/components/public/editorial";
 
 export async function generateMetadata({
   params,
@@ -29,49 +30,44 @@ export default async function LifeReleasePage({
   const dict = await getDictionary(locale as Locale);
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold text-charcoal-900">
-        {dict.lifeRelease?.title}
-      </h1>
-      <p className="mt-4 text-charcoal-600 leading-relaxed">
-        {dict.lifeRelease?.description}
-      </p>
+    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <PageHeading lead={dict.lifeRelease?.description}>{dict.lifeRelease?.title}</PageHeading>
       <Link
         href={`/${locale}/programs#compassionate-activity`}
-        className="mt-4 inline-block text-sm font-semibold text-burgundy-600 transition-colors hover:text-burgundy-700"
+        className="mt-6 inline-block text-sm tracking-wide text-burgundy-500 underline-offset-4 hover:underline"
       >
         {dict.common.programs} › {dict.common.compassionateActivity}
       </Link>
 
-      <div className="mt-12 rounded-lg border border-charcoal-200 bg-ivory-50 p-6">
-        <h2 className="text-xl font-semibold text-charcoal-900">
+      <div className="mt-14 border-t border-charcoal-200 pt-12">
+        <h2 className="text-xl font-semibold tracking-heading text-charcoal-900 sm:text-2xl">
           {dict.lifeRelease?.whatIsTitle}
         </h2>
-        <p className="mt-2 text-charcoal-600 leading-relaxed">
+        <p className="mt-4 leading-loose text-charcoal-600">
           {dict.lifeRelease?.whatIsDesc}
         </p>
       </div>
 
-      <div className="mt-8 rounded-lg border border-charcoal-200 bg-ivory-50 p-6">
-        <h2 className="text-xl font-semibold text-charcoal-900">
+      <div className="mt-14 border-t border-charcoal-200 pt-12">
+        <h2 className="text-xl font-semibold tracking-heading text-charcoal-900 sm:text-2xl">
           {dict.lifeRelease?.howToParticipate}
         </h2>
-        <p className="mt-2 text-charcoal-600 leading-relaxed">
+        <p className="mt-4 leading-loose text-charcoal-600">
           {dict.lifeRelease?.participateDesc}
         </p>
         <Link
           href={`/${locale}/donate`}
-          className="mt-4 inline-block rounded-md bg-burgundy-500 px-6 py-2 text-sm font-medium text-white transition-colors hover:bg-burgundy-600"
+          className={`mt-6 ${ctaButton}`}
         >
           {dict.common?.donate}
         </Link>
       </div>
 
-      <div className="mt-8">
-        <h2 className="text-xl font-semibold text-charcoal-900">
+      <div className="mt-14 border-t border-charcoal-200 pt-12">
+        <h2 className="text-xl font-semibold tracking-heading text-charcoal-900 sm:text-2xl">
           {dict.lifeRelease?.upcomingTitle}
         </h2>
-        <div className="mt-4 rounded-lg border border-charcoal-200 bg-ivory-50 p-6 text-center">
+        <div className="mt-6 border-l-2 border-gold-500 py-1 pl-6">
           <p className="text-charcoal-600">
             {dict.lifeRelease?.noCeremonies}
           </p>

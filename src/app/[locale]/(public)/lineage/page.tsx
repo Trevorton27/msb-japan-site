@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { isValidLocale } from "@/lib/i18n/config";
+import { IconNavList, PageHeading, PullQuote, SectionHeading } from "@/components/public/editorial";
+import {
+  BellIcon,
+  DharmaWheelIcon,
+  MeditatorIcon,
+  PechaIcon,
+  StupaIcon,
+} from "@/components/public/line-icons";
 
 type LineageLanding = {
   intro: { kind: "quote" | "heading"; text: string };
@@ -58,42 +65,27 @@ export default async function LineagePage({
   const t = content[locale];
 
   const pages = [
-    { label: c.teachers, href: `/${locale}/teachers` },
-    { label: c.whatIsBuddhism, href: `/${locale}/lineage/buddhism` },
-    { label: c.tibetanBuddhism, href: `/${locale}/lineage/tibetan-buddhism` },
-    { label: c.nyingma, href: `/${locale}/lineage/nyingma` },
-    { label: c.longchenNyingtik, href: `/${locale}/lineage/longchen-nyingtik` },
+    { title: c.teachers, href: `/${locale}/teachers`, icon: <MeditatorIcon /> },
+    { title: c.whatIsBuddhism, href: `/${locale}/lineage/buddhism`, icon: <DharmaWheelIcon /> },
+    { title: c.tibetanBuddhism, href: `/${locale}/lineage/tibetan-buddhism`, icon: <StupaIcon /> },
+    { title: c.nyingma, href: `/${locale}/lineage/nyingma`, icon: <BellIcon /> },
+    { title: c.longchenNyingtik, href: `/${locale}/lineage/longchen-nyingtik`, icon: <PechaIcon /> },
   ];
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-      <h1 className="text-charcoal-900 text-3xl font-bold">{c.lineage}</h1>
+    <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <PageHeading>{c.lineage}</PageHeading>
       {t.intro.kind === "quote" ? (
-        <blockquote className="border-burgundy-500 text-charcoal-700 mt-8 border-l-4 pl-6 text-xl leading-relaxed italic">
-          {t.intro.text}
-        </blockquote>
+        <PullQuote className="mt-10 text-xl">{t.intro.text}</PullQuote>
       ) : (
-        <h2 className="text-charcoal-800 mt-8 text-2xl font-semibold">
-          {t.intro.text}
-        </h2>
+        <SectionHeading className="mt-10">{t.intro.text}</SectionHeading>
       )}
       {t.paragraphs.map((p) => (
-        <p key={p} className="text-charcoal-600 mt-6 leading-relaxed">
+        <p key={p} className="mt-8 leading-loose text-charcoal-600">
           {p}
         </p>
       ))}
-      <ul className="border-charcoal-200 mt-10 space-y-3 border-t pt-8">
-        {pages.map((p) => (
-          <li key={p.href}>
-            <Link
-              href={p.href}
-              className="text-burgundy-600 hover:text-burgundy-700 text-lg transition-colors"
-            >
-              {p.label} ›
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <IconNavList items={pages} className="mt-12 border-t border-charcoal-200" />
     </div>
   );
 }

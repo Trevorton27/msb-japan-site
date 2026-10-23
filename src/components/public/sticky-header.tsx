@@ -35,7 +35,7 @@ export function StickyHeader({
       <div ref={sentinelRef} aria-hidden="true" className="h-px" />
       <header
         data-collapsed={collapsed || undefined}
-        className="group/header border-charcoal-200 sticky top-0 z-40 border-b bg-[#ede9dc]/95 shadow-none backdrop-blur-sm transition-shadow data-collapsed:shadow-md"
+        className="group/header border-charcoal-200 sticky top-0 z-40 border-b bg-[#ede9dc]/95 backdrop-blur-sm"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">{children}</div>
         <div

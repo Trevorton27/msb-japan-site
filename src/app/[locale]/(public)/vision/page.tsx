@@ -154,7 +154,7 @@ export default async function VisionPage({
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
       {/* Hero image */}
-      <div className="relative mb-8 aspect-[3/2] overflow-hidden rounded-lg">
+      <div className="relative mb-10 aspect-[3/2] overflow-hidden">
         <Image
           src="/images/legacy/113185928.webp"
           alt=""
@@ -167,11 +167,11 @@ export default async function VisionPage({
       {/* Vision */}
       <h1
         id="vision"
-        className="text-charcoal-900 scroll-mt-4 text-center text-4xl font-bold tracking-tight"
+        className="text-charcoal-900 scroll-mt-20 text-center text-4xl font-medium tracking-heading"
       >
         {t.vision.title}
       </h1>
-      <blockquote className="border-burgundy-500 text-charcoal-700 mt-8 border-l-4 pl-6 text-xl leading-relaxed italic">
+      <blockquote className="border-rust-400 text-charcoal-700 mt-10 border-l-2 pl-6 text-xl leading-loose">
         {t.vision.quote}
       </blockquote>
       {t.vision.paragraphs.map((p) => (
@@ -183,9 +183,9 @@ export default async function VisionPage({
       {/* Vision for Japan */}
       <section
         id="japan"
-        className="border-charcoal-200 mt-16 scroll-mt-4 border-t pt-12"
+        className="border-charcoal-200 mt-16 scroll-mt-20 border-t pt-12"
       >
-        <div className="relative mb-8 aspect-[3/2] overflow-hidden rounded-lg">
+        <div className="relative mb-10 aspect-[3/2] overflow-hidden">
           <Image
             src="/images/legacy/113185931.webp"
             alt=""
@@ -219,7 +219,7 @@ export default async function VisionPage({
         ))}
 
         {t.japan.source && (
-          <p className="text-charcoal-400 mt-6 text-sm italic">
+          <p className="text-charcoal-500 mt-6 text-sm">
             {t.japan.source}
           </p>
         )}
@@ -228,9 +228,9 @@ export default async function VisionPage({
       {/* Sangha */}
       <section
         id="sangha"
-        className="border-charcoal-200 mt-16 scroll-mt-4 border-t pt-12"
+        className="border-charcoal-200 mt-16 scroll-mt-20 border-t pt-12"
       >
-        <div className="relative mb-8 aspect-[3/2] overflow-hidden rounded-lg">
+        <div className="relative mb-10 aspect-[3/2] overflow-hidden">
           <Image
             src="/images/legacy/monksResting.png"
             alt=""

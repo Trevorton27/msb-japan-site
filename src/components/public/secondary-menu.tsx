@@ -98,7 +98,7 @@ export function SecondaryMenuHamburger({
         <MenuIcon className="h-5 w-5" aria-hidden="true" />
       </button>
       {open && (
-        <div className="absolute top-full right-0 z-50 mt-1 min-w-[200px] rounded-md border border-charcoal-200 bg-[#ede9dc] py-1 shadow-lg">
+        <div className="absolute top-full right-0 z-50 mt-1 min-w-[200px] rounded-sm border border-charcoal-200 bg-[#ede9dc] py-1 shadow-sm">
           <LanguageSwitcher
             locale={locale}
             className={dropdownItem}

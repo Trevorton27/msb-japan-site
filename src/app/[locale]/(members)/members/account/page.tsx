@@ -48,7 +48,7 @@ export default async function MemberAccountPage({
       <h1 className="mb-8 text-2xl font-semibold text-charcoal-900">{a.title}</h1>
 
       {/* Profile */}
-      <section className="mb-6 rounded-lg border border-charcoal-200 bg-white p-5">
+      <section className="mb-10 border-t border-charcoal-200 pt-6">
         <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-charcoal-500">
           {a.profile}
         </h2>
@@ -65,7 +65,7 @@ export default async function MemberAccountPage({
       </section>
 
       {/* Membership status */}
-      <section className="mb-6 rounded-lg border border-charcoal-200 bg-white p-5">
+      <section className="mb-10 border-t border-charcoal-200 pt-6">
         <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-charcoal-500">
           {a.membership}
         </h2>
@@ -127,7 +127,7 @@ export default async function MemberAccountPage({
       </section>
 
       {/* Event registrations */}
-      <section className="rounded-lg border border-charcoal-200 bg-white p-5">
+      <section className="border-t border-charcoal-200 pt-6">
         <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-charcoal-500">
           {a.registrations}
         </h2>

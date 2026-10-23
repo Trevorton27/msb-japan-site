@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { isValidLocale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
 import { getEventBySlug } from "@/server/queries/events";
-import { Badge } from "@/components/ui/badge";
+import { MetaList } from "@/components/public/editorial";
 import { Separator } from "@/components/ui/separator";
 import { RegistrationForm } from "@/components/public/registration-form";
 
@@ -94,21 +94,16 @@ export default async function EventDetailPage({
 
       <h1 className="text-charcoal-900 mt-4 text-3xl font-bold">{title}</h1>
 
-      <div className="mt-3 flex flex-wrap gap-2">
-        <Badge variant="secondary">
-          {modeLabels[event.mode] ?? event.mode}
-        </Badge>
-        {event.beginnerFriendly && (
-          <Badge className="bg-saffron-500 text-white">
-            {dict.events?.beginnerFriendly}
-          </Badge>
-        )}
-        <Badge variant="outline">
-          {event.priceType === "FIXED" && event.priceAmount
+      <MetaList
+        className="mt-4"
+        items={[
+          modeLabels[event.mode] ?? event.mode,
+          event.beginnerFriendly && dict.events?.beginnerFriendly,
+          event.priceType === "FIXED" && event.priceAmount
             ? `¥${event.priceAmount.toLocaleString()}`
-            : (priceLabels[event.priceType] ?? event.priceType)}
-        </Badge>
-      </div>
+            : (priceLabels[event.priceType] ?? event.priceType),
+        ]}
+      />
 
       <Separator className="my-6" />
 
@@ -216,7 +211,7 @@ export default async function EventDetailPage({
         ) : (
           <>
             {isFull && (
-              <p className="border-saffron-500/40 bg-ivory-100 text-charcoal-600 mb-4 rounded-md border px-4 py-3 text-sm">
+              <p className="border-gold-500 text-charcoal-600 mb-6 border-l-2 py-1 pl-4 text-sm">
                 {dict.events?.waitlistNotice ??
                   "This event is full. New registrations will be added to the waitlist."}
               </p>

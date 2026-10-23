@@ -94,7 +94,7 @@ export function MemberEventsClient({
 
   if (events.length === 0) {
     return (
-      <div className="rounded-lg border border-charcoal-200 bg-white p-12 text-center">
+      <div className="border-l-2 border-gold-500 py-1 pl-6">
         <p className="text-charcoal-400">{dict.noEvents}</p>
       </div>
     );
@@ -115,7 +115,7 @@ export function MemberEventsClient({
             : null;
 
           return (
-            <li key={event.id} className="rounded-lg border border-charcoal-200 bg-white p-5">
+            <li key={event.id} className="border-t border-charcoal-200 pt-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex-1">
                   <div className="mb-1 flex flex-wrap items-center gap-2">

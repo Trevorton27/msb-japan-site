@@ -58,7 +58,7 @@ export default async function MemberDashboardPage({
 
       <div className="grid gap-6 md:grid-cols-2">
         {/* Next Event */}
-        <div className="rounded-lg border border-charcoal-200 bg-white p-5">
+        <div className="border-t border-charcoal-200 pt-6">
           <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-charcoal-500">
             {d.nextEvent}
           </h2>
@@ -104,7 +104,7 @@ export default async function MemberDashboardPage({
         </div>
 
         {/* Featured Study */}
-        <div className="rounded-lg border border-charcoal-200 bg-white p-5">
+        <div className="border-t border-charcoal-200 pt-6">
           <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-charcoal-500">
             {d.featuredStudy}
           </h2>
@@ -131,7 +131,7 @@ export default async function MemberDashboardPage({
         </div>
 
         {/* Announcements */}
-        <div className="rounded-lg border border-charcoal-200 bg-white p-5">
+        <div className="border-t border-charcoal-200 pt-6">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-charcoal-500">
               {d.announcements}
@@ -164,7 +164,7 @@ export default async function MemberDashboardPage({
         </div>
 
         {/* Upcoming Events */}
-        <div className="rounded-lg border border-charcoal-200 bg-white p-5">
+        <div className="border-t border-charcoal-200 pt-6">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-charcoal-500">
               {d.upcomingEvents}
@@ -194,7 +194,7 @@ export default async function MemberDashboardPage({
         </div>
 
         {/* Recent Resources */}
-        <div className="rounded-lg border border-charcoal-200 bg-white p-5 md:col-span-2">
+        <div className="border-t border-charcoal-200 pt-6 md:col-span-2">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-charcoal-500">
               {d.recentResources}
@@ -209,7 +209,7 @@ export default async function MemberDashboardPage({
                 <li key={r.id}>
                   <Link
                     href={`/${locale}/members/study/${locale === "en" ? (r.slugEn ?? r.slugJa) : r.slugJa}`}
-                    className="block rounded-md border border-charcoal-100 p-3 text-sm hover:border-burgundy-500/30 hover:bg-ivory-100 transition-colors"
+                    className="block border-b border-charcoal-200 py-3 text-sm transition-colors hover:text-burgundy-500"
                   >
                     <p className="font-medium text-charcoal-900 line-clamp-1">
                       {t(locale as Locale, r.titleJa, r.titleEn)}

@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { isValidLocale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
-import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { IconNavList, PageHeading } from "@/components/public/editorial";
+import {
+  LampIcon,
+  LotusIcon,
+  MountainsIcon,
+  SanghaIcon,
+  ScrollIcon,
+  TempleIcon,
+} from "@/components/public/line-icons";
 
 export async function generateMetadata({
   params,
@@ -32,43 +39,38 @@ export default async function AboutPage({
   const a = dict.about;
 
   const sections = [
-    { title: c.vision, lead: [a.visionLead], href: `/${locale}/vision#vision` },
-    { title: c.visionForJapan, lead: [a.visionForJapanLead], href: `/${locale}/vision#japan` },
-    { title: c.sangha, lead: [a.sanghaLead], href: `/${locale}/vision#sangha` },
+    { title: c.vision, description: [a.visionLead], href: `/${locale}/vision#vision`, icon: <LotusIcon /> },
+    {
+      title: c.visionForJapan,
+      description: [a.visionForJapanLead],
+      href: `/${locale}/vision#japan`,
+      icon: <MountainsIcon />,
+    },
+    { title: c.sangha, description: [a.sanghaLead], href: `/${locale}/vision#sangha`, icon: <SanghaIcon /> },
     {
       title: c.ourCenters,
-      lead: [...a.centersList, a.centersReference],
+      description: [...a.centersList, a.centersReference],
       href: `/${locale}/centres`,
+      icon: <TempleIcon />,
     },
-    { title: c.supportAndDonations, lead: [a.supportText], href: `/${locale}/donate` },
+    {
+      title: c.supportAndDonations,
+      description: [a.supportText],
+      href: `/${locale}/donate`,
+      icon: <LampIcon />,
+    },
     {
       title: c.organizationOverview,
-      lead: [a.organizationLead],
+      description: [a.organizationLead],
       href: `/${locale}/organization-info`,
+      icon: <ScrollIcon />,
     },
   ];
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold text-charcoal-900">{a.title}</h1>
-
-      <div className="mt-12 grid gap-6 sm:grid-cols-2">
-        {sections.map((section) => (
-          <Link key={section.href} href={section.href} className="group">
-            <Card className="h-full transition-shadow group-hover:shadow-md">
-              <CardHeader>
-                <CardTitle className="text-burgundy-500">{section.title}</CardTitle>
-                {section.lead.map((line) => (
-                  <CardDescription key={line}>{line}</CardDescription>
-                ))}
-                <p className="mt-2 text-xs font-semibold text-burgundy-600">
-                  {c.learnMore} ›
-                </p>
-              </CardHeader>
-            </Card>
-          </Link>
-        ))}
-      </div>
+    <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <PageHeading>{a.title}</PageHeading>
+      <IconNavList items={sections} className="mt-10" />
     </div>
   );
 }

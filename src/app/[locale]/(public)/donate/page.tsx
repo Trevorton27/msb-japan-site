@@ -28,70 +28,21 @@ export default async function DonatePage({
   if (!isValidLocale(locale)) notFound();
   const dict = await getDictionary(locale as Locale);
 
-  const donateDict =
-    locale === "ja"
-      ? {
-          amount: "金額",
-          customAmount: "その他の金額",
-          oneTime: "一回のみ",
-          monthly: "毎月",
-          name: "お名前",
-          nameOptional: "任意",
-          email: "メールアドレス",
-          message: "メッセージ",
-          messageOptional: "任意",
-          donate: "寄付する",
-          processing: "処理中...",
-          error: "エラーが発生しました。もう一度お試しください。",
-          designation: dict.donate?.designation ?? "お志の指定",
-          designationGeneral: dict.donate?.designationGeneral ?? "一般寄付",
-          designationLifeRelease:
-            dict.donate?.designationLifeRelease ?? "放生会（1口2,000円から）",
-          designationDrupcho:
-            dict.donate?.designationDrupcho ??
-            "ドゥプチュ供養（1口2,000円から）",
-          prayerRequest: dict.donate?.prayerRequest ?? "祈願文",
-          prayerRequestHint:
-            dict.donate?.prayerRequestHint ??
-            "具体的な内容と共にご自分のお名前を添えてください。",
-        }
-      : {
-          amount: "Amount",
-          customAmount: "Custom Amount",
-          oneTime: "One-time",
-          monthly: "Monthly",
-          name: "Name",
-          nameOptional: "optional",
-          email: "Email",
-          message: "Message",
-          messageOptional: "optional",
-          donate: "Donate",
-          processing: "Processing...",
-          error: "An error occurred. Please try again.",
-          designation: dict.donate?.designation ?? "Designation",
-          designationGeneral: dict.donate?.designationGeneral ?? "General fund",
-          designationLifeRelease:
-            dict.donate?.designationLifeRelease ??
-            "Life-release ceremony (from ¥2,000 per unit)",
-          designationDrupcho:
-            dict.donate?.designationDrupcho ??
-            "Drupchö sponsorship (from ¥2,000 per unit)",
-          prayerRequest: dict.donate?.prayerRequest ?? "Prayer Request",
-          prayerRequestHint:
-            dict.donate?.prayerRequestHint ??
-            "Please include specific wishes and your name.",
-        };
+  const d = dict.donate;
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="mb-10 text-center">
-        <h1 className="text-charcoal-900 text-3xl font-bold">
-          {dict.donate.title}
-        </h1>
-        <p className="text-charcoal-600 mt-4">{dict.donate.description}</p>
-      </div>
+    <div className="bg-ivory-50 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div className="mx-auto max-w-2xl">
+        <div className="mb-10 text-center">
+          <span aria-hidden className="mx-auto mb-6 block h-px w-12 bg-gold-500" />
+          <h1 className="text-3xl font-semibold tracking-heading-wide text-navy-800 sm:text-4xl">
+            {d.title}
+          </h1>
+          <p className="mx-auto mt-5 max-w-md leading-loose text-charcoal-600">{d.description}</p>
+        </div>
 
-      <DonationForm locale={locale} dict={donateDict} />
+        <DonationForm locale={locale} dict={d} />
+      </div>
     </div>
   );
 }

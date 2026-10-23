@@ -19,8 +19,8 @@ const DESIGNATION_LABELS: Record<
   { ja: string; en: string }
 > = {
   GENERAL: { ja: "寄付", en: "Donation" },
-  LIFE_RELEASE: { ja: "放生会 お志", en: "Life-Release Offering" },
-  DRUPCHO: { ja: "ドゥプチュ供養 お志", en: "Drupchö Offering" },
+  LIFE_RELEASE: { ja: "放生会 お志", en: "Life Release Offering" },
+  DRUPCHO: { ja: "供養行 お志", en: "Drupchö Offering" },
 };
 
 export async function createDonationCheckoutSession({

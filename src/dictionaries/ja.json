@@ -289,7 +289,7 @@
     "prayerRequestsDescription": "修行や法会での祈念のお申し込み"
   },
   "donate": {
-    "title": "寄付のお願い",
+    "title": "ご寄付",
     "description": "マンガラ・シュリ・ブティ・ジャパンの活動は、皆さまのご寄付により支えられています。",
     "amount": "金額",
     "customAmount": "その他の金額",
@@ -307,10 +307,13 @@
     "thankYouMessage": "温かいご支援に心より感謝いたします。確認メールをお送りしました。",
     "designation": "お志の指定",
     "designationGeneral": "一般寄付",
-    "designationLifeRelease": "放生会（1口2,000円から）",
-    "designationDrupcho": "ドゥプチュ供養（1口2,000円から）",
-    "prayerRequest": "祈願文",
-    "prayerRequestHint": "具体的な内容と共にご自分のお名前を添えてください。寄せられた祈願文は法会で読み上げられ祈念されます。"
+    "designationLifeRelease": "放生会",
+    "designationDrupcho": "供養行",
+    "prayerRequest": "コメント",
+    "prayerRequestHint": "放生会と供養行へのご寄付の場合は、お名前と祈願文をご記入ください",
+    "designationUnitNote": "（1口2,000円から）",
+    "donateButton": "￥{amount}. 寄付する",
+    "donateButtonMonthly": "￥{amount} / 月. 寄付する"
   },
   "shop": {
     "title": "ショップ",

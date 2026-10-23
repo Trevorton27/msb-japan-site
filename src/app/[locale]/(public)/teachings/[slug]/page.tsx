@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { isValidLocale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
 import { getPostBySlug } from "@/server/queries/content";
-import { Badge } from "@/components/ui/badge";
+import { MetaList } from "@/components/public/editorial";
 import { PostBody } from "@/components/public/post-body";
 
 // No paths at build time; each page is rendered on first visit, then cached
@@ -55,7 +55,7 @@ export default async function TeachingDetailPage({
       <h1 className="text-charcoal-900 mt-4 text-3xl font-bold">{title}</h1>
 
       <div className="text-charcoal-500 mt-3 flex flex-wrap items-center gap-2 text-sm">
-        <Badge variant="secondary">{post.type}</Badge>
+        <MetaList items={[post.type]} />
         {post.teacher && (
           <span>
             {locale === "en" && post.teacher.nameEn
@@ -76,7 +76,7 @@ export default async function TeachingDetailPage({
       {post.mediaUrl && (
         <div className="mt-6">
           {post.type === "VIDEO" ? (
-            <video controls className="w-full rounded-lg" src={post.mediaUrl} />
+            <video controls className="w-full" src={post.mediaUrl} />
           ) : post.type === "AUDIO" ? (
             <audio controls className="w-full" src={post.mediaUrl} />
           ) : null}

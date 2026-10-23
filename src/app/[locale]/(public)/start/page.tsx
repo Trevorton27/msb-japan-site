@@ -4,7 +4,15 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { isValidLocale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
-import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import {
+  EditorialSection,
+  EntryList,
+  EntryRow,
+  PageHeading,
+  SectionHeading,
+  ctaButton,
+  prose,
+} from "@/components/public/editorial";
 
 export async function generateMetadata({
   params,
@@ -57,85 +65,61 @@ export default async function StartPage({
   ];
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       {/* Intro */}
-      <h1 className="text-3xl font-bold text-charcoal-900">
-        {dict.start?.title}
-      </h1>
-      <p className="mt-2 text-xl text-charcoal-600">{dict.start?.subtitle}</p>
-      <p className="mt-6 text-charcoal-600 leading-relaxed">
-        {dict.start?.intro}
-      </p>
+      <PageHeading lead={dict.start?.subtitle}>{dict.start?.title}</PageHeading>
+      <p className={prose}>{dict.start?.intro}</p>
 
       {/* What We Offer */}
-      <section className="mt-16">
-        <h2 className="text-2xl font-bold text-charcoal-900">
-          {dict.start?.whatWeOffer}
-        </h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-3">
+      <EditorialSection>
+        <SectionHeading>{dict.start?.whatWeOffer}</SectionHeading>
+        <EntryList className="mt-8">
           {offerings.map((item) => (
-            <Card key={item.title}>
-              <CardHeader>
-                <CardTitle className="text-lg text-burgundy-500">
-                  {item.title}
-                </CardTitle>
-                <CardDescription>{item.desc}</CardDescription>
-              </CardHeader>
-            </Card>
+            <EntryRow key={item.title} headingAs="h3" title={item.title} description={item.desc} />
           ))}
-        </div>
-      </section>
+        </EntryList>
+      </EditorialSection>
 
       {/* How to Start */}
-      <section className="mt-16">
-        <h2 className="text-2xl font-bold text-charcoal-900">
-          {dict.start?.howToStart}
-        </h2>
+      <EditorialSection>
+        <SectionHeading>{dict.start?.howToStart}</SectionHeading>
         <div className="mt-6 space-y-6">
           {steps.map((step, i) => (
             <div key={step.title} className="flex gap-4">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-saffron-500 text-sm font-bold text-white">
+              <div className="w-8 shrink-0 border-t border-gold-500 pt-1 font-heading text-lg text-gold-700">
                 {i + 1}
               </div>
               <div>
-                <h3 className="font-semibold text-charcoal-900">
+                <h3 className="font-heading text-lg font-medium tracking-heading text-charcoal-900">
                   {step.title}
                 </h3>
-                <p className="mt-1 text-charcoal-600">{step.desc}</p>
+                <p className="mt-1 leading-loose text-charcoal-600">{step.desc}</p>
               </div>
             </div>
           ))}
         </div>
-        <div className="mt-8 flex gap-4">
-          <Link
-            href={`/${locale}/events`}
-            className="rounded-md bg-burgundy-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-burgundy-600"
-          >
+        <div className="mt-10 flex flex-wrap gap-4">
+          <Link href={`/${locale}/events`} className={ctaButton}>
             {dict.common?.events}
           </Link>
           <Link
             href={`/${locale}/contact`}
-            className="rounded-md border border-charcoal-200 px-6 py-3 text-sm font-semibold text-charcoal-900 transition-colors hover:bg-ivory-100"
+            className="rounded-sm border border-charcoal-200 px-6 py-3 text-sm tracking-wide text-charcoal-900 transition-colors hover:border-gold-500"
           >
             {dict.common?.contact}
           </Link>
         </div>
-      </section>
+      </EditorialSection>
 
       {/* FAQ */}
-      <section className="mt-16">
-        <h2 className="text-2xl font-bold text-charcoal-900">
-          {dict.start?.faq}
-        </h2>
-        <div className="mt-6 space-y-6">
+      <EditorialSection>
+        <SectionHeading>{dict.start?.faq}</SectionHeading>
+        <EntryList className="mt-8">
           {faqs.map((faq) => (
-            <div key={faq.q}>
-              <h3 className="font-semibold text-charcoal-900">{faq.q}</h3>
-              <p className="mt-2 text-charcoal-600">{faq.a}</p>
-            </div>
+            <EntryRow key={faq.q} headingAs="h3" title={faq.q} description={faq.a} />
           ))}
-        </div>
-      </section>
+        </EntryList>
+      </EditorialSection>
     </div>
   );
 }

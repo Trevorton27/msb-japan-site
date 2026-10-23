@@ -68,7 +68,7 @@ export default async function HistoryPage({
           alt=""
           width={280}
           height={360}
-          className="float-left mr-6 mb-4 rounded-lg object-cover"
+          className="float-left mr-6 mb-4 object-cover"
         />
         <p className="text-charcoal-600 leading-relaxed">{t.p1}</p>
         <p className="text-charcoal-600 mt-6 leading-relaxed">{t.p2}</p>
@@ -82,7 +82,7 @@ export default async function HistoryPage({
           alt=""
           width={280}
           height={200}
-          className="float-right ml-6 mb-4 rounded-lg object-cover"
+          className="float-right ml-6 mb-4 object-cover"
         />
         <p className="text-charcoal-600 leading-relaxed">{t.p3}</p>
         <div className="clear-both" />
@@ -100,7 +100,7 @@ export default async function HistoryPage({
             alt=""
             width={320}
             height={220}
-            className="float-left mr-6 mb-4 rounded-lg object-cover"
+            className="float-left mr-6 mb-4 object-cover"
           />
           <p className="text-charcoal-600 leading-relaxed">{t.p6}</p>
           <div className="clear-both" />

@@ -307,10 +307,13 @@
     "thankYouMessage": "Your generous support means a lot to us. A confirmation email has been sent.",
     "designation": "Designation",
     "designationGeneral": "General fund",
-    "designationLifeRelease": "Life-release ceremony (from ¥2,000 per unit)",
-    "designationDrupcho": "Drupchö sponsorship (from ¥2,000 per unit)",
-    "prayerRequest": "Prayer Request",
-    "prayerRequestHint": "Please include specific wishes and your name. Requests are read aloud and prayed for during the ceremony."
+    "designationLifeRelease": "Life Release",
+    "designationDrupcho": "Drupchö offering",
+    "prayerRequest": "Comment",
+    "prayerRequestHint": "If you are making donation for Life Release or Drupchö, please write your name and prayer request",
+    "designationUnitNote": "(from ¥2,000 per unit)",
+    "donateButton": "Donate ¥{amount}",
+    "donateButtonMonthly": "Donate ¥{amount} / mo"
   },
   "shop": {
     "title": "Shop",

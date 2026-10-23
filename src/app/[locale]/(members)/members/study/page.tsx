@@ -106,7 +106,7 @@ export default async function MemberStudyPage({
               <li key={r.id}>
                 <Link
                   href={`/${locale}/members/study/${slug}`}
-                  className="block h-full rounded-lg border border-charcoal-200 bg-white p-4 transition-colors hover:border-burgundy-500/40 hover:bg-ivory-100"
+                  className="block h-full border-t border-charcoal-200 pt-4 transition-colors hover:border-gold-500"
                 >
                   <div className="mb-2 flex items-start justify-between gap-2">
                     <span className="text-xs font-medium text-charcoal-400">
@@ -132,7 +132,7 @@ export default async function MemberStudyPage({
           })}
         </ul>
       ) : (
-        <div className="rounded-lg border border-charcoal-200 bg-white p-12 text-center">
+        <div className="border-l-2 border-gold-500 py-1 pl-6">
           <p className="text-charcoal-400">{s.noResources}</p>
         </div>
       )}

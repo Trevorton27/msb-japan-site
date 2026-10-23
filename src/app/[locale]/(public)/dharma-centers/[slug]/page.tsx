@@ -62,7 +62,7 @@ export default async function DharmaCenterDetailPage({
           <img
             src={center.imageUrl}
             alt={name}
-            className="mb-8 h-64 w-full rounded-sm object-cover shadow-md"
+            className="mb-8 h-64 w-full object-cover"
           />
         )}
         <h1 className="text-3xl font-bold text-[#1e3560]">{name}</h1>

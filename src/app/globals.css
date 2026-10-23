@@ -8,11 +8,22 @@
   --color-ivory-50: var(--ivory-50);
   --color-ivory-100: var(--ivory-100);
   --color-charcoal-200: var(--charcoal-200);
+  --color-charcoal-400: var(--charcoal-400);
   --color-charcoal-500: var(--charcoal-500);
   --color-charcoal-600: var(--charcoal-600);
+  --color-charcoal-700: var(--charcoal-700);
+  --color-charcoal-800: var(--charcoal-800);
   --color-charcoal-900: var(--charcoal-900);
+  --color-burgundy-50: var(--burgundy-50);
   --color-burgundy-500: var(--burgundy-500);
   --color-burgundy-600: var(--burgundy-600);
+  --color-burgundy-700: var(--burgundy-700);
+  --color-rust-400: var(--rust-400);
+  --color-gold-300: var(--gold-300);
+  --color-gold-400: var(--gold-400);
+  --color-gold-500: var(--gold-500);
+  --color-gold-600: var(--gold-600);
+  --color-gold-700: var(--gold-700);
   --color-saffron-500: var(--saffron-500);
   --color-saffron-600: var(--saffron-600);
   --color-mist-200: var(--mist-200);
@@ -66,6 +77,20 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Wide Japanese heading spacing; English stays close to normal. */
+@utility tracking-heading {
+  letter-spacing: 0.08em;
+  &:lang(en) {
+    letter-spacing: 0.01em;
+  }
+}
+@utility tracking-heading-wide {
+  letter-spacing: 0.12em;
+  &:lang(en) {
+    letter-spacing: 0.03em;
+  }
+}
+
 html {
   /* Keep in-page anchors clear of the sticky header bar */
   scroll-padding-top: 4.5rem;
@@ -104,7 +129,8 @@ html.fade-pending :where(main h1, main h2)[data-fade-in] {
 body {
   font-family: var(--font-sans);
   font-weight: 300;
-  font-synthesis-weight: none;
+  /* Only one weight and no italic face are loaded; never fake either. */
+  font-synthesis: none;
 }
 :where(h1, h2, h3, h4, h5, h6) {
   font-family: var(--font-heading);
@@ -167,15 +193,42 @@ body {
   color: var(--color-charcoal-500);
 }
 
+/* No italics anywhere (client PDF, 2026-10). Elements that default to italic
+   render upright; emphasis is carried by colour or weight instead. Class-based
+   `italic` utilities were removed from the codebase. */
+:where(em, i, cite, var, dfn, address) {
+  font-style: normal;
+}
+:where(em, i) {
+  color: var(--color-charcoal-700);
+}
+/* Migrated rich HTML can carry inline italic styles; override those too. */
+:where(.post-body) [style*="italic"] {
+  font-style: normal !important;
+}
+
 :root {
-  --ivory-50: #faf8f5;
-  --ivory-100: #f5f0ea;
-  --charcoal-200: #d4d0cc;
-  --charcoal-500: #6b6560;
+  /* Public design system (client PDF, 2026-10): ivory ground, warm-gray
+     dividers, gold accents, muted red for accent lines. */
+  --ivory-50: #faf7f1;
+  --ivory-100: #f3eee5;
+  --charcoal-200: #ddd7cf;
+  --charcoal-400: #8d867e;
+  --charcoal-500: #6f6a64;
   --charcoal-600: #524e4a;
-  --charcoal-900: #2c2825;
+  --charcoal-700: #3f3b38;
+  --charcoal-800: #33302d;
+  --charcoal-900: #292725;
+  --burgundy-50: #f6ecea;
   --burgundy-500: #8b3a3a;
   --burgundy-600: #723030;
+  --burgundy-700: #5e2828;
+  --rust-400: #985f5f;
+  --gold-300: #f2d9a2;
+  --gold-400: #e9b64f;
+  --gold-500: #d9a441;
+  --gold-600: #a9803a;
+  --gold-700: #7d5f2b;
   --saffron-500: #c4942a;
   --saffron-600: #a57d22;
   /* Homepage hero CTA light blue (client proposal, 2026-10) */
@@ -221,11 +274,22 @@ body {
   --ivory-50: #2c2825;
   --ivory-100: #3a3533;
   --charcoal-200: #524e4a;
+  --charcoal-400: #8d867e;
   --charcoal-500: #a09890;
   --charcoal-600: #c4bdb5;
+  --charcoal-700: #d6d0c9;
+  --charcoal-800: #e6e0d9;
   --charcoal-900: #f5f0ea;
+  --burgundy-50: #3a2a29;
   --burgundy-500: #d4736e;
   --burgundy-600: #e08a85;
+  --burgundy-700: #eba29e;
+  --rust-400: #c58a8a;
+  --gold-300: #6b5428;
+  --gold-400: #e9b64f;
+  --gold-500: #d9a441;
+  --gold-600: #d9a441;
+  --gold-700: #e9b64f;
   --saffron-500: #d4a84a;
   --saffron-600: #c4942a;
   --mist-200: #b9dcf2;

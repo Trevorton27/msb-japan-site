@@ -4,12 +4,7 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { isValidLocale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
+import { EntryList, EntryRow } from "@/components/public/editorial";
 import { NewsletterForm } from "@/components/public/newsletter-form";
 import { getPublishedEvents } from "@/server/queries/events";
 import { getPublishedBooks } from "@/server/queries/books";
@@ -255,10 +250,10 @@ export default async function HomePage({
             </h2>
             <div className="mx-auto mt-3 h-0.5 w-20 bg-saffron-500" />
           </div>
-          <blockquote className="mt-8 text-center text-lg italic leading-relaxed text-[#1e3560]">
+          <blockquote className="mt-8 text-center text-lg leading-loose text-[#1e3560]">
             {dict.home.programsQuote}
             {dict.home.programsQuoteAttribution && (
-              <footer className="mt-3 text-xs font-bold uppercase not-italic tracking-widest">
+              <footer className="mt-3 text-xs font-bold uppercase tracking-widest">
                 {dict.home.programsQuoteAttribution}
               </footer>
             )}
@@ -373,18 +368,16 @@ export default async function HomePage({
             </h2>
             <div className="mx-auto mt-3 h-0.5 w-20 bg-saffron-500" />
           </div>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2">
+          <EntryList className="mx-auto mt-10 max-w-3xl">
             {dict.home.ourCentersList.map((name, idx) => (
-              <Link key={name} href={`/${locale}/centres#${idx === 0 ? "kyoto" : "izu"}`}>
-                <Card className="h-full transition-shadow hover:shadow-md">
-                  <CardHeader>
-                    <CardTitle className="text-[#1e3560]">{name}</CardTitle>
-                    <CardDescription>{dict.common.learnMore} ›</CardDescription>
-                  </CardHeader>
-                </Card>
-              </Link>
+              <EntryRow
+                key={name}
+                headingAs="h3"
+                href={`/${locale}/centres#${idx === 0 ? "kyoto" : "izu"}`}
+                title={name}
+              />
             ))}
-          </div>
+          </EntryList>
           <p className="mt-6 text-center text-sm text-charcoal-500">
             {dict.home.ourCentersReference}
           </p>
@@ -392,23 +385,22 @@ export default async function HomePage({
       </section>
 
       {/* Banners */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="px-4 py-16 sm:px-6 lg:px-8">
+        <EntryList className="mx-auto max-w-3xl">
           {dict.home.banners.map((banner, idx) => {
             const { label, text } = splitListItem(banner);
             const href = [`/${locale}/start`, `/${locale}/events`, `/${locale}/teachings`][idx];
             return (
-              <Link key={banner} href={href ?? `/${locale}`}>
-                <Card className="h-full transition-shadow hover:shadow-md">
-                  <CardHeader>
-                    <CardTitle className="text-burgundy-500">{label}</CardTitle>
-                    {text && <CardDescription>{text}</CardDescription>}
-                  </CardHeader>
-                </Card>
-              </Link>
+              <EntryRow
+                key={banner}
+                headingAs="h3"
+                href={href ?? `/${locale}`}
+                title={<span className="text-burgundy-500">{label}</span>}
+                description={text || undefined}
+              />
             );
           })}
-        </div>
+        </EntryList>
       </section>
 
       {/* Donate CTA */}

@@ -1,12 +1,10 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { isValidLocale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
 import { getPublishedEvents } from "@/server/queries/events";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { EntryList, EntryRow, MetaList, PageHeading, SectionHeading } from "@/components/public/editorial";
 import { EventFilters } from "@/components/public/event-filters";
 import { EventsViewToggle } from "@/components/public/events-view-toggle";
 import { EventCalendar } from "@/components/public/event-calendar";
@@ -72,13 +70,10 @@ export default async function EventsPage({
   });
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold text-charcoal-900">
-        {dict.events?.title}
-      </h1>
-      <p className="mt-4 text-charcoal-600">{dict.events.description}</p>
+    <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <PageHeading lead={dict.events.description}>{dict.events?.title}</PageHeading>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
         <EventFilters
           locale={locale}
           labels={{
@@ -110,9 +105,7 @@ export default async function EventsPage({
         </section>
       ) : (
         <section className="mt-8">
-          <h2 className="text-xl font-semibold text-charcoal-900">
-            {dict.events?.upcoming}
-          </h2>
+          <SectionHeading>{dict.events?.upcoming}</SectionHeading>
 
           {events.length === 0 ? (
             <div className="mt-4">
@@ -122,7 +115,7 @@ export default async function EventsPage({
               </p>
             </div>
           ) : (
-            <div className="mt-4 space-y-4">
+            <EntryList className="mt-6">
               {events.map((event) => {
                 const slug = locale === "en" && event.slugEn ? event.slugEn : event.slugJa;
                 const title = locale === "en" && event.titleEn ? event.titleEn : event.titleJa;
@@ -132,27 +125,24 @@ export default async function EventsPage({
                     : event.descriptionJa;
 
                 return (
-                  <Link key={event.id} href={`/${locale}/events/${slug}`}>
-                    <Card className="transition-shadow hover:shadow-md">
-                      <CardHeader>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <CardTitle className="text-lg">{title}</CardTitle>
-                          <Badge variant="secondary">
-                            {modeLabels[event.mode] ?? event.mode}
-                          </Badge>
-                          {event.beginnerFriendly && (
-                            <Badge className="bg-saffron-500 text-white">
-                              {dict.events?.beginnerFriendly}
-                            </Badge>
-                          )}
-                          <Badge variant="outline">
-                            {event.priceType === "FIXED" && event.priceAmount
+                  <EntryRow
+                    key={event.id}
+                    headingAs="h3"
+                    href={`/${locale}/events/${slug}`}
+                    title={title}
+                    meta={
+                      <span className="flex flex-col gap-1.5">
+                        <MetaList
+                          items={[
+                            modeLabels[event.mode] ?? event.mode,
+                            event.beginnerFriendly && dict.events?.beginnerFriendly,
+                            event.priceType === "FIXED" && event.priceAmount
                               ? `¥${event.priceAmount.toLocaleString()}`
-                              : (priceLabels[event.priceType] ?? event.priceType)}
-                          </Badge>
-                        </div>
-                        <CardDescription className="mt-1">
-                          <span className="font-medium">
+                              : (priceLabels[event.priceType] ?? event.priceType),
+                          ]}
+                        />
+                        <span>
+                          <span className="text-charcoal-800">
                             {event.startsAt.toLocaleDateString(
                               locale === "ja" ? "ja-JP" : "en-US",
                               {
@@ -170,18 +160,14 @@ export default async function EventsPage({
                                 : event.venue.nameJa}
                             </span>
                           )}
-                        </CardDescription>
-                        {desc && (
-                          <p className="mt-2 line-clamp-2 text-sm text-charcoal-600">
-                            {desc}
-                          </p>
-                        )}
-                      </CardHeader>
-                    </Card>
-                  </Link>
+                        </span>
+                      </span>
+                    }
+                    description={desc && <span className="line-clamp-2">{desc}</span>}
+                  />
                 );
               })}
-            </div>
+            </EntryList>
           )}
         </section>
       )}

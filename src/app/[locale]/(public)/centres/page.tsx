@@ -3,8 +3,7 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { isValidLocale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
+import { PageHeading } from "@/components/public/editorial";
 
 export async function generateMetadata({
   params,
@@ -85,39 +84,34 @@ export default async function CentresPage({
   const t = content[locale];
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-      <h1 className="text-charcoal-900 text-3xl font-bold">
-        {dict.centres?.title}
-      </h1>
+    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <PageHeading>{dict.centres?.title}</PageHeading>
 
-      <div className="mt-12 space-y-12">
+      <div className="mt-12 divide-y divide-charcoal-200 border-t border-charcoal-200">
         {t.centres.map((centre) => (
-          <Card key={centre.id} id={centre.id} className="scroll-mt-4">
-            <CardHeader>
-              <CardTitle className="text-2xl">{centre.name}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Separator className="mb-4" />
+          <section key={centre.id} id={centre.id} className="scroll-mt-20 py-12">
+            <h2 className="text-2xl font-medium tracking-heading text-charcoal-900">{centre.name}</h2>
+            <div className="mt-6">
               {centre.paragraphs.map((p) => (
                 <p
                   key={p}
-                  className="text-charcoal-600 mt-2 text-sm leading-relaxed first:mt-0"
+                  className="text-charcoal-600 mt-3 leading-loose first:mt-0"
                 >
                   {p}
                 </p>
               ))}
-              <div className="mt-4 grid grid-cols-2 gap-4">
+              <div className="mt-8 grid grid-cols-2 gap-4">
                 {(images[centre.id] ?? []).map((src) => (
                   <img
                     key={src}
                     src={src}
                     alt={centre.name}
-                    className="h-40 w-full rounded-lg object-cover"
+                    className="aspect-[4/3] w-full object-cover"
                   />
                 ))}
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </section>
         ))}
       </div>
 
