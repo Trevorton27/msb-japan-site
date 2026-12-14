@@ -37,7 +37,7 @@ export const securityHeaders: NextConfig["headers"] = async () => [
           "img-src 'self' data: blob: https:",
           "font-src 'self'",
           "connect-src 'self' https://api.stripe.com https://graph.facebook.com https://*.sentry.io",
-          "frame-src 'self' https://js.stripe.com https://www.facebook.com",
+          "frame-src 'self' https://js.stripe.com https://www.facebook.com https://www.youtube-nocookie.com",
           "object-src 'none'",
           "base-uri 'self'",
           "form-action 'self'",

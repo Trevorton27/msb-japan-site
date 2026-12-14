@@ -210,3 +210,15 @@ Checks: visual `participate` at 0.0005% or less at every viewport (exception 9);
 - `/programs` redirect: still open, not added.
 
 Checks: new `tests/e2e/template-v1.spec.ts` (redirects, canonical redirect, `/participate` anchors, sitemap) plus `navigation.spec`: 23 passed against a production build on the local DB. Unit 79/80 (the stale role-count test). tsc at the 20-error baseline.
+
+## Phase 9b: accessibility, CSP and final verification (2026-12-14)
+
+- **CSP fix:** the template video embeds (`/videos`, teaching pages) use `youtube-nocookie.com`, which the Content-Security-Policy `frame-src` blocked, so they would not have played in production. `src/lib/security/headers.ts` now allows `https://www.youtube-nocookie.com` in `frame-src` only.
+- **axe-core (WCAG 2.1 A/AA):** 22 routes in each locale at 1280px and 13 at 390px. The only finding was the unlabeled mode filter `<select>` on `/events`, which predates this migration; it now takes its accessible name from the existing `events.filterMode` dictionary key. A first-pass contrast hit on the `/events` heading came from the fade-in animation mid-frame and cleared once the animation finished.
+- **Deployment steps:** `docs/template-v1-deploy-checklist.md`.
+- **Full e2e** (production build, local DB, 2 workers): 66 passed, 21 skipped, 7 failed.
+  - Pre-existing failures: donations 9.6 and members M-2 to M-5.
+  - Registrations 5.8 passes on its own; it failed only from parallel interference.
+  - Products 6.8 (delete) fails the same way as content 3.13: the admin product edit page has no Delete button. That page is untouched since the baseline, and the test was hidden behind a skip before.
+  - Products 6.9 passes under `pnpm dev`. On a production build, the public shop is ISR-cached and product actions don't revalidate `/shop`. That behaviour predates the migration.
+- **Full visual run:** 280/280 under the gate. 5 comparisons timed out under 2 workers and passed when rerun with 1 worker.

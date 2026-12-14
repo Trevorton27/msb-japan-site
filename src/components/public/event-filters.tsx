@@ -9,6 +9,7 @@ export function EventFilters({
   locale: string;
   labels: {
     allModes: string;
+    filterMode?: string;
     online: string;
     inPerson: string;
     hybrid: string;
@@ -31,6 +32,7 @@ export function EventFilters({
   return (
     <div className="flex flex-wrap items-center gap-4">
       <select
+        aria-label={labels.filterMode}
         className="rounded-md border px-3 py-2 text-sm"
         value={searchParams.get("mode") ?? ""}
         onChange={(e) => updateFilter("mode", e.target.value)}
