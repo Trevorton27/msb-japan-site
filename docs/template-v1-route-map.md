@@ -22,8 +22,8 @@ The template's `.html` filenames were never public URLs, so they need no redirec
 | `practice.html` | `/participate/practice` | New | Static copy |
 | `shedra.html` | `/participate/shedra` | New | Static copy |
 | `nyingma-summer-seminar.html` | `/participate/nyingma-summer-seminar` | New | Static copy |
-| `lineage-training.html` | `/lineage-training` | New | Static copy; links to `/teachings/keifu-training-*` |
-| `path.html` | `/path` | New | Static copy |
+| `lineage-training.html` | `/lineage-training` | New (done, Phase 4) | Static copy; course 1 links to `/teachings/online-training` |
+| `path.html` | `/path` | New (done, Phase 4) | Static copy |
 | `teacher.html` | `/teachers` | Reuse, rebuild | Static copy; other `Teacher` rows listed after it |
 | `rinpoche.html`, `dungse.html` | `/teachers/[slug]` (Teacher `slugJa`) | New (done, Phase 4) | `Teacher` bio; template profile copy pending decision |
 | `modern-path.html` | `/lineage/modern-path` | New | Static copy |

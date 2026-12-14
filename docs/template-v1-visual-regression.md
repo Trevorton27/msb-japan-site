@@ -63,5 +63,7 @@ Results go in `tests/visual/output/compare/<viewport>/<name>.{diff.png,json}`.
 | 2026-12-14 | `start` vs `/ja/start` (`<main>`) | 0% | 0% | 0% | 0% | 0% |
 | 2026-12-14 | `about` vs `/ja/about` (`<main>`, exception 8 applied) | 0.0005% | 0.0002% | 0.0002% | 0.0005% | 0.0004% |
 | 2026-12-14 | `teacher` vs `/ja/teachers` (`<main>`; the only diff is a 1px page-height rounding row) | 0.030% | 0.030% | 0.030% | 0.038% | 0.030% |
+| 2026-12-14 | `path` vs `/ja/path` | 0% | 0% | 0% | 0% | 0% |
+| 2026-12-14 | `lineage-training` vs `/ja/lineage-training` | 0.0001% | 0.0004% | 0.0001% | 0.0003% | 0.0004% |
 
 All shell results are under the 0.1% gate. The few differing pixels are anti-aliasing at glyph edges.

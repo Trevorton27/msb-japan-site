@@ -113,3 +113,9 @@ Migration `prisma/migrations/20261214000000_template_v1_teachings/` adds the `Te
 Open for Phase 5: template `rinpoche.html` / `dungse.html` carry their own JA profile text, which differs from the Teacher records' `bioJa`. The profile pages show the DB bio for now; which one wins needs Trevor's call. Old in-page anchors (`/teachers#dzigar-kongtrul-rinpoche`) no longer exist; the template anchors `#rinpoche` and `#dungse` do.
 
 Gates: visual 0.03% at all viewports (1px height rounding only); navigation + locale e2e 19/19; `tsc` 20; lint clean on changed files.
+
+## Phase 4e: path and lineage training (2026-12-14)
+
+New routes `/path` and `/lineage-training` (static copy in `src/content/tpl/path.ts`); both were already linked from the header. No existing route changed. The course 1 link goes to `/teachings/online-training` (EN `online-training-en`), the post the app's legacy redirect uses for the old pg852 page. Links to `/participate/practice` and `/participate/shedra` resolve when Phase 5 adds those pages. Visual: 0.0004% or less.
+
+Full visual run after Phase 4: 40/40 comparisons under the 0.1% gate (shell header and menu, index, start, about, teacher, path, lineage-training at five viewports).
