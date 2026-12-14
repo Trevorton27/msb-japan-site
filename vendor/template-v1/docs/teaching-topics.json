@@ -1,0 +1,351 @@
+{
+  "topics": [
+    {
+      "slug": "self-reflection",
+      "title": "自己内省",
+      "prompt": "自分の心には、何が起きているのか。",
+      "scope": "感情や我執、無意識に繰り返す反応を見つめ、心の働きを知る。",
+      "path": "topic-self-reflection.html"
+    },
+    {
+      "slug": "four-immeasurables",
+      "title": "四無量心",
+      "prompt": "慈しみ、慈悲、喜び、分け隔てのない心を育てる。",
+      "scope": "慈・悲・喜・捨の意味と、四つの心を育てる教え。",
+      "path": "topic-four-immeasurables.html"
+    },
+    {
+      "slug": "relationships",
+      "title": "人との関わり",
+      "prompt": "相手を思いながら、どう心を開いていくか。",
+      "scope": "ツェワ（心の温かさ）やレンチャック（執着が絡む愛情）を手がかりに、身近な関係を見つめる。",
+      "path": "topic-relationships.html"
+    },
+    {
+      "slug": "emptiness",
+      "title": "空性とものの見え方",
+      "prompt": "自分や世界は、見えているとおりなのだろうか。",
+      "scope": "空性、無我、縁起、心の本性や仏性について学ぶ。",
+      "path": "topic-emptiness.html"
+    },
+    {
+      "slug": "mind-training",
+      "title": "心の訓練",
+      "prompt": "日々の出来事に、どう向き合うか。",
+      "scope": "ロジョンや、喜び・困難のなかで心の向きを変える実践。",
+      "path": "topic-mind-training.html"
+    },
+    {
+      "slug": "meditation-practice",
+      "title": "瞑想の実践",
+      "prompt": "瞑想のとき、何に注意を向け、どう取り組むか。",
+      "scope": "シャマタ、思考の扱い方、瞑想の障害、気づきを保つ具体的な方法。",
+      "path": "topic-meditation-practice.html"
+    },
+    {
+      "slug": "refuge-teacher",
+      "title": "帰依・敬信と師",
+      "prompt": "仏道の拠り所を知り、師との関係を考える。",
+      "scope": "三宝への帰依、敬信、師弟関係、系譜やサンガについて学ぶ。",
+      "path": "topic-refuge-teacher.html"
+    }
+  ],
+  "publishedEntries": [
+    {
+      "path": "dharma-2020-12-09.html",
+      "title": "幸せの原理：「自我の権威」に立ち向かう",
+      "date": "2020-12-09",
+      "format": "dharma-article",
+      "primaryTheme": "self-reflection",
+      "relatedThemes": [],
+      "editorialRationale": "幸せを妨げる原因として、自我が苦しみの原因を外に求める働きを問い直す。"
+    },
+    {
+      "path": "dharma-2020-11-12.html",
+      "title": "「正直である」という道：世界と自分自身を欺かない",
+      "date": "2020-11-12",
+      "format": "dharma-article",
+      "primaryTheme": "self-reflection",
+      "relatedThemes": [
+        "emptiness"
+      ],
+      "editorialRationale": "自己欺瞞やエゴの働きを正直に観察することが、状況を正しく見る土台になる。"
+    },
+    {
+      "path": "dharma-2020-10-15-2.html",
+      "title": "優雅さと気品　Part2: 揺るぎのない修行者 自然な優雅さと気品",
+      "date": "2020-10-15",
+      "format": "dharma-article",
+      "primaryTheme": "mind-training",
+      "relatedThemes": [],
+      "editorialRationale": "状況のえり好みや葛藤を手放し、日々の体験との関わり方に自由を見いだす。"
+    },
+    {
+      "path": "dharma-2020-09-16.html",
+      "title": "優雅さと気品",
+      "date": "2020-09-16",
+      "format": "dharma-article",
+      "primaryTheme": "mind-training",
+      "relatedThemes": [],
+      "editorialRationale": "内なる健全さを養い、日々の体験とのつながりを取り戻すことで気品が表れる。"
+    },
+    {
+      "path": "dharma-2020-08-17.html",
+      "title": "行き詰まった感覚から抜け出す、 Part1: 慣れ親しんだ感覚に溺れてしまう",
+      "date": "2020-08-17",
+      "format": "dharma-article",
+      "primaryTheme": "self-reflection",
+      "relatedThemes": [],
+      "editorialRationale": "行き詰まりを生む慣れ親しんだものへの執着と、自分を囲い込む心の働きを調べる。"
+    },
+    {
+      "path": "dharma-2020-07-13.html",
+      "title": "焦点を定める　- 仏道での自滅的な傾向を避けるために",
+      "date": "2020-07-13",
+      "format": "dharma-article",
+      "primaryTheme": "mind-training",
+      "relatedThemes": [],
+      "editorialRationale": "ロジョンの五つの力のうち、動機と焦点を定める力を日々の実践に生かす。"
+    },
+    {
+      "path": "dharma-2020-05-19.html",
+      "title": "動揺する心に取り組む、Part 3: 真の強さを認識する",
+      "date": "2020-05-19",
+      "format": "dharma-article",
+      "primaryTheme": "refuge-teacher",
+      "relatedThemes": [
+        "emptiness"
+      ],
+      "editorialRationale": "真の強さを認め、信心や敬信を深めることが勝義の理解につながる。"
+    },
+    {
+      "path": "dharma-2020-04-13.html",
+      "title": "不安な心に取り組む、Part2： すべての結果を受け入れる",
+      "date": "2020-04-13",
+      "format": "dharma-article",
+      "primaryTheme": "refuge-teacher",
+      "relatedThemes": [
+        "mind-training"
+      ],
+      "editorialRationale": "信心に根ざして委ねることが、困難や生死に向き合う支えになる。"
+    },
+    {
+      "path": "dharma-2020-03-20.html",
+      "title": "不安な心に取り組む、Part１：信心を持つ",
+      "date": "2020-03-20",
+      "format": "dharma-article",
+      "primaryTheme": "refuge-teacher",
+      "relatedThemes": [
+        "mind-training"
+      ],
+      "editorialRationale": "三宝や善良さを拠り所とする信心を、自ら選び取る意味を説く。"
+    },
+    {
+      "path": "dharma-2020-02-03.html",
+      "title": "サムサーラ・ジャンキー：依存症に取り組み、忍耐を養う",
+      "date": "2020-02-03",
+      "format": "dharma-article",
+      "primaryTheme": "meditation-practice",
+      "relatedThemes": [
+        "mind-training"
+      ],
+      "editorialRationale": "思考の筋書きに加わらずに観察する具体的な手順を示し、忍耐を養う。"
+    },
+    {
+      "path": "dharma-2020-01-05.html",
+      "title": "高潔さ：修行者としての品格を保つ",
+      "date": "2020-01-05",
+      "format": "dharma-article",
+      "primaryTheme": "mind-training",
+      "relatedThemes": [],
+      "editorialRationale": "倫理と高潔さを菩提心や修行の土台として日々育てる。"
+    },
+    {
+      "path": "dharma-2019-12-02.html",
+      "title": "大きな自己と小さな自己：どう仮説するか",
+      "date": "2019-12-02",
+      "format": "dharma-article",
+      "primaryTheme": "emptiness",
+      "relatedThemes": [],
+      "editorialRationale": "身・口・意に「私」という名前を付け、実体として捉える働きを見つめる。"
+    },
+    {
+      "path": "dharma-2019-10-17.html",
+      "title": "「他者を想う」という不壊の智慧",
+      "date": "2019-10-17",
+      "format": "dharma-article",
+      "primaryTheme": "four-immeasurables",
+      "relatedThemes": [
+        "relationships"
+      ],
+      "editorialRationale": "他者との関係を慈悲・随喜・平等心を育む機会と捉える。"
+    },
+    {
+      "path": "dharma-2019-09-18.html",
+      "title": "苦しみに対する恐れの克服",
+      "date": "2019-09-18",
+      "format": "dharma-article",
+      "primaryTheme": "four-immeasurables",
+      "relatedThemes": [
+        "mind-training"
+      ],
+      "editorialRationale": "自他の苦しみを見つめ、そこから解放されてほしいという慈悲を育てる。"
+    },
+    {
+      "path": "dharma-2019-07-30.html",
+      "title": "他者と関わる（同事）：四摂事　Part 3",
+      "date": "2019-07-30",
+      "format": "dharma-article",
+      "primaryTheme": "relationships",
+      "relatedThemes": [],
+      "editorialRationale": "相手に勧めることを自分でも実践する同事が、信頼を育てる。"
+    },
+    {
+      "path": "dharma-2019-07-05.html",
+      "title": "他者と関わる（愛語、利行）：四摂事　Part 2",
+      "date": "2019-07-05",
+      "format": "dharma-article",
+      "primaryTheme": "relationships",
+      "relatedThemes": [],
+      "editorialRationale": "愛語と利行を通じて、相手に届く言葉と行為を選ぶ。"
+    },
+    {
+      "path": "dharma-Four.html",
+      "title": "他者と関わる：人を惹きつける四つの方便（四摂事：布施、愛語、利行、同事）",
+      "date": "2019-06-03",
+      "format": "dharma-article",
+      "primaryTheme": "relationships",
+      "relatedThemes": [],
+      "editorialRationale": "四摂事を通じ、他者と関係を築き、利益をもたらす方法を説く。"
+    },
+    {
+      "path": "dharma-2019-02-2722.html",
+      "title": "日中、睡眠、夢：パート３　夢",
+      "date": "2019-02-27",
+      "format": "dharma-article",
+      "primaryTheme": "meditation-practice",
+      "relatedThemes": [
+        "emptiness"
+      ],
+      "editorialRationale": "夢と覚醒時の体験を観察し、夢のような性質への理解を実践の中で深める。"
+    },
+    {
+      "path": "dharma-2019-02-06.html",
+      "title": "日中、夢、睡眠 :パート2 眠りに就く “阿頼耶識の鐘を打つ”",
+      "date": "2019-02-06",
+      "format": "dharma-article",
+      "primaryTheme": "meditation-practice",
+      "relatedThemes": [],
+      "editorialRationale": "眠りに就くときに、対象への固執を手放し、日中に培った気づきと見解を保つ方法を説く。"
+    },
+    {
+      "path": "link-2019-01-21.html",
+      "title": "＃4《あらゆる体験をポジティブに捉える》",
+      "date": "2019-01-21",
+      "format": "msbj-link",
+      "primaryTheme": "mind-training",
+      "relatedThemes": [
+        "emptiness"
+      ],
+      "editorialRationale": "体験の一時性を理解し、痛みや業に向き合って柔和な心を養う。"
+    },
+    {
+      "path": "dharma-2019-01-02.html",
+      "title": "日中、睡眠、夢：パート1　目覚める",
+      "date": "2019-01-02",
+      "format": "dharma-article",
+      "primaryTheme": "mind-training",
+      "relatedThemes": [],
+      "editorialRationale": "無常を日常で観察し、目覚めるたびに先入観なく一日を迎える。"
+    },
+    {
+      "path": "dharma-20180624170632.html",
+      "title": "『シェンパ、エゴの活力源』",
+      "date": "2018-06-24",
+      "format": "dharma-article",
+      "primaryTheme": "self-reflection",
+      "relatedThemes": [],
+      "editorialRationale": "シェンパが反応を強める仕組みを見極め、感情との関係を変える。"
+    },
+    {
+      "path": "link-20180527231452.html",
+      "title": "＃３《感情に取り組む》",
+      "date": "2018-05-27",
+      "format": "msbj-link",
+      "primaryTheme": "mind-training",
+      "relatedThemes": [
+        "self-reflection"
+      ],
+      "editorialRationale": "感情を分析するだけでなく、痛みを避けず、直接向き合う実践をすすめる。"
+    },
+    {
+      "path": "dharma-20180527230159.html",
+      "title": "『心の反応は、あなたではない』（Part3)",
+      "date": "2018-05-27",
+      "format": "dharma-article",
+      "primaryTheme": "mind-training",
+      "relatedThemes": [
+        "meditation-practice"
+      ],
+      "editorialRationale": "感情にスペースを与える方法を、姿勢や気づきを通して実際に試す。"
+    },
+    {
+      "path": "dharma-20180527230112.html",
+      "title": "『心の反応は、あなたではない』（Part2)",
+      "date": "2018-05-27",
+      "format": "dharma-article",
+      "primaryTheme": "self-reflection",
+      "relatedThemes": [
+        "mind-training"
+      ],
+      "editorialRationale": "不安への実体視や拒絶を観察し、心の反応に成熟した態度で向き合う。"
+    },
+    {
+      "path": "dharma-20180527225935.html",
+      "title": "『心の反応は、あなたではない』（Part1)",
+      "date": "2018-05-27",
+      "format": "dharma-article",
+      "primaryTheme": "self-reflection",
+      "relatedThemes": [],
+      "editorialRationale": "習慣的な反応と自分自身を区別し、自責や抑圧の癖を見つめる。"
+    },
+    {
+      "path": "link-link2.html",
+      "title": "＃2《恐怖と無畏》",
+      "date": "2018-04-22",
+      "format": "msbj-link",
+      "primaryTheme": "mind-training",
+      "relatedThemes": [],
+      "editorialRationale": "恐れを避ける習慣を乗り越え、困難に巧みに関わる自由を養う。"
+    },
+    {
+      "path": "link-link1.html",
+      "title": "＃１《迷乱を超える》",
+      "date": "2018-03-21",
+      "format": "msbj-link",
+      "primaryTheme": "refuge-teacher",
+      "relatedThemes": [
+        "emptiness"
+      ],
+      "editorialRationale": "迷乱を超える道として、現象の実体視を問い直すとともに三宝を拠り所とする。"
+    },
+    {
+      "path": "dharma-20180422164501.html",
+      "title": "『小欲知足』",
+      "date": "2013-06-19",
+      "format": "dharma-article",
+      "primaryTheme": "mind-training",
+      "relatedThemes": [],
+      "editorialRationale": "小欲知足は日常の規律と実践を通して養える。"
+    },
+    {
+      "path": "dharma-Durpchu.html",
+      "title": "MSBJ初のドルプチュ",
+      "date": "2013-02-22",
+      "format": "dharma-article",
+      "primaryTheme": "refuge-teacher",
+      "relatedThemes": [],
+      "editorialRationale": "日本のサンガが初めて行った成就法の法会と、導師・系譜との関わりを記録する。"
+    }
+  ]
+}
