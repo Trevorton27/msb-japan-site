@@ -24,6 +24,8 @@ export default async function EditBookPage({
           slugEn: book.slugEn ?? undefined,
           titleJa: book.titleJa,
           titleEn: book.titleEn ?? undefined,
+          subtitleJa: book.subtitleJa ?? undefined,
+          subtitleEn: book.subtitleEn ?? undefined,
           authorJa: book.authorJa ?? undefined,
           authorEn: book.authorEn ?? undefined,
           descriptionJa: book.descriptionJa ?? undefined,

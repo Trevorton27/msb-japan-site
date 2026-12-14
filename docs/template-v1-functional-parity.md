@@ -171,3 +171,13 @@ Verified on the local DB: dry run, apply (30 created, 7 topics), re-run (30 unch
 - Visual: all 39 teaching pages under the gate; full run 275/275.
 
 E2E (Phase 6b): `content.spec.ts` with one worker: 6 passed, including 3.14 (a published post still appears on `/teachings`, in the list after the template sections) and 3.15/3.16. 3.13 fails because the admin content edit page has no Delete button; that page is untouched by this migration, and in the baseline run the test was skipped (with several workers its shared `postId` is lost), so the failure was hidden, not introduced. Navigation: 18 passed. Unit: 79/80 (the stale role-count test).
+
+## Phase 6c: admin fields for teachings and books (2026-12-14)
+
+- The admin content form (`src/components/admin/content-form.tsx`) has a **Teaching** box for format, display and talk dates, issue and talk numbers, primary and related topics, series (JA/EN, part) and an admin-only editorial note. The edit page loads related topics with the post (`getPostById` now includes `relatedTopics`); both pages pass the topic list from `getTopics`.
+- `createContentPost`/`updateContentPost` validate the new fields with zod, map empty strings to null, and replace related topics on update only when the form sends them. The primary topic is never stored again as a related topic. Saving revalidates the public `/teachings` and `/blog` trees in both locales.
+- Book form and actions accept `subtitleJa`/`subtitleEn`; book saves now also revalidate `/ja`, `/en` and the books pages (the home page shows books).
+- Admin manual updated (section 7, Teaching fields; section 13, Subtitle).
+- No RBAC change: the same permissions guard both actions.
+
+Checks: tsc at the 20 baseline errors (all in e2e specs); lint clean on changed files; `content.spec.ts` with one worker 6 passed, 3.13 still fails on the missing Delete button (pre-existing, see Phase 6b).

@@ -61,7 +61,7 @@ export async function getAllPostsAdmin(filters?: {
 export async function getPostById(id: string) {
   return db.contentPost.findUnique({
     where: { id },
-    include: { teacher: true, author: true },
+    include: { teacher: true, author: true, relatedTopics: true },
   });
 }
 

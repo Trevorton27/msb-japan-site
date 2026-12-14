@@ -33,6 +33,8 @@ export function BookForm({ initialData }: BookFormProps) {
       slugEn: (fd.get("slugEn") as string) || undefined,
       titleJa: fd.get("titleJa") as string,
       titleEn: (fd.get("titleEn") as string) || undefined,
+      subtitleJa: (fd.get("subtitleJa") as string) || undefined,
+      subtitleEn: (fd.get("subtitleEn") as string) || undefined,
       authorJa: (fd.get("authorJa") as string) || undefined,
       authorEn: (fd.get("authorEn") as string) || undefined,
       descriptionJa: (fd.get("descriptionJa") as string) || undefined,
@@ -76,6 +78,17 @@ export function BookForm({ initialData }: BookFormProps) {
           <div>
             <Label htmlFor="titleEn">Title (EN)</Label>
             <Input id="titleEn" name="titleEn" defaultValue={initialData?.titleEn} />
+          </div>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <Label htmlFor="subtitleJa">Subtitle (JA)</Label>
+            <Input id="subtitleJa" name="subtitleJa" defaultValue={initialData?.subtitleJa} />
+          </div>
+          <div>
+            <Label htmlFor="subtitleEn">Subtitle (EN)</Label>
+            <Input id="subtitleEn" name="subtitleEn" defaultValue={initialData?.subtitleEn} />
           </div>
         </div>
 

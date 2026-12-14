@@ -1,6 +1,7 @@
 import { requirePermission } from "@/lib/auth/rbac";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 import { getPostById, getTeachers } from "@/server/queries/content";
+import { getTopics } from "@/server/queries/teachings";
 import { notFound } from "next/navigation";
 import { ContentForm } from "@/components/admin/content-form";
 import { Badge } from "@/components/ui/badge";
@@ -13,7 +14,11 @@ export default async function EditContentPage({
 }) {
   await requirePermission(PERMISSIONS.CONTENT_READ);
   const { id } = await params;
-  const [post, teachers] = await Promise.all([getPostById(id), getTeachers()]);
+  const [post, teachers, topics] = await Promise.all([
+    getPostById(id),
+    getTeachers(),
+    getTopics(),
+  ]);
 
   if (!post) notFound();
 
@@ -35,6 +40,17 @@ export default async function EditContentPage({
     scheduledAt: post.scheduledAt
       ? post.scheduledAt.toISOString().slice(0, 16)
       : undefined,
+    format: post.format ?? ("" as const),
+    displayDate: post.displayDate?.toISOString().slice(0, 10) ?? "",
+    talkDate: post.talkDate?.toISOString().slice(0, 10) ?? "",
+    issueNumber: post.issueNumber?.toString() ?? "",
+    talkNumber: post.talkNumber ?? "",
+    editorialNote: post.editorialNote ?? "",
+    primaryTopicId: post.primaryTopicId ?? "",
+    relatedTopicIds: post.relatedTopics.map((r) => r.topicId),
+    seriesJa: post.seriesJa ?? "",
+    seriesEn: post.seriesEn ?? "",
+    seriesPart: post.seriesPart?.toString() ?? "",
   };
 
   return (
@@ -48,7 +64,11 @@ export default async function EditContentPage({
         <ContentStatusActions id={post.id} currentStatus={post.status} />
       </div>
 
-      <ContentForm initialData={initialData} teachers={teachers} />
+      <ContentForm
+        initialData={initialData}
+        teachers={teachers}
+        topics={topics}
+      />
     </div>
   );
 }

@@ -357,6 +357,22 @@ The content list page provides:
 | Media URL | No | A link to audio or video file (for Audio/Video types) |
 | Scheduled At | No | If status is "Scheduled", set the date/time to publish |
 
+#### Teaching fields (Dharma Articles and MSBJ Link)
+
+The **Teaching** box at the bottom of the form controls where a teaching appears on the public site. Leave it empty for ordinary posts.
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| Format | No | **Dharma Article** lists the post on the dharma articles page (`/blog`). **MSBJ Link** lists it on `/teachings/msbj-link`. **None** keeps it off both lists. |
+| Display date | No | The date shown on the post and used to sort the lists (newest first) |
+| Talk date | No | The date the talk was given, if different from the display date |
+| Issue number | No | MSBJ Link issue number (digits only) |
+| Talk number | No | Talk number as printed, for example 第3回 |
+| Primary topic | No | The main topic. The post appears on that topic's page under **Teachings by topic**. |
+| Related topics | No | Other topics the post also appears under |
+| Series (JA/EN), Part in series | No | Posts with the same series name show previous/next links in part order |
+| Editorial note | No | Internal note for editors. It is never shown on the site. |
+
 3. Click **Save**.
 
 ### Editing Content
@@ -609,6 +625,7 @@ Manage the book catalog displayed on the site.
 |-------|-----------|-------------|
 | Slug (JA/EN) | Yes (JA) | URL-friendly identifier |
 | Title (JA/EN) | Yes (JA) | Book title |
+| Subtitle (JA/EN) | No | Shown under the title on the home page and the books page |
 | Author (JA/EN) | No | Author name |
 | Description (JA/EN) | No | Book description or summary |
 | Image URL | No | Link to the book cover image |
