@@ -153,3 +153,21 @@ Phase 5 is complete except `/history` and `/organization-info`, which wait for t
 Safety: dry run by default; `--apply --host=<host>` to write; new posts start in `REVIEW`; `--publish` moves only this import's `REVIEW` posts to `PUBLISHED` with `publishedAt` = display date. Existing slugs are never overwritten (same-format posts only get empty fields filled; any other post with the slug is reported as a conflict and skipped). Nothing is deleted. EN fields stay empty: EN listings omit untranslated teachings.
 
 Verified on the local DB: dry run, apply (30 created, 7 topics), re-run (30 unchanged). Unit tests: `tests/unit/lib/template-teachings-import.test.ts` (3).
+
+## Phase 6b: teaching pages (2026-12-14)
+
+| Route | Before | After |
+| --- | --- | --- |
+| `/teachings` | List of every published post | Template "教えに触れる" landing: topics (Topic rows), formats, related links. Other published posts (legacy pages, audio, video) are still listed after it (`data-tpl-extra`) and keep `/teachings/[slug]` |
+| `/teachings/topics/[topic]` | (new) | Teachings whose primary or related topic it is, newest first; other topics |
+| `/teachings/msbj-link`, `/teachings/msbj-link/[slug]` | (new) | MSBJ Link list and reading pages (`format = MSBJ_LINK`) |
+| `/blog` | Blog posts (`type = BLOG`) | Dharma Articles list (`format = DHARMA_ARTICLE`, thumbnails); blog posts still listed after it (`data-tpl-extra`) |
+| `/blog/[slug]` | Blog post | Dharma article reading page with series navigation (前の記事 / 次の記事); blog posts render in the same layout |
+
+- Series: a second additive migration (`20261214010000_template_v1_teaching_series`: `seriesJa`, `seriesEn`, `seriesPart` + index, with `down.sql`) stores the template's 連載 navigation; the import fills it (5 series, 14 articles). Prev/next links are computed from the published posts of the series.
+- Order: display date, then publish date, then slug descending (matches the template for same-day posts).
+- EN: lists and pages show only teachings with an English title and body; topics show their EN fields. No JA fallback.
+- Legacy index posts `dharma-article` and `msbj-link` are no longer listed on `/teachings` (their redirects to `/blog` and `/teachings/msbj-link` are Phase 9).
+- Visual: all 39 teaching pages under the gate; full run 275/275.
+
+E2E (Phase 6b): `content.spec.ts` with one worker: 6 passed, including 3.14 (a published post still appears on `/teachings`, in the list after the template sections) and 3.15/3.16. 3.13 fails because the admin content edit page has no Delete button; that page is untouched by this migration, and in the baseline run the test was skipped (with several workers its shared `postId` is lost), so the failure was hidden, not introduced. Navigation: 18 passed. Unit: 79/80 (the stale role-count test).

@@ -322,6 +322,9 @@ model ContentPost {
   talkNumber     String? // original talk number, kept separate from the issue number
   editorialNote  String? // why this primary topic was chosen; admin only, never rendered
   primaryTopicId String?
+  seriesJa       String? // series title (連載), e.g. 日中、睡眠、夢; posts sharing it form the series
+  seriesEn       String?
+  seriesPart     Int? // 1-based position in the series
 
   teacher       Teacher?              @relation(fields: [teacherId], references: [id])
   author        User?                 @relation(fields: [authorId], references: [id])
@@ -332,6 +335,7 @@ model ContentPost {
   @@index([type])
   @@index([primaryTopicId])
   @@index([format, displayDate])
+  @@index([seriesJa, seriesPart])
   @@map("content_posts")
 }
 

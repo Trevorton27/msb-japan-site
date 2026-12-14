@@ -14,8 +14,7 @@ export const VIEWPORTS = [
   { name: "375", width: 375, height: 812 },
 ] as const;
 
-// Migrated routes. Teaching pages (dharma-*, link-*, topic-*) are added once
-// their records exist; their slugs follow the route map.
+// Migrated routes.
 const APP_ROUTES: Record<string, string> = {
   "index.html": "/ja",
   "start.html": "/ja/start",
@@ -30,7 +29,21 @@ const APP_ROUTES: Record<string, string> = {
   "resources.html": "/ja/books",
   "video-teachings.html": "/ja/videos",
   "lineage.html": "/ja/lineage/longchen-nyingtik",
+  "wisdom.html": "/ja/teachings",
+  "msbj-link.html": "/ja/teachings/msbj-link",
+  "dharma-articles.html": "/ja/blog",
 };
+
+// Teaching pages, once imported (scripts/import-template-v1-teachings.ts).
+// Slug rule from docs/template-v1-route-map.md.
+function teachingRoute(file: string): string | null {
+  const stem = file.replace(/\.html$/, "");
+  if (stem === "dharma-articles") return null;
+  if (stem.startsWith("topic-")) return `/ja/teachings/topics/${stem.slice("topic-".length)}`;
+  if (stem.startsWith("dharma-")) return `/ja/blog/${stem.slice("dharma-".length).toLowerCase()}`;
+  if (stem.startsWith("link-")) return `/ja/teachings/msbj-link/${stem.slice("link-".length).toLowerCase()}`;
+  return null;
+}
 
 const SITE_DIR = join(process.cwd(), "vendor/template-v1/site");
 
@@ -40,7 +53,7 @@ export const PAGES: PagePair[] = readdirSync(SITE_DIR)
   .map((file) => ({
     name: file.replace(/\.html$/, ""),
     template: `/${file}`,
-    app: APP_ROUTES[file] ?? null,
+    app: APP_ROUTES[file] ?? teachingRoute(file),
   }));
 
 // The app keeps Shippori Mincho and Noto Sans JP 300 (AGENTS.md), so the

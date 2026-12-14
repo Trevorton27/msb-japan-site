@@ -29,6 +29,58 @@ import { PrismaClient, type TeachingFormat } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 
 const VENDOR = join(process.cwd(), "vendor/template-v1");
+
+/** EN for the seven topics: translations of the template JA, logged in
+ *  docs/translations-en.md for MSBJ review. Set only when the field is empty. */
+export const TOPIC_EN: Record<
+  string,
+  { title: string; prompt: string; scope: string }
+> = {
+  "self-reflection": {
+    title: "Self-Reflection",
+    prompt: "What is happening in my own mind?",
+    scope:
+      "Looking at our emotions, self-clinging and the reactions we repeat without noticing, to understand how the mind works.",
+  },
+  "four-immeasurables": {
+    title: "The Four Immeasurables",
+    prompt:
+      "Cultivating loving-kindness, compassion, joy and an impartial heart.",
+    scope:
+      "The meaning of loving-kindness, compassion, joy and equanimity, and teachings on cultivating these four qualities of heart.",
+  },
+  relationships: {
+    title: "Relationships with Others",
+    prompt: "How do we open our hearts while caring for others?",
+    scope:
+      "Looking at our close relationships through tsewa (warmth of heart) and lenchak (affection entangled with attachment).",
+  },
+  emptiness: {
+    title: "Emptiness and How Things Appear",
+    prompt: "Are we and the world really as we see them?",
+    scope:
+      "Learning about emptiness, selflessness, interdependence, the nature of mind and buddha nature.",
+  },
+  "mind-training": {
+    title: "Mind Training",
+    prompt: "How do we meet the events of everyday life?",
+    scope:
+      "Lojong, and practices for turning the mind around amid joys and difficulties.",
+  },
+  "meditation-practice": {
+    title: "Meditation Practice",
+    prompt: "In meditation, what do we pay attention to, and how do we work?",
+    scope:
+      "Shamatha, working with thoughts, obstacles to meditation, and practical ways of maintaining awareness.",
+  },
+  "refuge-teacher": {
+    title: "Refuge, Devotion and the Teacher",
+    prompt:
+      "Knowing what we rely on along the Buddhist path, and reflecting on our relationship with the teacher.",
+    scope:
+      "Learning about refuge in the Three Jewels, devotion, the teacher–student relationship, the lineage and the sangha.",
+  },
+};
 const IMAGE_BASE = "/images/tpl/";
 
 type TopicJson = { slug: string; title: string; prompt: string; scope: string };
@@ -53,6 +105,8 @@ export type ParsedTeaching = {
   primaryTopic: string;
   relatedTopics: string[];
   editorialNote: string;
+  seriesJa: string | null;
+  seriesPart: number | null;
 };
 
 /** dharma-2020-12-09.html → 2020-12-09; link-link1.html → link1 (see route map). */
@@ -109,6 +163,14 @@ export function parseTeaching(entry: EntryJson, html: string): ParsedTeaching {
   img?.remove();
   article.querySelectorAll(".photo-credit").forEach((el) => el.remove());
   const src = img?.getAttribute("src") ?? null;
+  // Series navigation: <nav aria-label="連載「…」"><p>…（2 / 3）</p>…</nav>
+  const nav = doc.querySelector('nav[aria-label^="連載"]');
+  const seriesJa =
+    nav?.getAttribute("aria-label")?.match(/^連載「(.+)」$/)?.[1] ?? null;
+  const partMatch = nav
+    ?.querySelector("p")
+    ?.textContent?.match(/（\s*(\d+)\s*\/\s*\d+\s*）/);
+  const seriesPart = partMatch ? Number(partMatch[1]) : null;
   return {
     slugJa: teachingSlug(entry.path),
     titleJa: entry.title,
@@ -121,6 +183,8 @@ export function parseTeaching(entry: EntryJson, html: string): ParsedTeaching {
     primaryTopic: entry.primaryTheme,
     relatedTopics: entry.relatedThemes.filter((t) => t !== entry.primaryTheme),
     editorialNote: entry.editorialRationale,
+    seriesJa,
+    seriesPart,
   };
 }
 
@@ -171,8 +235,23 @@ async function main() {
       const existing = await prisma.topic.findUnique({
         where: { slug: t.slug },
       });
+      const en = TOPIC_EN[t.slug];
       if (existing) {
         topicIds.set(t.slug, existing.id);
+        const fill: Record<string, string> = {};
+        if (en && !existing.titleEn) fill.titleEn = en.title;
+        if (en && !existing.promptEn) fill.promptEn = en.prompt;
+        if (en && !existing.scopeEn) fill.scopeEn = en.scope;
+        if (Object.keys(fill).length) {
+          console.log(
+            `${verb("fill")} topic ${Object.keys(fill).join(", ")}: ${t.slug}`
+          );
+          if (apply)
+            await prisma.topic.update({
+              where: { id: existing.id },
+              data: fill,
+            });
+        }
         continue;
       }
       console.log(`${verb("create")} topic: ${t.slug} (${t.title})`);
@@ -183,6 +262,9 @@ async function main() {
             titleJa: t.title,
             promptJa: t.prompt,
             scopeJa: t.scope,
+            titleEn: en?.title,
+            promptEn: en?.prompt,
+            scopeEn: en?.scope,
             sortOrder: i,
           },
         });
@@ -223,6 +305,8 @@ async function main() {
               issueNumber: t.issueNumber,
               imageUrl: t.imageUrl,
               editorialNote: t.editorialNote,
+              seriesJa: t.seriesJa,
+              seriesPart: t.seriesPart,
               primaryTopicId,
               relatedTopics: {
                 create: t.relatedTopics
@@ -254,6 +338,9 @@ async function main() {
       if (!existing.primaryTopicId && primaryTopicId)
         fill.primaryTopicId = primaryTopicId;
       if (!existing.bodyJa) fill.bodyJa = t.bodyJa;
+      if (!existing.seriesJa && t.seriesJa) fill.seriesJa = t.seriesJa;
+      if (existing.seriesPart == null && t.seriesPart != null)
+        fill.seriesPart = t.seriesPart;
       if (Object.keys(fill).length) {
         counts.filled++;
         console.log(

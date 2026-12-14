@@ -2896,3 +2896,73 @@ Note: these talks were given in English. If MSB has their original English title
 ### The Longchen Nyingtik Lineage (`/en/lineage/longchen-nyingtik`) — `src/content/tpl/lineage.ts`
 
 No new translation: the English is the approved outline v11 text (excerpted from mangalashribhuti.org), which covers the same content as the template's Japanese. New strings only: page title "The Longchen Nyingtik Lineage", back link "Back to Teachers and Lineage", image alt "A thangka shown with the introduction to the Longchen Nyingtik lineage".
+
+### Teaching pages — `src/content/tpl/teachings.ts`
+
+(X stands for a series title; 1 / 2 for its position.)
+
+| Japanese (template) | English |
+| --- | --- |
+| ダルマ・アーティクル | Dharma Article |
+| MSBJリンク | MSBJ Link |
+| 教えに触れる | Explore the Teachings |
+| 心の働きに目を向け、日々の体験を通して、いつもの物事の見方を問い直す。 | Turn your attention to how the mind works and, through everyday experience, question your usual way of seeing things. |
+| 葉の間から伸びる蓮のつぼみ | A lotus bud rising between the leaves |
+| テーマから探す | Browse by Theme |
+| 形式から探す | Browse by Format |
+| 記事 | Articles |
+| ダルマ・アーティクル | Dharma Articles |
+| 短編法話 | Short Teachings |
+| MSBJリンク | MSBJ Link |
+| ビデオ法話 | Video Teachings |
+| 日本語字幕付きビデオ法話 | Video Teachings with Japanese Subtitles |
+| 書籍 | Books |
+| リンポチェの著書 | Rinpoche's Books |
+| 関連する学びと実践 | Related Study and Practice |
+| 月例座禅会 | Monthly One-Day Meditation Retreat |
+| シェダで古典を学ぶ | Study the Classics in Shedra |
+| このテーマの教え | Teachings on This Theme |
+| ほかのテーマ | Other Themes |
+| テーマから探すに戻る | Back to Browse by Theme |
+| MSBJリンク | MSBJ Link |
+| リンポチェの短編法話を日本語で読む。 | Read Rinpoche's short teachings in Japanese. |
+| 短編法話を読む | Read the Short Teachings |
+| リンポチェの法話「パーソナルリンク」の要約を日本語に訳したシリーズです。 | A series of Japanese translations of summaries of Rinpoche's “Personal Link” teachings. |
+| 教えに触れるに戻る | Back to Explore the Teachings |
+| ダルマ・アーティクル | Dharma Articles |
+| リンポチェの法話と、MSB Japanの活動に関する記事。 | Rinpoche's teachings, and articles about MSB Japan's activities. |
+| 教えに触れるに戻る | Back to Explore the Teachings |
+| ダルマ・アーティクルの一覧に戻る | Back to the list of Dharma Articles |
+| MSBJリンクの一覧に戻る | Back to the list of MSBJ Link teachings |
+| 連載「X」 | Series: “X” |
+| X（1 / 2） | X (1 / 2) |
+| 前の記事 | Previous article |
+| 次の記事 | Next article |
+
+#### Teaching topics (Topic rows) — `scripts/import-template-v1-teachings.ts` (`TOPIC_EN`)
+
+| Japanese (template) | English |
+| --- | --- |
+| 自己内省 | Self-Reflection |
+| 自分の心には、何が起きているのか。 | What is happening in my own mind? |
+| 感情や我執、無意識に繰り返す反応を見つめ、心の働きを知る。 | Looking at our emotions, self-clinging and the reactions we repeat without noticing, to understand how the mind works. |
+| 四無量心 | The Four Immeasurables |
+| 慈しみ、慈悲、喜び、分け隔てのない心を育てる。 | Cultivating loving-kindness, compassion, joy and an impartial heart. |
+| 慈・悲・喜・捨の意味と、四つの心を育てる教え。 | The meaning of loving-kindness, compassion, joy and equanimity, and teachings on cultivating these four qualities of heart. |
+| 人との関わり | Relationships with Others |
+| 相手を思いながら、どう心を開いていくか。 | How do we open our hearts while caring for others? |
+| ツェワ（心の温かさ）やレンチャック（執着が絡む愛情）を手がかりに、身近な関係を見つめる。 | Looking at our close relationships through tsewa (warmth of heart) and lenchak (affection entangled with attachment). |
+| 空性とものの見え方 | Emptiness and How Things Appear |
+| 自分や世界は、見えているとおりなのだろうか。 | Are we and the world really as we see them? |
+| 空性、無我、縁起、心の本性や仏性について学ぶ。 | Learning about emptiness, selflessness, interdependence, the nature of mind and buddha nature. |
+| 心の訓練 | Mind Training |
+| 日々の出来事に、どう向き合うか。 | How do we meet the events of everyday life? |
+| ロジョンや、喜び・困難のなかで心の向きを変える実践。 | Lojong, and practices for turning the mind around amid joys and difficulties. |
+| 瞑想の実践 | Meditation Practice |
+| 瞑想のとき、何に注意を向け、どう取り組むか。 | In meditation, what do we pay attention to, and how do we work? |
+| シャマタ、思考の扱い方、瞑想の障害、気づきを保つ具体的な方法。 | Shamatha, working with thoughts, obstacles to meditation, and practical ways of maintaining awareness. |
+| 帰依・敬信と師 | Refuge, Devotion and the Teacher |
+| 仏道の拠り所を知り、師との関係を考える。 | Knowing what we rely on along the Buddhist path, and reflecting on our relationship with the teacher. |
+| 三宝への帰依、敬信、師弟関係、系譜やサンガについて学ぶ。 | Learning about refuge in the Three Jewels, devotion, the teacher–student relationship, the lineage and the sangha. |
+
+Notes: レンチャック is romanized "lenchak". The MSBJ Link page lead (リンポチェの短編法話を日本語で読む。) and intro say the series is in Japanese; translated as written. The 30 teachings themselves have no English yet, so EN teaching lists are empty until translations are added in the admin.

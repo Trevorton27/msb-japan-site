@@ -13,7 +13,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { PNG } from "pngjs";
 import pixelmatch from "pixelmatch";
-import { NORMALIZE_FONTS_CSS, NORMALIZE_FONTS_LINK, PAGES, VIEWPORTS } from "./pages";
+import {
+  NORMALIZE_FONTS_CSS,
+  NORMALIZE_FONTS_LINK,
+  PAGES,
+  VIEWPORTS,
+} from "./pages";
 
 const APP_URL = process.env.APP_URL ?? "http://localhost:3000";
 const OUT = join(process.cwd(), "tests/visual/output/compare");
@@ -22,7 +27,9 @@ const MAX_DIFF_RATIO = Number(process.env.MAX_DIFF_RATIO ?? 0.001);
 
 async function settle(page: Page) {
   await page.evaluate(async () => {
-    document.querySelectorAll("img[loading=lazy]").forEach((img) => img.setAttribute("loading", "eager"));
+    document
+      .querySelectorAll("img[loading=lazy]")
+      .forEach((img) => img.setAttribute("loading", "eager"));
     await Promise.all(
       Array.from(document.images)
         .filter((img) => !img.complete)
@@ -50,40 +57,66 @@ async function openTemplate(page: Page, path: string) {
   // Source credits inside <main> (links to the old msbjapan.org pages, "edited
   // from ... profiles") are prototype provenance notes, not site copy (named
   // exception 8), so the app omits them.
-  await page.addStyleTag({ content: "main .photo-credit { display: none !important; }" });
+  await page.addStyleTag({
+    content: "main .photo-credit { display: none !important; }",
+  });
   await page.addStyleTag({ content: HIDE_EMBEDS });
   await settle(page);
 }
 
 async function openApp(page: Page, path: string) {
   await page.goto(`${APP_URL}${path}`, { waitUntil: "load" });
-  await page.addStyleTag({ content: ".tpl-utility, [data-tpl-extra] { display: none !important; }" });
+  await page.addStyleTag({
+    content: ".tpl-utility, [data-tpl-extra] { display: none !important; }",
+  });
   await page.addStyleTag({ content: HIDE_EMBEDS });
   await settle(page);
 }
 
-type Result = { name: string; width: number; height: number; diffPixels: number; ratio: number };
+type Result = {
+  name: string;
+  width: number;
+  height: number;
+  diffPixels: number;
+  ratio: number;
+};
 
 function diff(name: string, a: Buffer, b: Buffer): Result {
   const ref = PNG.sync.read(a);
   const app = PNG.sync.read(b);
   const width = Math.max(ref.width, app.width);
-  const height = Math.max(ref.height, app.height);
+  // Element screenshots of fractional-height boxes round to whole pixels, so
+  // the same layout can come out 1px taller on one side, and the bottom row
+  // blends with whatever sits below the element. A 1px height difference is
+  // treated as rounding and the bottom row is dropped; anything larger counts
+  // as differing pixels.
+  const height =
+    Math.abs(ref.height - app.height) <= 1
+      ? Math.min(ref.height, app.height) - 1
+      : Math.max(ref.height, app.height);
   // Pad both to the same size; any height difference counts as differing pixels.
   const pad = (img: PNG) => {
     const out = new PNG({ width, height, fill: true });
     out.data.fill(255);
-    PNG.bitblt(img, out, 0, 0, img.width, img.height, 0, 0);
+    PNG.bitblt(img, out, 0, 0, img.width, Math.min(img.height, height), 0, 0);
     return out;
   };
   const r = pad(ref);
   const p = pad(app);
   const d = new PNG({ width, height });
-  const diffPixels = pixelmatch(r.data, p.data, d.data, width, height, { threshold: 0.1 });
+  const diffPixels = pixelmatch(r.data, p.data, d.data, width, height, {
+    threshold: 0.1,
+  });
   const file = join(OUT, `${name}.diff.png`);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, PNG.sync.write(d));
-  const result = { name, width, height, diffPixels, ratio: diffPixels / (width * height) };
+  const result = {
+    name,
+    width,
+    height,
+    diffPixels,
+    ratio: diffPixels / (width * height),
+  };
   writeFileSync(join(OUT, `${name}.json`), JSON.stringify(result, null, 2));
   return result;
 }
@@ -96,22 +129,37 @@ async function shoot(target: Page | Locator, fullPage = true) {
 
 for (const vp of VIEWPORTS) {
   test.describe(`@ ${vp.name}`, () => {
-    test.use({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1 });
+    test.use({
+      viewport: { width: vp.width, height: vp.height },
+      deviceScaleFactor: 1,
+    });
 
     // The shared shell: the header is compared on every viewport, closed and
     // with the menu open. The footer differs by design (named exception 5).
     test("shell: header", async ({ browser }) => {
-      const t = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
-      const a = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
+      const t = await browser.newPage({
+        viewport: { width: vp.width, height: vp.height },
+      });
+      const a = await browser.newPage({
+        viewport: { width: vp.width, height: vp.height },
+      });
       await openTemplate(t, "/about.html");
       await openApp(a, "/ja/about");
-      const r = diff(`${vp.name}/shell-header`, await shoot(t.locator("header")), await shoot(a.locator(".tpl-shell header")));
+      const r = diff(
+        `${vp.name}/shell-header`,
+        await shoot(t.locator("header")),
+        await shoot(a.locator(".tpl-shell header"))
+      );
       expect(r.ratio, JSON.stringify(r)).toBeLessThanOrEqual(MAX_DIFF_RATIO);
     });
 
     test("shell: menu open", async ({ browser }) => {
-      const t = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
-      const a = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
+      const t = await browser.newPage({
+        viewport: { width: vp.width, height: vp.height },
+      });
+      const a = await browser.newPage({
+        viewport: { width: vp.width, height: vp.height },
+      });
       await openTemplate(t, "/about.html");
       await openApp(a, "/ja/about");
       const shots: Buffer[] = [];
@@ -123,7 +171,11 @@ for (const vp of VIEWPORTS) {
         } else {
           await page.locator(".desktop-menu details summary").click();
           await page.mouse.move(0, 0);
-          shots.push(await page.locator(".desktop-menu .submenu").screenshot({ animations: "disabled" }));
+          shots.push(
+            await page
+              .locator(".desktop-menu .submenu")
+              .screenshot({ animations: "disabled" })
+          );
         }
       }
       const r = diff(`${vp.name}/shell-menu-open`, shots[0]!, shots[1]!);
@@ -132,12 +184,23 @@ for (const vp of VIEWPORTS) {
 
     for (const p of PAGES.filter((x) => x.app)) {
       test(`page: ${p.name}`, async ({ browser }) => {
-        const t = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
-        const a = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
+        const t = await browser.newPage({
+          viewport: { width: vp.width, height: vp.height },
+        });
+        const a = await browser.newPage({
+          viewport: { width: vp.width, height: vp.height },
+        });
         await openTemplate(t, p.template);
         await openApp(a, p.app!);
-        // Compare <main> content; the shell has its own tests above.
-        const r = diff(`${vp.name}/${p.name}`, await shoot(t.locator("main")), await shoot(a.locator("main")));
+        // Compare <main> content; the shell has its own tests above. On the app
+        // side the page root inside <main> is used: <main> there is a flex item,
+        // so it keeps the last child's bottom margin, which in the template
+        // collapses out of <main>. The page itself renders the same.
+        const r = diff(
+          `${vp.name}/${p.name}`,
+          await shoot(t.locator("main")),
+          await shoot(a.locator("main > .tpl"))
+        );
         expect(r.ratio, JSON.stringify(r)).toBeLessThanOrEqual(MAX_DIFF_RATIO);
       });
     }

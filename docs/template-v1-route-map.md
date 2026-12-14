@@ -11,12 +11,12 @@ The template's `.html` filenames were never public URLs, so they need no redirec
 | `index.html` | `/` | Reuse the route, rebuild the page | Static copy; `Book` |
 | `start.html` | `/start` | Reuse, rebuild | Static copy |
 | `about.html` (`#vision`, `#sangha`, `#centers`) | `/about` | Reuse, rebuild | Static copy (centers too, until the production `DharmaCenter` rows are confirmed) |
-| `wisdom.html` | `/teachings` | Reuse as the landing page for discovering teachings | `Topic` plus ContentPost counts |
-| `topic-*.html` (7) | `/teachings/topics/[topic]` | New | ContentPost × Topic |
-| `msbj-link.html` | `/teachings/msbj-link` | New static segment, which takes precedence over `[slug]` | ContentPost, `format = MSBJ_LINK` |
-| `link-*.html` (4) | `/teachings/msbj-link/[slug]` | New | ContentPost |
-| `dharma-articles.html` | `/blog` | Reuse, rebuild the listing | ContentPost, `format = DHARMA_ARTICLE` |
-| `dharma-*.html` (26) | `/blog/[slug]` | Reuse, rebuild the layout | ContentPost (imported) |
+| `wisdom.html` | `/teachings` | Reuse as the landing page (done, Phase 6) | `Topic`; other published posts listed after it |
+| `topic-*.html` (7) | `/teachings/topics/[topic]` | New (done, Phase 6) | ContentPost × Topic (primary or related) |
+| `msbj-link.html` | `/teachings/msbj-link` | New static segment, which takes precedence over `[slug]` (done, Phase 6) | ContentPost, `format = MSBJ_LINK` |
+| `link-*.html` (4) | `/teachings/msbj-link/[slug]` | New (done, Phase 6) | ContentPost |
+| `dharma-articles.html` | `/blog` | Reuse, rebuild the listing (done, Phase 6) | ContentPost, `format = DHARMA_ARTICLE`; BLOG posts listed after it |
+| `dharma-*.html` (26) | `/blog/[slug]` | Reuse, rebuild the layout (done, Phase 6) | ContentPost (imported), series nav |
 | `video-teachings.html` | `/videos` | Reuse, rebuild (done, Phase 5) | `Video` |
 | `participate.html` | `/participate` | New | `getPublishedEvents()` |
 | `practice.html` | `/participate/practice` | New (done, Phase 5) | Static copy |

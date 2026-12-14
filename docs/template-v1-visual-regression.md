@@ -40,6 +40,12 @@ Results go in `tests/visual/output/compare/<viewport>/<name>.{diff.png,json}`.
 
 **Target:** 0% differing pixels. Any page above 0.1% blocks the phase until it is fixed or added below as a named exception.
 
+## Measurement notes
+
+- On the app side the page root inside `<main>` (`main > .tpl`) is captured: the app's `<main>` is a flex item, so it keeps the last child's bottom margin, which collapses out of `<main>` in the template. The rendered pages are the same.
+- A 1px height difference between the two captures is treated as rounding, and the bottom pixel row (which blends with whatever is below) is dropped. Larger height differences count as differing pixels.
+- Run with `--workers 2` or fewer: more workers run out of memory in this sandbox and time out.
+
 ## Named exceptions
 
 | # | Where | Difference | Reason |
@@ -71,5 +77,7 @@ Results go in `tests/visual/output/compare/<viewport>/<name>.{diff.png,json}`.
 | 2026-12-14 | `resources` vs `/ja/books` (local DB with the three template books) | 0% | 0% | 0% | 0% | 0% |
 | 2026-12-14 | `video-teachings` vs `/ja/videos` (local DB with the five template videos; embeds hidden, exception 4) | 0% | 0% | 0.044% | 0% | 0.026% |
 | 2026-12-14 | `lineage` vs `/ja/lineage/longchen-nyingtik` (exception 8) | 0.088% | 0.054% | 0.053% | 0.087% | 0.082% |
+| 2026-12-14 | Teaching pages: `wisdom`, `msbj-link`, `dharma-articles`, 7 `topic-*`, 26 `dharma-*`, 4 `link-*` (local DB after the import with `--publish`) | worst 0.058% (`link-2019-01-21`); all 39 pages under the gate at every viewport | | | | |
+| 2026-12-14 | **Full run: 55 comparisons × 5 viewports = 275, all under 0.1%** | | | | | |
 
 All shell results are under the 0.1% gate. The few differing pixels are anti-aliasing at glyph edges.
