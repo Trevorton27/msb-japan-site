@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import Link from "next/link";
 
 interface CalendarEvent {
@@ -31,7 +31,7 @@ export function EventCalendar({
   const startOffset = firstDay.getDay();
   const daysInMonth = lastDay.getDate();
 
-  const eventsByDay = useMemo(() => {
+  const eventsByDay = (() => {
     const map = new Map<number, CalendarEvent[]>();
     for (const event of events) {
       const d = new Date(event.startsAt);
@@ -42,7 +42,7 @@ export function EventCalendar({
       }
     }
     return map;
-  }, [events, year, month]);
+  })();
 
   const today = new Date();
   const isCurrentMonth =

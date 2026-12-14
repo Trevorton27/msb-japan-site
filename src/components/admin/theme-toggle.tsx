@@ -1,21 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+
+// The admin layout's inline script applies the stored theme class before
+// hydration; this only reads the stored value so the icon matches.
+const subscribe = () => () => {};
+function getStoredDark() {
+  try {
+    return localStorage.getItem("admin-theme") === "dark";
+  } catch {
+    return false;
+  }
+}
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState(false);
-
-  useEffect(() => {
-    const stored = localStorage.getItem("admin-theme");
-    if (stored === "dark") {
-      document.documentElement.classList.add("dark");
-      setDark(true);
-    }
-  }, []);
+  const storedDark = useSyncExternalStore(subscribe, getStoredDark, () => false);
+  const [override, setOverride] = useState<boolean | null>(null);
+  const dark = override ?? storedDark;
 
   function toggle() {
     const next = !dark;
-    setDark(next);
+    setOverride(next);
     document.documentElement.classList.toggle("dark", next);
     localStorage.setItem("admin-theme", next ? "dark" : "light");
   }

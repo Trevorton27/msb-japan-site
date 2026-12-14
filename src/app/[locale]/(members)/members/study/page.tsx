@@ -12,24 +12,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const RESOURCE_TYPE_KEYS: Record<ResourceType, keyof ReturnType<typeof buildTypeLabels>> = {
-  ARTICLE: "article",
-  PDF: "pdf",
-  AUDIO: "audio",
-  VIDEO: "video",
-  LINK: "link",
-  PRACTICE_TEXT: "practiceText",
-  COURSE_MATERIAL: "courseMaterial",
-  RETREAT_MATERIAL: "retreatMaterial",
-};
-
-function buildTypeLabels(study: {
-  article: string; pdf: string; audio: string; video: string; link: string;
-  practiceText: string; courseMaterial: string; retreatMaterial: string;
-}) {
-  return study;
-}
-
 export default async function MemberStudyPage({
   params,
   searchParams,

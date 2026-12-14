@@ -109,7 +109,6 @@ export function MemberEventsClient({
         {events.map((event) => {
           const isRegistered = registrations.has(event.id);
           const isPending = pending === event.id;
-          const slug = locale === "en" ? (event.slugEn ?? event.slugJa) : event.slugJa;
           const venueName = event.venue
             ? t(locale, event.venue.nameJa, event.venue.nameEn)
             : null;

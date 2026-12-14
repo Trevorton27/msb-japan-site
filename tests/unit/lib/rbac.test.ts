@@ -11,8 +11,8 @@ describe("RBAC permissions", () => {
     expect(ALL_PERMISSIONS).toHaveLength(15);
   });
 
-  it("defines 7 roles", () => {
-    expect(Object.keys(ROLES)).toHaveLength(7);
+  it("defines 8 roles", () => {
+    expect(Object.keys(ROLES)).toHaveLength(8);
   });
 
   it("Administrator has all permissions", () => {

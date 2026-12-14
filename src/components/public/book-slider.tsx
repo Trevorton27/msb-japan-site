@@ -12,8 +12,8 @@ interface BookCard {
 
 export function BookSlider({
   books,
-  heading,
-  learnMoreLabel,
+  heading: _heading,
+  learnMoreLabel: _learnMoreLabel,
 }: {
   books: BookCard[];
   heading: string;

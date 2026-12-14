@@ -5,7 +5,6 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { getCurrentUser } from "@/lib/auth/rbac";
 import { getMemberUpcomingEvents, getMemberEventRegistrations } from "@/server/queries/member-events";
-import { t } from "@/lib/admin-locale";
 import { MemberEventsClient } from "./events-client";
 
 export const metadata: Metadata = {

@@ -33,7 +33,7 @@ export default async function DharmaCenterDetailPage({
   const { locale, slug } = await params;
   if (!isValidLocale(locale)) notFound();
 
-  const [center, dict] = await Promise.all([
+  const [center] = await Promise.all([
     getCenterBySlug(slug, locale as Locale),
     getDictionary(locale as Locale),
   ]);

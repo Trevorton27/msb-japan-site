@@ -4,7 +4,6 @@ import { requirePermission } from "@/lib/auth/rbac";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 import { getUserById } from "@/server/actions/users";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { getAdminLocale, t } from "@/lib/admin-locale";
 import { SanghaMemberToggle } from "@/components/admin/sangha-member-toggle";

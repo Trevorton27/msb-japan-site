@@ -50,8 +50,30 @@ export function GoogleCalendarSettings({ labels, returnTo }: Props) {
   const [removeEvents, setRemoveEvents] = useState(true);
   const [syncResult, setSyncResult] = useState<BatchSyncResult | null>(null);
 
+  // `loading` starts true, so the first load (from the effect below) doesn't
+  // need to set it; reloads go through loadStatus.
+  // State is only set in promise callbacks, never synchronously.
+  const fetchStatus = () =>
+    fetch("/api/google-calendar/token")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success) setStatus(data);
+        else toast.error(data.error || "Failed to load status");
+      })
+      .catch(() => {
+        toast.error("Failed to load status");
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+
+  const loadStatus = async () => {
+    setLoading(true);
+    await fetchStatus();
+  };
+
   useEffect(() => {
-    loadStatus();
+    fetchStatus();
 
     const params = new URLSearchParams(window.location.search);
     if (params.get("success") === "google_calendar_connected") {
@@ -65,19 +87,6 @@ export function GoogleCalendarSettings({ labels, returnTo }: Props) {
     }
   }, []);
 
-  const loadStatus = async () => {
-    try {
-      setLoading(true);
-      const res = await fetch("/api/google-calendar/token");
-      const data = await res.json();
-      if (data.success) setStatus(data);
-      else toast.error(data.error || "Failed to load status");
-    } catch {
-      toast.error("Failed to load status");
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleConnect = () => {
     const params = returnTo

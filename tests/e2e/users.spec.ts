@@ -50,7 +50,6 @@ test.describe("User Management", () => {
     // In the Role modal, pick a different role
     const roleSelect = page.locator('select[name="roleId"]');
     await expect(roleSelect).toBeVisible({ timeout: 3_000 });
-    const options = await roleSelect.locator("option").allInnerTexts();
     const current = await roleSelect.inputValue();
     const next = await roleSelect.locator("option").filter({ hasNot: page.locator(`[value="${current}"]`) }).first().getAttribute("value");
     if (next) {

@@ -5,8 +5,7 @@
  * Editor and Analyst account via the admin UI in beforeAll, then tests access
  * restrictions using those accounts, then deletes them in afterAll.
  */
-import { test as base, expect, chromium } from "@playwright/test";
-import { test as adminTest } from "./fixtures";
+import { test as base, expect } from "@playwright/test";
 
 const BASE = "http://localhost:3000";
 const TS = Date.now();
@@ -83,7 +82,7 @@ base.describe("RBAC – Access Control", () => {
     }
   });
 
-  base.test("2.6 Editor cannot navigate to /admin/users", async ({ browser }) => {
+  base("2.6 Editor cannot navigate to /admin/users", async ({ browser }) => {
     base.skip(!editorCreated, "Editor user was not created");
     const ctx = await browser.newContext();
     const page = await ctx.newPage();
@@ -101,7 +100,7 @@ base.describe("RBAC – Access Control", () => {
     await ctx.close();
   });
 
-  base.test("2.7 Analyst cannot access /admin/content/new", async ({ browser }) => {
+  base("2.7 Analyst cannot access /admin/content/new", async ({ browser }) => {
     base.skip(!analystCreated, "Analyst user was not created");
     const ctx = await browser.newContext();
     const page = await ctx.newPage();
@@ -117,7 +116,7 @@ base.describe("RBAC – Access Control", () => {
     await ctx.close();
   });
 
-  base.test("2.8 Admin can access /admin/orders", async ({ browser }) => {
+  base("2.8 Admin can access /admin/orders", async ({ browser }) => {
     const context = await browser.newContext({
       storageState: "tests/e2e/.auth/admin.json",
     });

@@ -14,6 +14,12 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  // Playwright fixtures receive a `use` callback, which the React hooks
+  // rule mistakes for React's use() hook.
+  {
+    files: ["tests/e2e/**/*.ts"],
+    rules: { "react-hooks/rules-of-hooks": "off" },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

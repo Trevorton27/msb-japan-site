@@ -74,7 +74,7 @@ base.describe("Members Portal – Auth & Access", () => {
     }
   });
 
-  base.test("M-1 unauthenticated user visiting /en/members is redirected to sign-in", async ({ browser }) => {
+  base("M-1 unauthenticated user visiting /en/members is redirected to sign-in", async ({ browser }) => {
     const ctx = await browser.newContext();
     const page = await ctx.newPage();
     await page.goto(`${BASE}/en/members`);
@@ -82,7 +82,7 @@ base.describe("Members Portal – Auth & Access", () => {
     await ctx.close();
   });
 
-  base.test("M-2 member sign-in page is publicly accessible", async ({ browser }) => {
+  base("M-2 member sign-in page is publicly accessible", async ({ browser }) => {
     const ctx = await browser.newContext();
     const page = await ctx.newPage();
     await page.goto(`${BASE}/en/members/sign-in`);
@@ -91,7 +91,7 @@ base.describe("Members Portal – Auth & Access", () => {
     await ctx.close();
   });
 
-  base.test("M-3 member user can sign in and access dashboard", async ({ browser }) => {
+  base("M-3 member user can sign in and access dashboard", async ({ browser }) => {
     base.skip(!memberCreated, "Member user was not created");
     const ctx = await browser.newContext();
     const page = await ctx.newPage();
@@ -100,7 +100,7 @@ base.describe("Members Portal – Auth & Access", () => {
     await ctx.close();
   });
 
-  base.test("M-4 member user can access study library", async ({ browser }) => {
+  base("M-4 member user can access study library", async ({ browser }) => {
     base.skip(!memberCreated, "Member user was not created");
     const ctx = await browser.newContext();
     const page = await ctx.newPage();
@@ -110,7 +110,7 @@ base.describe("Members Portal – Auth & Access", () => {
     await ctx.close();
   });
 
-  base.test("M-5 member user cannot access /admin", async ({ browser }) => {
+  base("M-5 member user cannot access /admin", async ({ browser }) => {
     base.skip(!memberCreated, "Member user was not created");
     const ctx = await browser.newContext();
     const page = await ctx.newPage();
@@ -121,7 +121,7 @@ base.describe("Members Portal – Auth & Access", () => {
     await ctx.close();
   });
 
-  base.test("M-6 admin user can access /en/members dashboard", async ({ browser }) => {
+  base("M-6 admin user can access /en/members dashboard", async ({ browser }) => {
     const ctx = await browser.newContext({ storageState: "tests/e2e/.auth/admin.json" });
     const page = await ctx.newPage();
     await page.goto(`${BASE}/en/members`);
@@ -132,7 +132,7 @@ base.describe("Members Portal – Auth & Access", () => {
     await ctx.close();
   });
 
-  base.test("M-7 unauthorized page is accessible without auth", async ({ browser }) => {
+  base("M-7 unauthorized page is accessible without auth", async ({ browser }) => {
     const ctx = await browser.newContext();
     const page = await ctx.newPage();
     await page.goto(`${BASE}/en/members/unauthorized`);
