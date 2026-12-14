@@ -1,0 +1,69 @@
+# Template v1 route map
+
+Every template page maps to a route in this app. No existing app route is removed.
+
+The template's `.html` filenames were never public URLs, so they need no redirects. Redirects (308) are added only where a new page replaces an existing app URL. Each route exists under both `/ja` and `/en`.
+
+## Template pages
+
+| Template page | Route | Action | Data |
+| --- | --- | --- | --- |
+| `index.html` | `/` | Reuse the route, rebuild the page | Static copy; `Book`, `DharmaCenter` |
+| `start.html` | `/start` | Reuse, rebuild | Static copy |
+| `about.html` (`#vision`, `#sangha`, `#centers`) | `/about` | Reuse, rebuild | Static copy; `DharmaCenter` |
+| `wisdom.html` | `/teachings` | Reuse as the landing page for discovering teachings | `Topic` plus ContentPost counts |
+| `topic-*.html` (7) | `/teachings/topics/[topic]` | New | ContentPost × Topic |
+| `msbj-link.html` | `/teachings/msbj-link` | New static segment, which takes precedence over `[slug]` | ContentPost, `format = MSBJ_LINK` |
+| `link-*.html` (4) | `/teachings/msbj-link/[slug]` | New | ContentPost |
+| `dharma-articles.html` | `/blog` | Reuse, rebuild the listing | ContentPost, `format = DHARMA_ARTICLE` |
+| `dharma-*.html` (26) | `/blog/[slug]` | Reuse, rebuild the layout | ContentPost (imported) |
+| `video-teachings.html` | `/videos` | Reuse, rebuild | `Video` |
+| `participate.html` | `/participate` | New | `getPublishedEvents()` |
+| `practice.html` | `/participate/practice` | New | Static copy |
+| `shedra.html` | `/participate/shedra` | New | Static copy |
+| `nyingma-summer-seminar.html` | `/participate/nyingma-summer-seminar` | New | Static copy |
+| `lineage-training.html` | `/lineage-training` | New | Static copy; links to `/teachings/keifu-training-*` |
+| `path.html` | `/path` | New | Static copy |
+| `teacher.html` | `/teachers` | Reuse, rebuild | `Teacher` and static copy |
+| `rinpoche.html`, `dungse.html` | `/teachers/[slug]` | New | `Teacher` |
+| `modern-path.html` | `/lineage/modern-path` | New | Static copy |
+| `lineage.html` | `/lineage/longchen-nyingtik` | Reuse, restyle | Inline content |
+| `history.html` | `/history` | Reuse, restyle | Inline content |
+| `organization.html` | `/organization-info` | Reuse, restyle | Inline content |
+| `resources.html` (books) | `/books` | New index (`/books/[slug]` already exists) | `Book` |
+
+## Teaching slugs
+
+A teaching's slug is the template file stem without its `dharma-` or `link-` prefix, lowercased. For example, `dharma-2020-12-09.html` becomes `/blog/2020-12-09`, and `link-link1.html` becomes `/teachings/msbj-link/link1`. `slugEn` is set when the English translation is published.
+
+## App routes the template doesn't cover
+
+These routes stay live. They get the new header, footer and tokens:
+
+- `/events` and `/events/[slug]`
+- `/shop/**` and `/donate/**`
+- `/contact`, `/search`
+- `/privacy`, `/tokushoho`, `/bylaws`
+- `/life-release`, `/prayer-requests`, `/vision`
+- `/centres`, `/dharma-centers/[slug]`
+- `/lineage` and its four subpages
+- `/programs`, `/gatherings`, `/member-programs`
+
+`/members/**` and `/admin/**` keep their current UI.
+
+## Redirects (308, ja and en)
+
+| From | To | Status |
+| --- | --- | --- |
+| `/teachings/dharma-article`, `/teachings/dharma-articles` | `/blog` | Planned |
+| Old BiND URLs that point to `/teachings/dharma-article` | `/blog` directly (no redirect chain) | Planned |
+| `/programs` (anchors `#in-person` etc.) | `/participate` | Open: awaiting decision |
+
+Redirects live in `legacyRedirects` (`prisma/seed-data/legacy-content.ts`) and are applied by `next.config.ts`.
+
+## Follow-on updates in the same PR
+
+- `src/app/sitemap.ts`
+- `generateMetadata`: canonical URL and `hreflang` for each new route
+- The static page list in `src/server/search/site-search.ts`
+- `docs/SITE_MAP.md`
