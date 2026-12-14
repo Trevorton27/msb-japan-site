@@ -22,6 +22,7 @@ const APP_ROUTES: Record<string, string> = {
   "teacher.html": "/ja/teachers",
   "path.html": "/ja/path",
   "lineage-training.html": "/ja/lineage-training",
+  "participate.html": "/ja/participate",
   "practice.html": "/ja/participate/practice",
   "shedra.html": "/ja/participate/shedra",
   "nyingma-summer-seminar.html": "/ja/participate/nyingma-summer-seminar",

@@ -61,13 +61,19 @@ async function openTemplate(page: Page, path: string) {
     content: "main .photo-credit { display: none !important; }",
   });
   await page.addStyleTag({ content: HIDE_EMBEDS });
+  // participate.html's "no dates confirmed" paragraph is data-dependent in
+  // the app (named exception 9), so it is hidden on both sides.
+  await page.addStyleTag({
+    content: "#upcoming > p:first-of-type { display: none !important; }",
+  });
   await settle(page);
 }
 
 async function openApp(page: Page, path: string) {
   await page.goto(`${APP_URL}${path}`, { waitUntil: "load" });
   await page.addStyleTag({
-    content: ".tpl-utility, [data-tpl-extra] { display: none !important; }",
+    content:
+      ".tpl-utility, [data-tpl-extra], [data-tpl-empty] { display: none !important; }",
   });
   await page.addStyleTag({ content: HIDE_EMBEDS });
   await settle(page);

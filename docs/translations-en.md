@@ -2855,6 +2855,33 @@ Notes: 前行 is rendered "the preliminary practices" and 四つの熟考 "the f
 
 Notes: 月例座禅会 / 一日座禅会 use the approved term "One-Day Meditation Retreat". 学びと参加 (shedra related link) is rendered "Study and Participation"; the header labels the same page "Experience in Person" (実際に体験する), so the template itself uses two names.
 
+### Study and Participation (`/en/participate`) — `src/content/tpl/participate-index.ts`
+
+| Japanese (template) | English |
+| --- | --- |
+| 学びと参加 | Study and Participation |
+| 京都・亀岡を中心に、教えを実際に体験する。 | Experiencing the teachings in person, centered on Kameoka, Kyoto. |
+| 木々に囲まれた丘に座る僧侶たち | Monks seated on a hill surrounded by trees |
+| 次の開催・申込み | Upcoming Sessions and Registration |
+| 現在、このページに掲載できる次回日程は確認できていません。参加をご希望の方は、日程、対象、会場、申込方法をMSB Japanにご確認ください。 | At present, we have not been able to confirm upcoming dates to list on this page. If you would like to take part, please check the dates, who the session is for, the venue and how to apply with MSB Japan. |
+| 開催日・申込みについて問い合わせる | Ask about dates and registration |
+| 実際に体験する | Experience in Person |
+| タシ・ガチルでの月例座禅会や対面勉強会、公開法話などを通して、教えと実際の体験を結びつけます。 | Through the monthly One-Day Meditation Retreat at Tashi Gachil, in-person study groups, public dharma talks and more, we connect the teachings with actual experience. |
+| 来日法話や、ニンマ・サマー・セミナー、シェダなどの開催や参加条件をご案内します。 | We also provide information on when teachings during visits to Japan, the Nyingma Summer Seminar, the shedra and other programs are held, and on the conditions for taking part. |
+| 来日法話 | Teachings During Visits to Japan |
+| ニンマ・サマー・セミナー | Nyingma Summer Seminar |
+| シェダについて | About the Shedra |
+| 瞑想と実践 | Meditation and Practice |
+| 瞑想を通して気づきを育て、日々の暮らしに生かします。 | Through meditation, we cultivate awareness and bring it into daily life. |
+| 瞑想と実践について | About meditation and practice |
+| 月例座禅会 | Monthly One-Day Meditation Retreat |
+| 体系的に学ぶ | Structured Learning |
+| オンラインで仏教の全体像を学びたい方へ、系譜オンライントレーニングをご案内します。 | For those who want to learn the whole picture of Buddhism online, we offer the Online Lineage Course. |
+| 系譜オンライントレーニングを見る | See the Online Lineage Course |
+| ズィガー・コントゥル・リンポチェやドゥンセ・ジャンポール・ノルブから、日本で直接教えを受ける機会です。日程や日本語通訳、参加条件は各回の案内でお知らせします。 | These are opportunities to receive teachings directly, in Japan, from Dzigar Kongtrul Rinpoche and Dungse Jampal Norbu. Dates, Japanese interpretation and the conditions for taking part are given in the announcement for each session. |
+
+Reviewer notes: 来日法話 is rendered "Teachings During Visits to Japan" (heading and link). Dungse's name follows the existing approved English, "Dungse Jampal Norbu" (spelling question still open). The upcoming-events list under this section is app UI, not template copy: when published upcoming events exist it replaces the "no dates confirmed" paragraph, and EN lists only events that have an English title.
+
 ### A Spiritual Path for Modern Times (`/en/lineage/modern-path`) — `src/content/tpl/modern-path.ts`
 
 | Japanese (template) | English |

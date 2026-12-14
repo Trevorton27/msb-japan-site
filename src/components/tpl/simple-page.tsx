@@ -8,9 +8,12 @@ import Link from "next/link";
 export type TplLink = { label: string; href: string };
 export type TplInline = string | TplLink | { br: true };
 export type TplBlock =
-  | { kind: "p"; parts: TplInline[]; className?: string }
+  // empty: data-dependent empty-state text (data-tpl-empty, visual exception 9)
+  | { kind: "p"; parts: TplInline[]; className?: string; empty?: boolean }
   | { kind: "link"; link: TplLink; back?: boolean } // <p><a class="text-link">…</a></p>
   | { kind: "related"; links: TplLink[]; plain?: boolean } // ul.related; plain = no text-link class, ↗
+  | { kind: "links"; links: TplLink[]; sep: string } // bare a.text-link run, no <p>
+  | { kind: "node"; node: React.ReactNode } // data-bound content rendered by the route
   | { kind: "h3"; text: string }
   | { kind: "quote"; text: string }
   | {
@@ -98,7 +101,11 @@ export function TplBlocks({
         switch (b.kind) {
           case "p":
             return (
-              <p key={i} className={b.className}>
+              <p
+                key={i}
+                className={b.className}
+                data-tpl-empty={b.empty ? "" : undefined}
+              >
                 <Inline locale={locale} parts={b.parts} />
               </p>
             );
@@ -135,6 +142,21 @@ export function TplBlocks({
                 ))}
               </ul>
             );
+          case "links":
+            return (
+              <Fragment key={i}>
+                {b.links.map((l, j) => (
+                  <Fragment key={l.href}>
+                    {j > 0 && b.sep}
+                    <TplA locale={locale} link={l} className="text-link">
+                      {l.label} <span aria-hidden="true">→</span>
+                    </TplA>
+                  </Fragment>
+                ))}
+              </Fragment>
+            );
+          case "node":
+            return <Fragment key={i}>{b.node}</Fragment>;
           case "h3":
             return <h3 key={i}>{b.text}</h3>;
           case "quote":

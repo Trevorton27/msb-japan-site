@@ -18,7 +18,7 @@ The template's `.html` filenames were never public URLs, so they need no redirec
 | `dharma-articles.html` | `/blog` | Reuse, rebuild the listing (done, Phase 6) | ContentPost, `format = DHARMA_ARTICLE`; BLOG posts listed after it |
 | `dharma-*.html` (26) | `/blog/[slug]` | Reuse, rebuild the layout (done, Phase 6) | ContentPost (imported), series nav |
 | `video-teachings.html` | `/videos` | Reuse, rebuild (done, Phase 5) | `Video` |
-| `participate.html` | `/participate` | New | `getPublishedEvents()` |
+| `participate.html` | `/participate` | New (done, Phase 7) | `getPublishedEvents()` |
 | `practice.html` | `/participate/practice` | New (done, Phase 5) | Static copy |
 | `shedra.html` | `/participate/shedra` | New (done, Phase 5) | Static copy |
 | `nyingma-summer-seminar.html` | `/participate/nyingma-summer-seminar` | New (done, Phase 5) | Static copy |

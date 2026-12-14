@@ -181,3 +181,13 @@ E2E (Phase 6b): `content.spec.ts` with one worker: 6 passed, including 3.14 (a p
 - No RBAC change: the same permissions guard both actions.
 
 Checks: tsc at the 20 baseline errors (all in e2e specs); lint clean on changed files; `content.spec.ts` with one worker 6 passed, 3.13 still fails on the missing Delete button (pre-existing, see Phase 6b).
+
+## Phase 7: `/participate` (2026-12-14)
+
+- New route `/participate` (`src/app/[locale]/(public)/participate/page.tsx`, copy in `src/content/tpl/participate-index.ts`). Anchors `#upcoming`, `#online` and `#japan` match the template.
+- `#upcoming` is bound to `getPublishedEvents()` (published, public, upcoming), up to six, each linking to `/events/[slug]`, plus a link to `/events`. EN lists only events with an English title. With no events, the template's "no dates confirmed" paragraph shows verbatim.
+- The template's inquiry link (old site `pg315.html`) points to `/contact`. Still an open question for Trevor.
+- Event create, update and delete now revalidate `/ja|en/events` and `/ja|en/participate`. Before, create and delete revalidated only the admin list. The public layout also has a 60-second ISR window.
+- No change to registration, payment, calendar sync or RBAC.
+
+Checks: visual `participate` at 0.0005% or less at every viewport (exception 9); full visual run 280/280 under the gate (3 comparisons rerun with one worker after OOM timeouts); `navigation.spec` and `events.spec` with one worker: 22 passed, 1 skipped; tsc at the 20-error baseline.

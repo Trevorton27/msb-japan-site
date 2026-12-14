@@ -58,6 +58,7 @@ Results go in `tests/visual/output/compare/<viewport>/<name>.{diff.png,json}`.
 | 6 | `index` (home) | A "Weekly Dharma Message" section after the centers section, in the template's `.vision-quote` style. Marked `data-tpl-extra` and hidden during automated comparison | DB-driven feature (admin-managed, cron-rotated) that only appeared on the home page. Kept so no capability is lost |
 | 7 | `index` on `/en` | The hero heading is set horizontally at every width (the template's mobile treatment) | English text in vertical writing mode is unreadable. `/ja` is unchanged |
 | 8 | `about`, `history`, `organization`, `lineage`, `modern-path`, `rinpoche`, `dungse` | The `.photo-credit` source line inside `<main>` (a link to the matching old msbjapan.org page, or "日本・米国MSBのプロフィールをもとに編集") is omitted. Hidden on the template side during comparison | Prototype provenance notes, like the footer credit (exception 5). The new site replaces the old one, so the links would point at pages being retired. Awaiting Trevor's confirmation |
+| 9 | `participate` | The `#upcoming` "no dates confirmed" paragraph is hidden on both sides, and the app's upcoming-event list is `data-tpl-extra` | The app shows live events there (`getPublishedEvents`) and shows the template paragraph only when there are none, so its presence depends on data |
 
 ## Results
 
@@ -77,6 +78,7 @@ Results go in `tests/visual/output/compare/<viewport>/<name>.{diff.png,json}`.
 | 2026-12-14 | `resources` vs `/ja/books` (local DB with the three template books) | 0% | 0% | 0% | 0% | 0% |
 | 2026-12-14 | `video-teachings` vs `/ja/videos` (local DB with the five template videos; embeds hidden, exception 4) | 0% | 0% | 0.044% | 0% | 0.026% |
 | 2026-12-14 | `lineage` vs `/ja/lineage/longchen-nyingtik` (exception 8) | 0.088% | 0.054% | 0.053% | 0.087% | 0.082% |
+| 2026-12-14 | `participate` vs `/ja/participate` (exception 9; local DB with upcoming e2e events) | 0.0001% | 0.0001% | 0.0003% | 0.0005% | 0.0005% |
 | 2026-12-14 | Teaching pages: `wisdom`, `msbj-link`, `dharma-articles`, 7 `topic-*`, 26 `dharma-*`, 4 `link-*` (local DB after the import with `--publish`) | worst 0.058% (`link-2019-01-21`); all 39 pages under the gate at every viewport | | | | |
 | 2026-12-14 | **Full run: 55 comparisons × 5 viewports = 275, all under 0.1%** | | | | | |
 
