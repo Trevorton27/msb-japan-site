@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 import { readFileSync } from "fs";
 import path from "path";
+import { assertSafeDatabase } from "./tests/e2e/db-guard";
 
 // Load .env.local into process.env so globalSetup can read ADMIN_EMAIL /
 // ADMIN_PASSWORD without requiring them to be pre-exported in the shell.
@@ -17,6 +18,10 @@ try {
 } catch {
   // .env.local not present — env vars must be set externally
 }
+
+// Stop before the dev server starts if the target database isn't confirmed
+// as disposable. See tests/e2e/db-guard.ts.
+assertSafeDatabase();
 
 export default defineConfig({
   testDir: "./tests/e2e",
