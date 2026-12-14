@@ -1,0 +1,101 @@
+/*
+ * Template v1 design layer.
+ *
+ * The template's own rules are generated into template-v1.generated.css,
+ * every one scoped to `.tpl`. This file adds what the app needs on top of
+ * them. Both files are imported unlayered (see src/app/layout.tsx), so they
+ * win over Tailwind's layered reset and utilities without needing extra
+ * specificity.
+ *
+ * A template root is any element with class `tpl`: the public header, the
+ * public footer, and the top element of each migrated page. Pages that
+ * haven't been migrated aren't inside a root, so they keep their Tailwind
+ * styles.
+ */
+@import "./template-v1.generated.css";
+
+/*
+ * 1. Bring back the browser's default styles inside template roots.
+ *
+ * The template was designed on top of the browser's built-in stylesheet:
+ * paragraph and heading margins, list padding and bullets, underlined links,
+ * bold headings, inline images. Tailwind's preflight zeroes all of these.
+ * `revert` rolls each property back to the browser default. The selectors
+ * have zero specificity, so every template rule still overrides them.
+ */
+:where(.tpl) :where(*) {
+  margin: revert;
+  padding: revert;
+  border: revert;
+  font-size: revert;
+  font-weight: revert;
+  list-style: revert;
+  text-decoration: revert;
+  vertical-align: revert;
+  outline: revert;
+}
+:where(.tpl) :where(img, svg, video, iframe) {
+  display: revert;
+  max-width: revert;
+  height: revert;
+}
+:where(.tpl) :where(a) {
+  color: revert;
+}
+/* Inside the roots, the template's own `.tpl *` rule keeps box-sizing at border-box. */
+
+/*
+ * 2. No fade-in inside template roots. The template has no animation, and
+ * the public FadeIn (globals.css) would hide images and headings until they
+ * scroll into view. These selectors outrank the globals.css ones.
+ */
+html.fade-pending .tpl :where(img, h1, h2),
+html.fade-pending .tpl :where(img, h1, h2)[data-fade-in] {
+  opacity: 1;
+  animation: none;
+}
+
+/*
+ * 3. Utility row: the one deliberate addition to the template header. It
+ * holds the functional routes the template doesn't show (language, search,
+ * calendar, store, donate, members). It's styled in the template's own
+ * type and colors, and the visual comparison hides it (named exception 3 in
+ * docs/template-v1-visual-regression.md).
+ */
+.tpl .tpl-utility {
+  border-bottom: 1px solid var(--line);
+  background: #fffdf8;
+  font-size: .8125rem;
+  line-height: 1.6;
+}
+.tpl .tpl-utility .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .25rem 1rem;
+  padding-block: .3rem;
+}
+.tpl .tpl-utility ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tpl .tpl-utility a {
+  text-decoration: none;
+}
+.tpl .tpl-utility a:hover,
+.tpl .tpl-utility a[aria-current] {
+  text-decoration: underline;
+}
+.tpl .tpl-utility .tpl-utility-strong {
+  color: var(--accent);
+}
+
+/* The template's skip link is only visible when focused. */
+.tpl .skip {
+  z-index: 10;
+}

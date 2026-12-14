@@ -35,7 +35,9 @@ export default async function globalSetup(config: FullConfig) {
   const authDir = path.join(process.cwd(), "tests/e2e/.auth");
   mkdirSync(authDir, { recursive: true });
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(
+    process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {}
+  );
   const context = await browser.newContext();
   const page = await context.newPage();
 

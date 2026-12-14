@@ -34,6 +34,11 @@ export default defineConfig({
   use: {
     baseURL: "http://localhost:3000",
     trace: "on-first-retry",
+    // Lets a machine with a preinstalled Chromium (e.g. the cloud container)
+    // run the suite without downloading Playwright's pinned build.
+    launchOptions: process.env.PW_CHROMIUM_PATH
+      ? { executablePath: process.env.PW_CHROMIUM_PATH }
+      : {},
   },
   projects: [
     {

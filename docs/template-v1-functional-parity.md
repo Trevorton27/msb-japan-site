@@ -15,8 +15,42 @@ Taken on 2026-12-14 at commit `286bccd`, plus the `AGENTS.md` edits. Run locally
 | Types | `pnpm tsc --noEmit` | **Fail, pre-existing:** 20 errors, all in `tests/e2e/members.spec.ts` (14) and `tests/e2e/rbac.spec.ts` (6) |
 | Unit | `pnpm test` | **1 failed, 68 passed** (12 files). Pre-existing failure: `rbac.test.ts › defines 7 roles` expects 7 roles but finds 8 since Stream Watcher was added. The test is stale; the code is correct |
 | Content coverage | `node scripts/check-content-coverage.mjs` | Pass: every source line covered |
-| Build | `pnpm build` | Not run locally because there is no database URL in this environment. The Vercel preview build for each push, against the branch's own Neon database, serves as the build check |
-| E2E | `pnpm test:e2e` | Not run yet. It needs `DATABASE_URL` pointing at a Neon branch, `E2E_DB_HOST` set to confirm that host, and the seeded test admin credentials. The database guard (`tests/e2e/db-guard.ts`) blocks any other setup |
+| Build | `pnpm build` | Pass in 49 s, against a throwaway local Postgres 16 that was seeded with `prisma/seed.ts` |
+| E2E | `pnpm test:e2e` (3 workers) | **57 passed, 11 failed, 19 skipped** (87 tests), on the same local database. All 11 failures are pre-existing, listed below |
+
+Pre-existing e2e failures. The environment had no Stripe keys, no Brevo key and no member test user.
+
+| Spec | Failing tests | Cause |
+| --- | --- | --- |
+| `navigation.spec.ts` | 14.7–14.10, 14.12c (mobile nav) | Mobile hamburger and language-switcher selectors don't match the current header |
+| `members.spec.ts` | M-2 to M-5 | Strict-mode violation: two "sign in" buttons on the page. M-3 to M-5 also need a member test user |
+| `donations.spec.ts` | 9.6 | Strict-mode violation: two elements match /month\|recurring/ |
+| `products.spec.ts` | 6.8 | The delete button timed out, probably a confirm dialog |
+
+**Local test database recipe.** This is how the baseline above was produced. Run:
+
+```bash
+/usr/lib/postgresql/16/bin/initdb -D /tmp/pgdata
+/usr/lib/postgresql/16/bin/pg_ctl -D /tmp/pgdata start
+createdb msbj_local
+```
+
+Then write a `.env.local` containing:
+
+- `DATABASE_URL=postgresql://postgres@localhost:5432/msbj_local`
+- `E2E_DB_HOST=localhost`
+- `AUTH_SECRET`, `AUTH_TRUST_HOST=true`
+- `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME`
+- `ENCRYPTION_SECRET`
+
+Finally, load the schema and seed:
+
+```bash
+pnpm prisma db push --config prisma/prisma.config.ts
+pnpm tsx prisma/seed.ts   # run with .env.local exported
+```
+
+Never point this recipe at Neon production.
 
 Pre-existing lint errors by area:
 
