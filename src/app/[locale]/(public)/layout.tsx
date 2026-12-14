@@ -28,7 +28,7 @@ export default async function PublicLayout({
   return (
     <>
       <TplSiteHeader locale={locale as Locale} dict={dict} />
-      <main id="content" className="flex-1">
+      <main id="content" className="tpl-tokens flex-1">
         {children}
       </main>
       <TplSiteFooter locale={locale as Locale} dict={dict} />

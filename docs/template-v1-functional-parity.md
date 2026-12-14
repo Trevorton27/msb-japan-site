@@ -191,3 +191,11 @@ Checks: tsc at the 20 baseline errors (all in e2e specs); lint clean on changed 
 - No change to registration, payment, calendar sync or RBAC.
 
 Checks: visual `participate` at 0.0005% or less at every viewport (exception 9); full visual run 280/280 under the gate (3 comparisons rerun with one worker after OOM timeouts); `navigation.spec` and `events.spec` with one worker: 22 passed, 1 skipped; tsc at the 20-error baseline.
+
+## Phase 8: template tokens on the remaining public pages (2026-12-14)
+
+- The public layout puts `tpl-tokens` on `<main>`. That class (end of `src/styles/template-v1.css`) re-points the app's palette variables (`--ivory-*`, `--charcoal-*`, `--burgundy-*`, `--gold-*`, `--navy-*`) and the shadcn/ui tokens (`--background`, `--primary`, `--border`, `--ring` and the rest) at the template's colours: paper `#faf7f0`, ink `#292621`, line `#dfd4c2`, gold `#d7a050`, accent `#825119`, muted `#695842`.
+- That restyles every page the template doesn't cover (events and calendar, shop and cart, donate, contact, search, legal pages, lineage subpages, centres, programs, gatherings, `/history`, `/organization-info`) without touching their markup, copy or behaviour. Fonts are unchanged.
+- Template pages are unaffected: each `.tpl` root sets its own variables. Members and admin pages are outside the public layout and keep their UI.
+- Checked by screenshots of `/ja/events`, `/ja/shop`, `/ja/donate`, `/ja/contact`, `/ja/privacy`, `/ja/lineage` and `/en/centres`, and by rerunning the shell and template-page comparisons (50 passed). The darkest muted shade keeps text at or above the old contrast; a full axe pass is part of Phase 9.
+- `/history` and `/organization-info` keep their current copy (held for MSBJ review, `docs/template-v1-copy-diff.md`).

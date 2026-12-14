@@ -136,3 +136,65 @@ html.fade-pending .tpl :where(img, h1, h2)[data-fade-in] {
 .tpl .tpl-plain-link:hover {
   text-decoration: underline;
 }
+
+/*
+ * Template tokens for public pages the template doesn't cover (events, shop,
+ * donate, contact, search, legal pages, lineage subpages and the rest).
+ *
+ * Those pages keep their markup and Tailwind utilities. The public layout puts
+ * `tpl-tokens` on <main>, which re-points the app's palette variables at the
+ * template's colours (warm paper, ink, line, gold, accent brown), so every
+ * utility that reads them picks up the template look. Fonts are unchanged.
+ * Member and admin pages are outside the public layout and keep their UI.
+ *
+ * Template values: ink #292621, paper #faf7f0, line #dfd4c2, gold #d7a050,
+ * accent #825119, muted text #695842, panels #fffcf4 / #f7eddd / #eee4d3.
+ */
+.tpl-tokens {
+  --tpl-ink: #292621;
+  --tpl-paper: #faf7f0;
+  --tpl-line: #dfd4c2;
+  --tpl-gold: #d7a050;
+  --tpl-accent: #825119;
+  --tpl-muted: #695842;
+
+  --ivory-50: var(--tpl-paper);
+  --ivory-100: #f7eddd;
+  --charcoal-200: var(--tpl-line);
+  --charcoal-400: color-mix(in srgb, var(--tpl-muted) 80%, var(--tpl-paper));
+  --charcoal-500: var(--tpl-muted);
+  --charcoal-600: color-mix(in srgb, var(--tpl-muted) 60%, var(--tpl-ink));
+  --charcoal-700: color-mix(in srgb, var(--tpl-muted) 30%, var(--tpl-ink));
+  --charcoal-800: var(--tpl-ink);
+  --charcoal-900: var(--tpl-ink);
+  --burgundy-50: #f7eddd;
+  --burgundy-500: var(--tpl-accent);
+  --burgundy-600: color-mix(in srgb, var(--tpl-accent) 85%, var(--tpl-ink));
+  --burgundy-700: color-mix(in srgb, var(--tpl-accent) 70%, var(--tpl-ink));
+  --gold-300: #ead29f;
+  --gold-400: #d4af69;
+  --gold-500: var(--tpl-gold);
+  --gold-600: #927139;
+  --gold-700: var(--tpl-accent);
+  --navy-700: var(--tpl-ink);
+  --navy-800: var(--tpl-ink);
+
+  /* shadcn/ui tokens used by the public forms (inputs, buttons, cards). */
+  --background: var(--tpl-paper);
+  --foreground: var(--tpl-ink);
+  --card: #fffcf4;
+  --card-foreground: var(--tpl-ink);
+  --popover: #fffdf8;
+  --popover-foreground: var(--tpl-ink);
+  --primary: var(--tpl-ink);
+  --primary-foreground: var(--tpl-paper);
+  --secondary: #eee4d3;
+  --secondary-foreground: var(--tpl-ink);
+  --muted: #f7eddd;
+  --muted-foreground: var(--tpl-muted);
+  --accent: #f7eddd;
+  --accent-foreground: var(--tpl-ink);
+  --border: var(--tpl-line);
+  --input: var(--tpl-line);
+  --ring: var(--tpl-gold);
+}
