@@ -119,3 +119,7 @@ Gates: visual 0.03% at all viewports (1px height rounding only); navigation + lo
 New routes `/path` and `/lineage-training` (static copy in `src/content/tpl/path.ts`); both were already linked from the header. No existing route changed. The course 1 link goes to `/teachings/online-training` (EN `online-training-en`), the post the app's legacy redirect uses for the old pg852 page. Links to `/participate/practice` and `/participate/shedra` resolve when Phase 5 adds those pages. Visual: 0.0004% or less.
 
 Full visual run after Phase 4: 40/40 comparisons under the 0.1% gate (shell header and menu, index, start, about, teacher, path, lineage-training at five viewports).
+
+## Phase 5a: participate subpages (2026-12-14)
+
+New static routes `/participate/practice` (`#zazen`), `/participate/shedra` and `/participate/nyingma-summer-seminar`, built from typed copy (`src/content/tpl/participate.ts`) with a shared renderer (`src/components/tpl/simple-page.tsx`, `static-route.tsx`). `scripts/tpl-translation-table.ts` prints the JA/EN table for `docs/translations-en.md` from a copy object. Links to `/participate#upcoming` resolve when Phase 7 adds `/participate`. Visual: 0.0012% or less.

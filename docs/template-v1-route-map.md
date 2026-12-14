@@ -19,9 +19,9 @@ The template's `.html` filenames were never public URLs, so they need no redirec
 | `dharma-*.html` (26) | `/blog/[slug]` | Reuse, rebuild the layout | ContentPost (imported) |
 | `video-teachings.html` | `/videos` | Reuse, rebuild | `Video` |
 | `participate.html` | `/participate` | New | `getPublishedEvents()` |
-| `practice.html` | `/participate/practice` | New | Static copy |
-| `shedra.html` | `/participate/shedra` | New | Static copy |
-| `nyingma-summer-seminar.html` | `/participate/nyingma-summer-seminar` | New | Static copy |
+| `practice.html` | `/participate/practice` | New (done, Phase 5) | Static copy |
+| `shedra.html` | `/participate/shedra` | New (done, Phase 5) | Static copy |
+| `nyingma-summer-seminar.html` | `/participate/nyingma-summer-seminar` | New (done, Phase 5) | Static copy |
 | `lineage-training.html` | `/lineage-training` | New (done, Phase 4) | Static copy; course 1 links to `/teachings/online-training` |
 | `path.html` | `/path` | New (done, Phase 4) | Static copy |
 | `teacher.html` | `/teachers` | Reuse, rebuild | Static copy; other `Teacher` rows listed after it |

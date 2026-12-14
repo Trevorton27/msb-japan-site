@@ -23,6 +23,9 @@ const APP_ROUTES: Record<string, string> = {
   "teacher.html": "/ja/teachers",
   "path.html": "/ja/path",
   "lineage-training.html": "/ja/lineage-training",
+  "practice.html": "/ja/participate/practice",
+  "shedra.html": "/ja/participate/shedra",
+  "nyingma-summer-seminar.html": "/ja/participate/nyingma-summer-seminar",
 };
 
 const SITE_DIR = join(process.cwd(), "vendor/template-v1/site");
