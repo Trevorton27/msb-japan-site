@@ -2663,3 +2663,23 @@ English translations of the template v1 Japanese copy (source: `vendor/template-
 1. The template spells the name ドゥンセ・ジャンポール・ノルブ; the Teacher record and outline v11 use ドゥンセ・ジャンパル・ノルブ. The JA page shows the template spelling verbatim. Please confirm which is correct.
 2. 系譜オンライントレーニング is rendered with the approved term "Online Lineage Course" (オンライン系譜コース). Please confirm they are the same program.
 3. 心の鏡を見つめる is assumed to be the Japanese edition of *It's Up to You*. The English subtitle translates the Japanese subtitle, which differs from the English edition's.
+
+### Start Here (`/en/start`) — `src/content/tpl/start.ts`
+
+The entry cards reuse the Home translations (the template text is identical).
+
+| Japanese (template) | English |
+| --- | --- |
+| 初めての方へ | Start Here (existing nav label) |
+| 教えに触れる、実際に体験する、体系的に学ぶ。関心に合うところから始められます。 | Explore the teachings, experience them in person, study them systematically. You can begin wherever your interest lies. |
+| 色とりどりの花束を手にした人 (alt) | A person holding a colorful bouquet of flowers |
+| MSB Japanの二つの使命 | MSB Japan's Two Missions |
+| 仏教の智慧を日常に。 | Buddhist wisdom in daily life. |
+| 信仰や所属を問わず、仏教の智慧を暮らしや人との関わりに生かす機会を届けます。 | Regardless of faith or affiliation, we offer opportunities to bring the wisdom of Buddhism into daily life and our relationships with others. |
+| 社会の中に生きながら、世俗を超える道を歩む。 | Living in society while walking a path beyond the worldly. |
+| チベット仏教の伝承に沿って学び、実践し、在家として悟りを目指す人を支えます。 | We support those who study and practice in accordance with the Tibetan Buddhist lineage and aspire to awakening as lay practitioners. |
+| よくある質問 | Frequently Asked Questions (existing approved term) |
+| 仏教や瞑想の経験がなくても参加できますか？ | Can I take part without any experience of Buddhism or meditation? |
+| 初めての方も参加できる催しがあります。講座や行事によって対象が異なるので、各回の案内をご確認ください。 | Some gatherings are open to newcomers. Who each course or event is for varies, so please check the announcement for each one. |
+| 参加費やオンライン参加の有無はどこで分かりますか？ | Where can I find out about fees and whether I can join online? |
+| 催しごとの開催案内をご確認ください。月例座禅会については、座禅会の紹介もご覧いただけます。 | Please check the announcement for each gathering. For the monthly One-Day Meditation Retreat, you can also read the introduction to the One-Day Meditation Retreat. (座禅会 uses the approved term "One-Day Meditation Retreat") |

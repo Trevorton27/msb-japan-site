@@ -6,6 +6,7 @@ import { isValidLocale, type Locale } from "@/lib/i18n/config";
 import { getPublishedBooks } from "@/server/queries/books";
 import { getCurrentDharmaMessage } from "@/server/queries/dharma-messages";
 import { homeCopy } from "@/content/tpl/home";
+import { TplEntryGrid } from "@/components/tpl/entry-grid";
 
 // Template v1 home (site/index.html). Markup mirrors the template so its
 // scoped CSS (src/styles/template-v1.css) applies unchanged. Books come from
@@ -124,19 +125,7 @@ export default async function HomePage({
         <section id="ways-to-engage">
           <h2>{t.engageTitle}</h2>
           <p>{t.engageLead}</p>
-          <ul className="entry-grid">
-            {t.entries.map((e) => (
-              <li key={e.href}>
-                <Link href={href(e.href)}>
-                  <strong>{e.title}</strong>
-                  <span>{e.body}</span>
-                  <span className="entry-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <TplEntryGrid locale={locale} entries={t.entries} />
         </section>
         {shownBooks.length > 0 && (
           <section>

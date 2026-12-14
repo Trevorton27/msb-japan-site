@@ -18,6 +18,7 @@ export const VIEWPORTS = [
 // their records exist; their slugs follow the route map.
 const APP_ROUTES: Record<string, string> = {
   "index.html": "/ja",
+  "start.html": "/ja/start",
 };
 
 const SITE_DIR = join(process.cwd(), "vendor/template-v1/site");

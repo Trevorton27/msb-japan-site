@@ -97,3 +97,7 @@ Migration `prisma/migrations/20261214000000_template_v1_teachings/` adds the `Te
 - Data: `scripts/apply-template-v1-books.ts` adds the three template books (dry run by default; `--apply --host=<host>`). It never overwrites or deactivates existing books. Applied to the local DB only.
 - Centers on home are static template copy (the DB `DharmaCenter` rows are used on `/about#centers` later).
 - Gates: visual 0.017–0.029% at all viewports; navigation + locale e2e 19/19; `tsc` 20 (baseline); lint clean on changed files (4 `no-img-element` warnings, plain `<img>` kept for pixel parity); coverage pass.
+
+## Phase 4b: start page (2026-12-14)
+
+`/start` renders the template page (static copy in `src/content/tpl/start.ts`). The old page was dictionary copy only (offerings, steps, FAQ, events and contact buttons), so no data or action is lost; events and contact stay in the header utility row. The `start.*` dictionary keys are now unused (pruned in Phase 9). The FAQ links to `/participate/practice#zazen`, which Phase 5 adds. Visual: 0% at every viewport.
