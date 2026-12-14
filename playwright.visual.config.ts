@@ -9,12 +9,12 @@ export default defineConfig({
   reporter: "list",
   use: {
     baseURL: `http://localhost:${process.env.TEMPLATE_PORT ?? 8000}`,
-    ...devices["Desktop Chrome"],
-    reducedMotion: "reduce",
+    contextOptions: { reducedMotion: "reduce" },
     launchOptions: process.env.PW_CHROMIUM_PATH
       ? { executablePath: process.env.PW_CHROMIUM_PATH }
       : {},
   },
+  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
     command: `node tests/visual/template-server.mjs ${process.env.TEMPLATE_PORT ?? 8000}`,
     url: `http://localhost:${process.env.TEMPLATE_PORT ?? 8000}/index.html`,
