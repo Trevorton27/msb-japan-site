@@ -51,6 +51,7 @@ Results go in `tests/visual/output/compare/<viewport>/<name>.{diff.png,json}`.
 | 5 | Footer | The credit line (a link to the old site plus "制作プレビュー") becomes the site's footer links (organization overview, bylaws, privacy, MSB HQ) and the copyright line, in the same `.photo-credit` style | The credit line is a prototype marker, not site copy. The footer links are required site navigation |
 | 6 | `index` (home) | A "Weekly Dharma Message" section after the centers section, in the template's `.vision-quote` style. Marked `data-tpl-extra` and hidden during automated comparison | DB-driven feature (admin-managed, cron-rotated) that only appeared on the home page. Kept so no capability is lost |
 | 7 | `index` on `/en` | The hero heading is set horizontally at every width (the template's mobile treatment) | English text in vertical writing mode is unreadable. `/ja` is unchanged |
+| 8 | `about`, `history`, `organization`, `lineage`, `modern-path`, `rinpoche`, `dungse` | The `.photo-credit` source line inside `<main>` (a link to the matching old msbjapan.org page, or "日本・米国MSBのプロフィールをもとに編集") is omitted. Hidden on the template side during comparison | Prototype provenance notes, like the footer credit (exception 5). The new site replaces the old one, so the links would point at pages being retired. Awaiting Trevor's confirmation |
 
 ## Results
 

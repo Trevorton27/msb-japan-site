@@ -8,9 +8,9 @@ The template's `.html` filenames were never public URLs, so they need no redirec
 
 | Template page | Route | Action | Data |
 | --- | --- | --- | --- |
-| `index.html` | `/` | Reuse the route, rebuild the page | Static copy; `Book`, `DharmaCenter` |
+| `index.html` | `/` | Reuse the route, rebuild the page | Static copy; `Book` |
 | `start.html` | `/start` | Reuse, rebuild | Static copy |
-| `about.html` (`#vision`, `#sangha`, `#centers`) | `/about` | Reuse, rebuild | Static copy; `DharmaCenter` |
+| `about.html` (`#vision`, `#sangha`, `#centers`) | `/about` | Reuse, rebuild | Static copy (centers too, until the production `DharmaCenter` rows are confirmed) |
 | `wisdom.html` | `/teachings` | Reuse as the landing page for discovering teachings | `Topic` plus ContentPost counts |
 | `topic-*.html` (7) | `/teachings/topics/[topic]` | New | ContentPost × Topic |
 | `msbj-link.html` | `/teachings/msbj-link` | New static segment, which takes precedence over `[slug]` | ContentPost, `format = MSBJ_LINK` |

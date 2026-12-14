@@ -101,3 +101,7 @@ Migration `prisma/migrations/20261214000000_template_v1_teachings/` adds the `Te
 ## Phase 4b: start page (2026-12-14)
 
 `/start` renders the template page (static copy in `src/content/tpl/start.ts`). The old page was dictionary copy only (offerings, steps, FAQ, events and contact buttons), so no data or action is lost; events and contact stay in the header utility row. The `start.*` dictionary keys are now unused (pruned in Phase 9). The FAQ links to `/participate/practice#zazen`, which Phase 5 adds. Visual: 0% at every viewport.
+
+## Phase 4c: about page (2026-12-14)
+
+`/about` renders the template page (`src/content/tpl/about.ts`) with the `#vision`, `#sangha` and `#centers` anchors the header menu links to. The old page was a hub of links to `/vision`, `/centres`, `/donate` and `/organization-info`. All of those routes stay live; organization info, history and bylaws are linked from the new page, Donate is in the header, and the centers are described on the page itself. The template's 定款 link to the old site points at the app's `/bylaws` instead. The source line linking to the old site's about page is omitted (visual exception 8). Centers are static template copy, not `DharmaCenter` rows: the rows in production look like placeholders (see `docs/translations-en.md` §4), so binding them waits for Trevor. Visual: 0.0005% or less at every viewport.

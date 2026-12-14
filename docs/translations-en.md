@@ -2683,3 +2683,48 @@ The entry cards reuse the Home translations (the template text is identical).
 | 初めての方も参加できる催しがあります。講座や行事によって対象が異なるので、各回の案内をご確認ください。 | Some gatherings are open to newcomers. Who each course or event is for varies, so please check the announcement for each one. |
 | 参加費やオンライン参加の有無はどこで分かりますか？ | Where can I find out about fees and whether I can join online? |
 | 催しごとの開催案内をご確認ください。月例座禅会については、座禅会の紹介もご覧いただけます。 | Please check the announcement for each gathering. For the monthly One-Day Meditation Retreat, you can also read the introduction to the One-Day Meditation Retreat. (座禅会 uses the approved term "One-Day Meditation Retreat") |
+
+### About MSB Japan (`/en/about`) — `src/content/tpl/about.ts`
+
+Where outline v11 already had approved English (vision quote, sangha motto and quote, the meanings of the center names), that English is used.
+
+| Japanese (template) | English |
+| --- | --- |
+| MSB Japanについて | About MSB Japan |
+| MSB Japanは、ズィガー・コントゥル・リンポチェの指導のもと、チベット仏教ニンマ派の教えを共に学び、実践するコミュニティーです。非営利の一般社団法人です。 | MSB Japan is a community that studies and practices the teachings of the Nyingma school of Tibetan Buddhism together, under the guidance of Dzigar Kongtrul Rinpoche. It is a non-profit general incorporated association. |
+| 富士山を望むベンチに座る人 | A person sitting on a bench looking out toward Mount Fuji |
+| MSBJのビジョン | MSBJ's Vision |
+| 結局のところ、伝統的な教えも、形式にとらわれない教えも、目指すところは一つである。自分を重要視する心を和らげ、真実が入る余地をつくることである。 | In the end, all teachings—traditional or informal—have one aim: to help reduce self-importance and make room for the truth. |
+| ズィガー・コントゥル・リンポチェ | Dzigar Kongtrul Rinpoche |
+| 体験を見つめ、先入観を問い直すと、幸せを願い、苦しみから自由でありたいという心を、すべての存在と分かち合っていることに気づきます。 | When we look closely at our experience and question our preconceptions, we realize that we share with all beings the wish to be happy and to be free from suffering. |
+| 生まれながらに備わる仏性を見いだし、自他の利益のために解放への道を歩む。MSBの活動を貫く目的は、すべての存在が苦しみから解放されることです。 | To discover the buddha nature with which we are born, and to walk the path of liberation for the benefit of ourselves and others: the purpose that runs through all of MSB's activities is the liberation of all beings from suffering. |
+| 学び・実践・奉仕 | Study, Practice and Service |
+| リトリート（隠遁修行）で伝授されるゾクチェンを目指し、仏教の教えを体系的に学び、ロジョン（心の訓練）などの修行を段階的に深めます。 | Aiming toward Dzogchen, which is transmitted in retreat, we study the Buddhist teachings systematically and deepen practices such as Lojong (mind training) step by step. |
+| 奉仕も修行の一部です。学び・実践・奉仕を通して自己へのとらわれを和らげ、他者のために行動する力を育てます。一人ひとりが生まれながらに具わる覚りの本性に触れられるよう、その歩みを支えます。 | Service is also part of practice. Through study, practice and service, we loosen our fixation on self and develop the strength to act for the sake of others. We support each person's journey so that they can come into contact with the awakened nature that is innately theirs. |
+| サンガ | Sangha |
+| 「仏法に調和した文化を築く」 | “Building a culture in harmony with the Dharma.” |
+| サンガは、仏法を共に学び、実践する共同体です。教えを聞き、熟考し、互いに支え合いながら、日々の考え方や行動に教えを生かします。 | The sangha is a community that studies and practices the Dharma together. Listening to the teachings, reflecting on them and supporting one another, we bring the teachings into our everyday thinking and actions. |
+| 共に取り組む中で出会う喜びや困難も、実践を深める機会です。リンポチェは、その歩みを次のように語っています。 | The joys and difficulties we meet as we work together are also opportunities to deepen our practice. Rinpoche describes this journey as follows: |
+| サンガにおける共同作業とは、目的地を同じとする者たちが1隻の船に乗り込み、共に輪廻の大海を航海するようなものだ。 | Working together within the sangha is like a group of people bound for the same destination boarding a single boat and sailing together across the great ocean of samsara. |
+| 初めての方へ | Start Here |
+| 導師と伝承 | Teachers and Lineage |
+| 日本での歩み | Our Path in Japan |
+| 2001年4月、リンポチェの初来日に合わせ、米国の | Founded in April 2001, to coincide with Rinpoche's first visit to Japan, as the Japanese branch of  |
+| の日本支部として設立。活動を将来に継承するため、2015年11月に一般社団法人となりました。 |  in the United States. In November 2015 it became a general incorporated association, so that its activities can be carried on into the future. |
+| 伝統的な仏典に基づく法話会や、月例の勉強会・座禅会を通して、教えを日々の暮らしに生かす機会を届けています。 | Through teaching gatherings based on traditional Buddhist texts, and monthly study groups and One-Day Meditation Retreats, we offer opportunities to bring the teachings into daily life. |
+| 法人概要 | Organization Overview |
+| 沿革 | History |
+| 定款 | Bylaws |
+| 活動拠点 | Our Centers |
+| タシ・ガチル | Tashi Gachil |
+| 京都・亀岡の修学センター | Study center in Kameoka, Kyoto |
+| 田園風景が広がる京都府亀岡市にある、築100年を超える古民家です。MSB Japanの主な修学拠点として、法話会や月例の勉強会・座禅会を開いています。 | A traditional farmhouse more than 100 years old, set amid the rural scenery of Kameoka City, Kyoto Prefecture. As MSB Japan's main center for study, it hosts teaching gatherings and monthly study groups and One-Day Meditation Retreats. |
+| タシ・ガチルは「吉祥なる歓喜の円環」を意味します。 | Tashi Gachil means “Auspicious Coil of Joy.” |
+| タシ・ガチルの建物 | The Tashi Gachil building |
+| タシ・チョリン | Tashi Choling |
+| 南伊豆のリトリート・センター | Retreat center in Minami-Izu |
+| 南伊豆の海近く、高台の自然に囲まれた山荘です。敷地内の能舞台では、座禅会やドゥルプチュ（集中的な供養行）を行っています。 | A mountain lodge surrounded by nature, on high ground near the sea in Minami-Izu. On the Noh stage on its grounds, we hold meditation retreats and drupchö (intensive offering practice). |
+| タシ・チョリンは「吉祥なる仏法の地」を意味します。 | Tashi Choling means “Auspicious Place of Dharma.” |
+| タシ・チョリンの座禅会場 | The meditation hall at Tashi Choling |
+
+Not rendered: the source line 日本公式サイト「MSBJについて」 (a link to the old site; see visual exception 8).

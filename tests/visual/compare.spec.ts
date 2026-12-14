@@ -42,6 +42,10 @@ async function openTemplate(page: Page, path: string) {
   await page.goto(path, { waitUntil: "load" });
   await page.addStyleTag({ url: NORMALIZE_FONTS_LINK });
   await page.addStyleTag({ content: NORMALIZE_FONTS_CSS });
+  // Source credits inside <main> (links to the old msbjapan.org pages, "edited
+  // from ... profiles") are prototype provenance notes, not site copy (named
+  // exception 8), so the app omits them.
+  await page.addStyleTag({ content: "main .photo-credit { display: none !important; }" });
   await settle(page);
 }
 
