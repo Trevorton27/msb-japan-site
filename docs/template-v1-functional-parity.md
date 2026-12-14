@@ -105,3 +105,11 @@ Migration `prisma/migrations/20261214000000_template_v1_teachings/` adds the `Te
 ## Phase 4c: about page (2026-12-14)
 
 `/about` renders the template page (`src/content/tpl/about.ts`) with the `#vision`, `#sangha` and `#centers` anchors the header menu links to. The old page was a hub of links to `/vision`, `/centres`, `/donate` and `/organization-info`. All of those routes stay live; organization info, history and bylaws are linked from the new page, Donate is in the header, and the centers are described on the page itself. The template's 定款 link to the old site points at the app's `/bylaws` instead. The source line linking to the old site's about page is omitted (visual exception 8). Centers are static template copy, not `DharmaCenter` rows: the rows in production look like placeholders (see `docs/translations-en.md` §4), so binding them waits for Trevor. Visual: 0.0005% or less at every viewport.
+
+## Phase 4d: teachers and teacher profiles (2026-12-14)
+
+`/teachers` renders template `teacher.html` (`src/content/tpl/teachers.ts`). The old page printed every Teacher record's full bio. Those bios now live on a new route, `/teachers/[slug]` (the Teacher's `slugJa`; EN also accepts `slugEn`), in the template profile layout, so no bio is lost. Teachers the template does not introduce (Dilgo Khyentse Rinpoche and Elizabeth Mattis Namgyel in production) are linked from a list after the template sections (`data-tpl-extra`). EN profiles appear only when `nameEn` is set; there is no JA fallback.
+
+Open for Phase 5: template `rinpoche.html` / `dungse.html` carry their own JA profile text, which differs from the Teacher records' `bioJa`. The profile pages show the DB bio for now; which one wins needs Trevor's call. Old in-page anchors (`/teachers#dzigar-kongtrul-rinpoche`) no longer exist; the template anchors `#rinpoche` and `#dungse` do.
+
+Gates: visual 0.03% at all viewports (1px height rounding only); navigation + locale e2e 19/19; `tsc` 20; lint clean on changed files.

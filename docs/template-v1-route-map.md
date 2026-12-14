@@ -24,8 +24,8 @@ The template's `.html` filenames were never public URLs, so they need no redirec
 | `nyingma-summer-seminar.html` | `/participate/nyingma-summer-seminar` | New | Static copy |
 | `lineage-training.html` | `/lineage-training` | New | Static copy; links to `/teachings/keifu-training-*` |
 | `path.html` | `/path` | New | Static copy |
-| `teacher.html` | `/teachers` | Reuse, rebuild | `Teacher` and static copy |
-| `rinpoche.html`, `dungse.html` | `/teachers/[slug]` | New | `Teacher` |
+| `teacher.html` | `/teachers` | Reuse, rebuild | Static copy; other `Teacher` rows listed after it |
+| `rinpoche.html`, `dungse.html` | `/teachers/[slug]` (Teacher `slugJa`) | New (done, Phase 4) | `Teacher` bio; template profile copy pending decision |
 | `modern-path.html` | `/lineage/modern-path` | New | Static copy |
 | `lineage.html` | `/lineage/longchen-nyingtik` | Reuse, restyle | Inline content |
 | `history.html` | `/history` | Reuse, restyle | Inline content |

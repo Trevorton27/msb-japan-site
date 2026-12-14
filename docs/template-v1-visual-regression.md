@@ -61,5 +61,7 @@ Results go in `tests/visual/output/compare/<viewport>/<name>.{diff.png,json}`.
 | 2026-12-14 | Shell menu open (desktop submenu; mobile menu) | 0.006% | 0.006% | 0.002% | 0.003% | 0.003% |
 | 2026-12-14 | `index` vs `/ja` (`<main>`, local DB with the three template books) | 0.025% | 0.022% | 0.029% | 0.017% | 0.017% |
 | 2026-12-14 | `start` vs `/ja/start` (`<main>`) | 0% | 0% | 0% | 0% | 0% |
+| 2026-12-14 | `about` vs `/ja/about` (`<main>`, exception 8 applied) | 0.0005% | 0.0002% | 0.0002% | 0.0005% | 0.0004% |
+| 2026-12-14 | `teacher` vs `/ja/teachers` (`<main>`; the only diff is a 1px page-height rounding row) | 0.030% | 0.030% | 0.030% | 0.038% | 0.030% |
 
 All shell results are under the 0.1% gate. The few differing pixels are anti-aliasing at glyph edges.

@@ -9,10 +9,7 @@ export async function getPublishedPosts(filters?: {
 }) {
   const where: Record<string, unknown> = {
     status: "PUBLISHED",
-    OR: [
-      { publishedAt: { lte: new Date() } },
-      { publishedAt: null },
-    ],
+    OR: [{ publishedAt: { lte: new Date() } }, { publishedAt: null }],
   };
 
   if (filters?.type) where.type = filters.type;
@@ -32,10 +29,7 @@ export async function getPostBySlug(slug: string, locale: "ja" | "en") {
     where: {
       ...where,
       status: "PUBLISHED",
-      OR: [
-        { publishedAt: { lte: new Date() } },
-        { publishedAt: null },
-      ],
+      OR: [{ publishedAt: { lte: new Date() } }, { publishedAt: null }],
     },
     include: { teacher: true, author: true },
   });
@@ -73,4 +67,14 @@ export async function getPostById(id: string) {
 
 export async function getTeachers() {
   return db.teacher.findMany({ orderBy: { sortOrder: "asc" } });
+}
+
+/** Public profile lookup. EN accepts the EN or the JA slug; JA only the JA slug. */
+export async function getTeacherBySlug(slug: string, locale: "ja" | "en") {
+  return db.teacher.findFirst({
+    where:
+      locale === "en"
+        ? { OR: [{ slugEn: slug }, { slugJa: slug }] }
+        : { slugJa: slug },
+  });
 }

@@ -2728,3 +2728,36 @@ Where outline v11 already had approved English (vision quote, sangha motto and q
 | タシ・チョリンの座禅会場 | The meditation hall at Tashi Choling |
 
 Not rendered: the source line 日本公式サイト「MSBJについて」 (a link to the old site; see visual exception 8).
+
+### Teachers and Lineage (`/en/teachers`) — `src/content/tpl/teachers.ts`
+
+| Japanese (template) | English |
+| --- | --- |
+| 導師と伝承 | Teachers and Lineage |
+| 現代における精神の道 | A Spiritual Path for Modern Times |
+| 富士山を望むベンチに座る人 | A person sitting on a bench looking out toward Mount Fuji |
+| ズィガー・コントゥル・リンポチェは、精神修行と日常生活を結びつけることを大切にしています。教えを説き、家族や弟子と関わり、絵を描き、リトリートで修行する。その生き方にも、教えと暮らしのつながりが表れています。 | Dzigar Kongtrul Rinpoche places great importance on bringing spiritual practice and daily life together. Teaching, spending time with his family and students, painting, practicing in retreat: the connection between the teachings and life shows in the way he lives as well. |
+| 心の本性を離れず、人生の喜びや困難に探求心を持って向き合う。その一つひとつの体験が、修行の場になります。 | Without departing from the nature of mind, we meet life's joys and difficulties with a spirit of inquiry. Each of those experiences becomes a place of practice. |
+| 現代における精神の道を読む | Read “A Spiritual Path for Modern Times” |
+| ズィガー・コントゥル・リンポチェ | Dzigar Kongtrul Rinpoche |
+| ズィガー・コントゥル・リンポチェ | Dzigar Kongtrul Rinpoche |
+| 1964年、北インドに生まれ、幼少期にジャムグン・コントゥル・ロドゥ・タイェの化身と認定されました。根本の師ディルゴ・ケンツェ・リンポチェから、チベット仏教ニンマ派のロンチェン・ニンティクの教えを受け継ぎました。 | Born in northern India in 1964, Rinpoche was recognized in early childhood as an incarnation of Jamgön Kongtrul Lodrö Thayé. From his root teacher, Dilgo Khyentse Rinpoche, he received the Longchen Nyingtik teachings of the Nyingma school of Tibetan Buddhism. |
+| 1989年に米国へ移住し、ナロパ大学で仏教哲学を教え、同じ時期にマンガラ・シュリ・ブティを設立しました。仏教の古典を学ぶシェダを重視し、日常の困難の中で心にどう向き合うかを、現代の暮らしに即して伝えています。 | In 1989 he moved to the United States, where he taught Buddhist philosophy at Naropa University and, during the same period, founded Mangala Shri Bhuti. He places great emphasis on shedra, the study of the classical Buddhist texts, and teaches how to work with the mind amid everyday difficulties in ways suited to modern life. |
+| リンポチェの詳しいプロフィールを読む | Read Rinpoche's full profile |
+| ドゥンセ・ジャンポール・ノルブ | Dungse Jampal Norbu |
+| ドゥンセ・ジャンポール・ノルブ | Dungse Jampal Norbu |
+| ズィガー・コントゥル・リンポチェのご子息で、法脈の継承者です。ディルゴ・ケンツェ・リンポチェは、幼いドゥンセ・ジャンポール・ノルブを法脈の継承者として育てるよう、コントゥル・リンポチェに手紙で託しました。 | The son of Dzigar Kongtrul Rinpoche and a lineage holder. In a letter, Dilgo Khyentse Rinpoche entrusted Kongtrul Rinpoche with raising the young Dungse Jampal Norbu as a holder of the lineage. |
+| 父であり師でもあるリンポチェのもとで教えを受け、インドや米国でシェダを学び、リトリートで修行を深めてきました。自身の体験に根ざし、仏教の教えを日々の暮らしに生かす道を、ユーモアを交えて伝えています。 | He has received teachings from Rinpoche, who is both his father and his teacher, studied in shedra in India and the United States, and deepened his practice in retreat. Rooted in his own experience, he teaches, with humor, a way of bringing the Buddhist teachings into daily life. |
+| ドゥンセ・ジャンポール・ノルブの詳しいプロフィールを読む | Read Dungse Jampal Norbu's full profile |
+| ロンチェン・ニンティック系譜 | The Longchen Nyingtik Lineage |
+| ロンチェン・ニンティック系譜の紹介に掲載されているタンカ | A thangka shown with the introduction to the Longchen Nyingtik lineage |
+| ロンチェン・ニンティックは、18世紀にジグメ・リンパが明らかにした埋蔵経（テルマ）に基づく、チベット仏教ニンマ派の法脈です。成就法や教説を含み、その中心にゾクチェン（大いなる完成）の教えがあります。 | The Longchen Nyingtik is a lineage of the Nyingma school of Tibetan Buddhism based on the treasure teachings (terma) revealed by Jigme Lingpa in the eighteenth century. It includes sadhanas (practice texts) and instructions, and at its heart are the teachings of Dzogchen, the Great Perfection. |
+| 師から弟子へと受け継がれ、MSBの学びと実践の土台となっています。 | Passed down from teacher to student, it is the foundation of study and practice in MSB. |
+| 系譜について詳しく読む | Read more about the lineage |
+| 仏教について | About Buddhism |
+| 日本公式サイトの「仏教について」に掲載されている写真 | The photo shown on the “About Buddhism” page of the official Japanese site |
+| 仏教は、インドで悟りを開いたブッダが、自らの体験に基づいて説いた教えに始まります。心と体験をありのままに見つめ、苦しみの原因を理解し、本来備わる智慧と慈悲をあらわにする道です。 | Buddhism began with the teachings of the Buddha, who attained awakening in India and taught on the basis of his own experience. It is a path of looking at mind and experience just as they are, understanding the causes of suffering, and revealing the wisdom and compassion that are innately present. |
+| チベット仏教は、解脱を目指す基礎の教え、すべての存在の利益を願う大乗、金剛乗の実践を、段階的な道として伝えてきました。MSBが受け継ぐロンチェン・ニンティックは、チベット仏教のニンマ派に属する法脈です。 | Tibetan Buddhism has passed down, as a gradual path, the foundational teachings aimed at liberation, the Mahayana with its aspiration for the benefit of all beings, and the practices of the Vajrayana. The Longchen Nyingtik, which MSB carries on, is a lineage belonging to the Nyingma school of Tibetan Buddhism. |
+| 導師と伝承に戻る (profile pages, from rinpoche.html) | Back to Teachers and Lineage |
+
+Note: the template writes both ロンチェン・ニンティック (headings) and ロンチェン・ニンティク (Rinpoche paragraph); both are rendered as "Longchen Nyingtik". ジャムグン is rendered with the standard spelling "Jamgön".
