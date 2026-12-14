@@ -123,3 +123,9 @@ Full visual run after Phase 4: 40/40 comparisons under the 0.1% gate (shell head
 ## Phase 5a: participate subpages (2026-12-14)
 
 New static routes `/participate/practice` (`#zazen`), `/participate/shedra` and `/participate/nyingma-summer-seminar`, built from typed copy (`src/content/tpl/participate.ts`) with a shared renderer (`src/components/tpl/simple-page.tsx`, `static-route.tsx`). `scripts/tpl-translation-table.ts` prints the JA/EN table for `docs/translations-en.md` from a copy object. Links to `/participate#upcoming` resolve when Phase 7 adds `/participate`. Visual: 0.0012% or less.
+
+## Phase 5b: modern path; history and organization held (2026-12-14)
+
+New static route `/lineage/modern-path` (`src/content/tpl/modern-path.ts`), linked from `/teachers#modern-path`. Visual: 0.09% or less (a 1px height-rounding row on a short page).
+
+`/history` and `/organization-info` are **not** replaced: their current copy differs from the template's (different subject on `/history`; personal contact details on the template's organization table). The side-by-side review is in `docs/template-v1-copy-diff.md`, awaiting approval.

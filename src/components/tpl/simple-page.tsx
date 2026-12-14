@@ -12,11 +12,21 @@ export type TplBlock =
   | { kind: "link"; link: TplLink; back?: boolean } // <p><a class="text-link">…</a></p>
   | { kind: "related"; links: TplLink[]; plain?: boolean } // ul.related; plain = no text-link class, ↗
   | { kind: "h3"; text: string }
-  | { kind: "quote"; text: string };
+  | { kind: "quote"; text: string }
+  | {
+      kind: "img";
+      src: string;
+      alt: string;
+      width?: number;
+      height?: number;
+      className?: string;
+      lazy?: boolean;
+    };
 export type TplSection = {
   id?: string;
   title?: string;
   className?: string;
+  ariaLabel?: string;
   blocks: TplBlock[];
 };
 export type TplHero = {
@@ -24,7 +34,11 @@ export type TplHero = {
   lead?: string;
   image?: { src: string; alt: string; className?: string };
 };
-export type TplPage = { hero: TplHero; sections: TplSection[] };
+export type TplPage = {
+  hero: TplHero;
+  sections: TplSection[];
+  after?: TplBlock[];
+};
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 
@@ -129,6 +143,18 @@ export function TplBlocks({
                 <p>{b.text}</p>
               </blockquote>
             );
+          case "img":
+            return (
+              <img
+                key={i}
+                className={b.className}
+                src={b.src}
+                alt={b.alt}
+                width={b.width}
+                height={b.height}
+                loading={b.lazy ? "lazy" : undefined}
+              />
+            );
         }
       })}
     </>
@@ -185,16 +211,23 @@ export function TplSimplePage({
   page: TplPage;
   children?: React.ReactNode;
 }) {
+  // Blocks after the sections (e.g. a back link) go in page.after.
   return (
     <div className="tpl">
       <TplPageHero hero={page.hero} />
       <div className="wrap content">
         {page.sections.map((s, i) => (
-          <section key={s.id ?? i} id={s.id} className={s.className}>
+          <section
+            key={s.id ?? i}
+            id={s.id}
+            className={s.className}
+            aria-label={s.ariaLabel}
+          >
             {s.title && <h2>{s.title}</h2>}
             <TplBlocks locale={locale} blocks={s.blocks} />
           </section>
         ))}
+        {page.after && <TplBlocks locale={locale} blocks={page.after} />}
         {children}
       </div>
     </div>

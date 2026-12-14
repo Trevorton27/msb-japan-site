@@ -26,10 +26,10 @@ The template's `.html` filenames were never public URLs, so they need no redirec
 | `path.html` | `/path` | New (done, Phase 4) | Static copy |
 | `teacher.html` | `/teachers` | Reuse, rebuild | Static copy; other `Teacher` rows listed after it |
 | `rinpoche.html`, `dungse.html` | `/teachers/[slug]` (Teacher `slugJa`) | New (done, Phase 4) | `Teacher` bio; template profile copy pending decision |
-| `modern-path.html` | `/lineage/modern-path` | New | Static copy |
+| `modern-path.html` | `/lineage/modern-path` | New (done, Phase 5) | Static copy |
 | `lineage.html` | `/lineage/longchen-nyingtik` | Reuse, restyle | Inline content |
-| `history.html` | `/history` | Reuse, restyle | Inline content |
-| `organization.html` | `/organization-info` | Reuse, restyle | Inline content |
+| `history.html` | `/history` | Held: copy differs, see `template-v1-copy-diff.md` | Inline content |
+| `organization.html` | `/organization-info` | Held: copy differs, see `template-v1-copy-diff.md` | Inline content |
 | `resources.html` (books) | `/books` | New index (`/books/[slug]` already exists) | `Book` |
 
 ## Teaching slugs
