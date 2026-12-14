@@ -1,8 +1,8 @@
 /**
  * Tests: 14.1 – 14.13  Navigation & i18n
  *
- * Covers middleware locale redirects, desktop Lineage dropdown,
- * mobile nav sub-items, and the language switcher (incl. anchors).
+ * Covers middleware locale redirects, the template v1 desktop and mobile
+ * menus, and the language switcher (incl. anchors).
  */
 import { test, expect } from "@playwright/test";
 
@@ -47,92 +47,76 @@ test.describe("Middleware – locale redirects (14.1 – 14.3)", () => {
   });
 });
 
-test.describe("Desktop nav – Lineage dropdown (14.4 – 14.6)", () => {
+// Template v1 header (2026-12). Replaces the outline v11 Lineage dropdown and
+// hamburger sheet tests: the menus are now native <details> elements.
+test.describe("Desktop nav – template v1 (14.4 – 14.6)", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/en");
     await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/en");
   });
 
-  test("14.4 Lineage dropdown appears on hover", async ({ page }) => {
-    const lineageLink = page
-      .getByRole("navigation")
-      .getByRole("link", { name: /^lineage & teachers$/i })
-      .first();
-    await lineageLink.hover();
-    const dropdown = page.locator(".absolute");
-    await expect(dropdown.getByRole("link", { name: /^teachers$/i })).toBeVisible({
-      timeout: 3_000,
-    });
-    await expect(dropdown.getByRole("link", { name: /^nyingma$/i })).toBeVisible();
+  test("14.4 primary links point at the new information architecture", async ({ page }) => {
+    const nav = page.locator(".tpl-shell .desktop-menu");
+    const expected: [RegExp, string][] = [
+      [/^start here$/i, "/en/start"],
+      [/^explore the teachings$/i, "/en/teachings"],
+      [/^experience in person$/i, "/en/participate"],
+      [/^structured learning$/i, "/en/lineage-training"],
+      [/^walking the buddhist path$/i, "/en/path"],
+    ];
+    for (const [name, href] of expected) {
+      await expect(nav.getByRole("link", { name })).toHaveAttribute("href", href);
+    }
   });
 
-  test("14.5 Teachers link in the Lineage dropdown navigates to /teachers", async ({ page }) => {
-    const lineageLink = page
-      .getByRole("navigation")
-      .getByRole("link", { name: /^lineage & teachers$/i })
-      .first();
-    await lineageLink.hover();
-    await page.locator(".absolute").getByRole("link", { name: /^teachers$/i }).click();
+  test("14.5 About submenu opens on click and its Teachers link navigates", async ({ page }) => {
+    const nav = page.locator(".tpl-shell .desktop-menu");
+    await nav.locator("summary").click();
+    const submenu = nav.locator(".submenu");
+    await expect(submenu).toBeVisible();
+    await submenu.getByRole("link", { name: /^teachers and lineage$/i }).click();
     await expect(page).toHaveURL(/\/en\/teachers$/);
   });
 
-  test("14.6 clicking the Lineage label navigates to /lineage", async ({ page }) => {
-    await page
-      .getByRole("navigation")
-      .getByRole("link", { name: /^lineage & teachers$/i })
-      .first()
-      .click();
-    await expect(page).toHaveURL(/\/en\/lineage$/);
+  test("14.6 keyboard: Enter opens the submenu, Escape closes it and keeps focus", async ({ page }) => {
+    const summary = page.locator(".tpl-shell .desktop-menu summary");
+    await summary.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".tpl-shell .desktop-menu .submenu")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".tpl-shell .desktop-menu .submenu")).toBeHidden();
+    await expect(summary).toBeFocused();
   });
 });
 
-test.describe("Mobile nav (14.7 – 14.10)", () => {
+test.describe("Mobile nav – template v1 (14.7 – 14.10)", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/en");
     await page.setViewportSize({ width: 375, height: 812 }); // iPhone SE
+    await page.goto("/en");
   });
 
-  test("14.7 hamburger button opens the nav sheet", async ({ page }) => {
-    const hamburger = page.getByRole("button", { name: /open menu/i });
-    await hamburger.click();
-    // Sheet should be open — Lineage link visible
-    await expect(page.getByRole("link", { name: /^lineage & teachers$/i })).toBeVisible({
-      timeout: 3_000,
-    });
+  test("14.7 the Menu control opens the full menu", async ({ page }) => {
+    const menu = page.locator(".tpl-shell details.mobile-menu");
+    await menu.locator("summary").click();
+    await expect(menu.getByRole("link", { name: /^start here$/i })).toBeVisible();
+    await expect(menu.getByRole("link", { name: /^our centers$/i })).toBeVisible();
   });
 
-  test("14.8 tapping the Lineage chevron expands sub-items", async ({ page }) => {
-    const hamburger = page.getByRole("button", { name: /open menu/i });
-    await hamburger.click();
-
-    const expandBtn = page.getByRole("button", { name: /expand lineage/i });
-    await expandBtn.click();
-
-    // Sub-items are links inside the indented section (ml-4, border-l)
-    const subLinks = page.locator(".border-l a");
-    await expect(subLinks.getByText(/^teachers$/i)).toBeVisible({ timeout: 3_000 });
+  test("14.8 the desktop menu is hidden on mobile", async ({ page }) => {
+    await expect(page.locator(".tpl-shell .desktop-menu")).toBeHidden();
   });
 
-  test("14.9 tapping the Teachers sub-item navigates and closes the sheet", async ({ page }) => {
-    const hamburger = page.getByRole("button", { name: /open menu/i });
-    await hamburger.click();
-
-    const expandBtn = page.getByRole("button", { name: /expand lineage/i });
-    await expandBtn.click();
-
-    await page.locator(".border-l a").getByText(/^teachers$/i).click();
-    // Sheet should close (hamburger visible again)
-    await expect(page.getByRole("button", { name: /open menu/i })).toBeVisible({ timeout: 3_000 });
+  test("14.9 tapping a menu link navigates and closes the menu", async ({ page }) => {
+    const menu = page.locator(".tpl-shell details.mobile-menu");
+    await menu.locator("summary").click();
+    await menu.getByRole("link", { name: /^teachers and lineage$/i }).click();
     await expect(page).toHaveURL(/\/en\/teachers$/);
+    await expect(menu).not.toHaveAttribute("open", "");
   });
 
-  test("14.10 Donate button at bottom of mobile nav navigates to /donate", async ({ page }) => {
-    const hamburger = page.getByRole("button", { name: /open menu/i });
-    await hamburger.click();
-
-    const donateLink = page.getByRole("link", { name: /donate|寄付/i });
-    await donateLink.click();
-    await expect(page).toHaveURL(/\/donate/);
+  test("14.10 Donate in the header utility row navigates to /donate", async ({ page }) => {
+    await page.locator(".tpl-utility").getByRole("link", { name: /^donate$/i }).click();
+    await expect(page).toHaveURL(/\/en\/donate$/);
   });
 });
 

@@ -26,10 +26,17 @@ Viewports are 1440×900, 1280×800, 768×1024, 390×844 and 375×812.
 
 ## Comparison
 
-The comparison (`compare.spec.ts`) is added in Phase 3. It needs the app running with `next start` against a fixture Neon branch. For each page pair in `pages.ts` with an `app` route, it produces:
+```bash
+pnpm build && pnpm start -p 3100            # against a test database
+APP_URL=http://localhost:3100 pnpm test:visual:compare
+```
+
+`compare.spec.ts` compares the shared shell (the header closed, and with its menu open) on every viewport. It also compares `<main>` for each page pair in `pages.ts` that has an `app` route. Each comparison produces:
 
 - a **pixel diff** with `pixelmatch`, plus a diff PNG
 - a **geometry diff**: the bounding boxes and key computed styles of matched elements
+
+Results go in `tests/visual/output/compare/<viewport>/<name>.{diff.png,json}`.
 
 **Target:** 0% differing pixels. Any page above 0.1% blocks the phase until it is fixed or added below as a named exception.
 
@@ -41,3 +48,13 @@ The comparison (`compare.spec.ts`) is added in Phase 3. It needs the app running
 | 2 | Text links, entry-card titles, `dt`, `strong` in body text | Rendered at weight 300 instead of 600/700 | Only Noto Sans JP 300 is loaded, and `font-synthesis` is off |
 | 3 | Header | A utility row above the wordmark (language, search, donate, store, calendar, members) | Functional routes the template lacks. It is hidden during automated comparison |
 | 4 | `video-teachings` | YouTube embeds render blank in the harness | The sandbox blocks `youtube-nocookie.com`. The same blank state applies to both sides |
+| 5 | Footer | The credit line (a link to the old site plus "制作プレビュー") becomes the site's footer links (organization overview, bylaws, privacy, MSB HQ) and the copyright line, in the same `.photo-credit` style | The credit line is a prototype marker, not site copy. The footer links are required site navigation |
+
+## Results
+
+| Date | Comparison | 1440 | 1280 | 768 | 390 | 375 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-14 | Shell header | 0.005% | 0.006% | 0.002% | 0.022% | 0.020% |
+| 2026-12-14 | Shell menu open (desktop submenu; mobile menu) | 0.006% | 0.006% | 0.002% | 0.003% | 0.003% |
+
+All shell results are under the 0.1% gate. The few differing pixels are anti-aliasing at glyph edges.

@@ -70,3 +70,5 @@ Most of these are unused variables, plus four React-compiler and rules-of-hooks 
 | Phase | Lint (changed files) | `tsc` errors | Unit | Coverage | E2E | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | e2e database guard | Clean | 20 (no change) | +5 passing (`e2e-db-guard.test.ts`) | Pass | Guard verified: it refuses when `DATABASE_URL` is unset | — |
+| Phase 2: design layer | Clean | 20 | +3 passing (`template-css-scope.test.ts`) | Pass | Not rerun (no page uses `.tpl` yet) | Build passes |
+| Phase 3: public shell | Clean | 20 | 76/77 (the same pre-existing failure) | Pass | **59 passed, 5 failed, 23 skipped** | All 5 failures are pre-existing (donations 9.6, members M-2 to M-5). The outline v11 navigation tests 14.4–14.10 were rewritten for the template header and now pass, including the mobile tests that failed at baseline. 14.12c now passes too |

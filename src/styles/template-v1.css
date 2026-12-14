@@ -34,15 +34,19 @@
   vertical-align: revert;
   outline: revert;
 }
-:where(.tpl) :where(img, svg, video, iframe) {
+:where(.tpl) :where(img, video, iframe) {
   display: revert;
   max-width: revert;
-  height: revert;
 }
 :where(.tpl) :where(a) {
   color: revert;
 }
-/* Inside the roots, the template's own `.tpl *` rule keeps box-sizing at border-box. */
+/*
+ * Inside the roots, the template's own `.tpl *` rule keeps box-sizing at
+ * border-box. Because these rules are unlayered, they also beat Tailwind
+ * utilities. Don't use utility classes inside a template root; style with
+ * this file instead.
+ */
 
 /*
  * 2. No fade-in inside template roots. The template has no animation, and
@@ -93,6 +97,20 @@ html.fade-pending .tpl :where(img, h1, h2)[data-fade-in] {
 }
 .tpl .tpl-utility .tpl-utility-strong {
   color: var(--accent);
+}
+
+.tpl .tpl-search-trigger {
+  display: inline-flex;
+  align-items: center;
+  padding: .15rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.tpl .tpl-search-trigger svg {
+  width: 1rem;
+  height: 1rem;
 }
 
 /* The template's skip link is only visible when focused. */
