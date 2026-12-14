@@ -98,6 +98,7 @@ export async function getSeries(
       slugJa: true,
       slugEn: true,
       format: true,
+      type: true,
       seriesPart: true,
       seriesEn: true,
     },

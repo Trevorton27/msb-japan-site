@@ -199,3 +199,14 @@ Checks: visual `participate` at 0.0005% or less at every viewport (exception 9);
 - Template pages are unaffected: each `.tpl` root sets its own variables. Members and admin pages are outside the public layout and keep their UI.
 - Checked by screenshots of `/ja/events`, `/ja/shop`, `/ja/donate`, `/ja/contact`, `/ja/privacy`, `/ja/lineage` and `/en/centres`, and by rerunning the shell and template-page comparisons (50 passed). The darkest muted shade keeps text at or above the old contrast; a full axe pass is part of Phase 9.
 - `/history` and `/organization-info` keep their current copy (held for MSBJ review, `docs/template-v1-copy-diff.md`).
+
+## Phase 9a: redirects, canonical URLs, sitemap and search (2026-12-14)
+
+- `next.config.ts` adds 308 redirects from the old index posts (`/ja|en/teachings/dharma-article(s)`, `/en/teachings/msbj-link-en`) to `/blog` and `/en/teachings/msbj-link`. `/ja/teachings/msbj-link` was already served by the new archive route. Old BiND `pg641.html` now goes straight to `/ja/blog`.
+- `src/lib/content-path.ts` (`contentPostPath`) is the one place that maps a post to its public URL: MSBJ Link to `/teachings/msbj-link/[slug]`, dharma articles and blog posts to `/blog/[slug]`, everything else to `/teachings/[slug]`. Used by the teaching components, the sitemap and site search.
+- A template teaching opened at `/teachings/[slug]` redirects to its canonical page and declares that page as canonical. The public layout streams, so this is a meta refresh plus client navigation rather than a 308.
+- Sitemap: new static routes (`/path`, `/lineage-training`, `/participate` and its subpages, `/lineage/modern-path`, `/teachings/msbj-link`, `/blog`, `/books`, `/videos`), topic pages, and template teachings at their canonical paths. EN entries appear only for translated teachings. The two superseded index posts are left out.
+- Site search indexes the new static routes and links teachings through `contentPostPath`.
+- `/programs` redirect: still open, not added.
+
+Checks: new `tests/e2e/template-v1.spec.ts` (redirects, canonical redirect, `/participate` anchors, sitemap) plus `navigation.spec`: 23 passed against a production build on the local DB. Unit 79/80 (the stale role-count test). tsc at the 20-error baseline.

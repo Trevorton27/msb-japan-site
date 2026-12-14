@@ -3,7 +3,8 @@ import Link from "next/link";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { isValidLocale } from "@/lib/i18n/config";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { contentPostPath } from "@/lib/content-path";
 import { getPostBySlug } from "@/server/queries/content";
 import { MetaList } from "@/components/public/editorial";
 import { PostBody } from "@/components/public/post-body";
@@ -24,7 +25,14 @@ export async function generateMetadata({
   const post = await getPostBySlug(slug, locale as "ja" | "en");
   if (!post) return {};
   const title = locale === "en" && post.titleEn ? post.titleEn : post.titleJa;
-  return { title: `${title} — MSB Japan` };
+  return {
+    title: `${title} — MSB Japan`,
+    // Template teachings redirect to their own page (see below); point
+    // crawlers there too.
+    ...(post.format
+      ? { alternates: { canonical: contentPostPath(locale, post) } }
+      : {}),
+  };
 }
 
 export default async function TeachingDetailPage({
@@ -37,6 +45,9 @@ export default async function TeachingDetailPage({
 
   const post = await getPostBySlug(slug, locale as "ja" | "en");
   if (!post) notFound();
+  // Template teachings (dharma articles, MSBJ Link) have their own pages;
+  // send this duplicate URL there.
+  if (post.format) permanentRedirect(contentPostPath(locale, post));
 
   const dict = await getDictionary(locale as Locale);
 

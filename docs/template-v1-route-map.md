@@ -55,8 +55,8 @@ These routes stay live. They get the new header, footer and tokens:
 
 | From | To | Status |
 | --- | --- | --- |
-| `/teachings/dharma-article`, `/teachings/dharma-articles` | `/blog` | Planned |
-| Old BiND URLs that point to `/teachings/dharma-article` | `/blog` directly (no redirect chain) | Planned |
+| `/teachings/dharma-article`, `/teachings/dharma-articles` (ja and en), `/en/teachings/msbj-link-en` | `/blog`, `/en/teachings/msbj-link` | Done (`next.config.ts`) |
+| Old BiND URLs that point to `/teachings/dharma-article` | `/blog` directly (no redirect chain) | Done (`pg641.html`) |
 | `/programs` (anchors `#in-person` etc.) | `/participate` | Open: awaiting decision |
 
 Redirects live in `legacyRedirects` (`prisma/seed-data/legacy-content.ts`) and are applied by `next.config.ts`.

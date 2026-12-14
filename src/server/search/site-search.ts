@@ -1,13 +1,9 @@
 import { db } from "@/lib/db";
+import { contentPostPath } from "@/lib/content-path";
 import type { Locale } from "@/lib/i18n/config";
 
 export type SearchGroup =
-  | "pages"
-  | "teachings"
-  | "events"
-  | "books"
-  | "videos"
-  | "products";
+  "pages" | "teachings" | "events" | "books" | "videos" | "products";
 
 export interface SearchResult {
   group: SearchGroup;
@@ -31,19 +27,28 @@ const STATIC_PATHS = [
   "/lineage/tibetan-buddhism",
   "/lineage/nyingma",
   "/lineage/longchen-nyingtik",
+  "/lineage/modern-path",
   "/teachers",
   "/centres",
   "/programs",
   "/gatherings",
   "/member-programs",
   "/start",
+  "/path",
+  "/lineage-training",
+  "/participate",
+  "/participate/practice",
+  "/participate/shedra",
+  "/participate/nyingma-summer-seminar",
   "/life-release",
   "/prayer-requests",
   "/donate",
   "/contact",
   "/events",
   "/teachings",
+  "/teachings/msbj-link",
   "/blog",
+  "/books",
   "/videos",
   "/shop",
   "/privacy",
@@ -99,9 +104,9 @@ function extractPage(html: string, href: string): IndexedPage | null {
   // and the real content arrives in hidden `S:n` segments later in the body.
   const segments = [
     html.match(/<main[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "",
-    ...[...html.matchAll(/<div hidden id="S:\d+">([\s\S]*?)<\/div><script>/g)].map(
-      (m) => m[1]
-    ),
+    ...[
+      ...html.matchAll(/<div hidden id="S:\d+">([\s\S]*?)<\/div><script>/g),
+    ].map((m) => m[1]),
   ];
   const main = segments.join(" ");
   if (!main.trim()) return null;
@@ -230,7 +235,9 @@ export async function searchSite(
 
   // Prisma filters narrow the rows; the exact all-terms match happens below.
   const contains = (field: string) =>
-    terms.map((t) => ({ [field]: { contains: t, mode: "insensitive" as const } }));
+    terms.map((t) => ({
+      [field]: { contains: t, mode: "insensitive" as const },
+    }));
   const anyOf = (...fields: string[]) => ({
     OR: fields.flatMap((f) => contains(f)),
   });
@@ -312,12 +319,10 @@ export async function searchSite(
       snippet: "",
     })),
     ...posts.map((p) => {
-      const slug = en ? p.slugEn! : p.slugJa;
-      const section = p.type === "BLOG" ? "blog" : "teachings";
       return {
         group: "teachings" as const,
         title: en ? p.titleEn! : p.titleJa,
-        href: `/${locale}/${section}/${slug}`,
+        href: contentPostPath(locale, p),
         text: htmlToText(
           [en ? p.excerptEn : p.excerptJa, en ? p.bodyEn : p.bodyJa]
             .filter(Boolean)

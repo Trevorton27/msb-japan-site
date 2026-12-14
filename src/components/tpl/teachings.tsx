@@ -1,18 +1,17 @@
 import Link from "next/link";
+import { contentPostPath } from "@/lib/content-path";
 import type { ContentPost, TeachingFormat } from "@prisma/client";
 import { teachingDate } from "@/content/tpl/teachings";
 
 // Template v1 teaching lists (ul.teaching-archive) and reading pages
 // (article.teaching-reading), from ContentPost rows.
 
+/** Path of a template teaching (format set): see contentPostPath. */
 export function teachingHref(
   locale: string,
-  post: Pick<ContentPost, "format" | "slugJa" | "slugEn">
+  post: Pick<ContentPost, "format" | "type" | "slugJa" | "slugEn">
 ) {
-  const slug = locale === "en" ? (post.slugEn ?? post.slugJa) : post.slugJa;
-  return post.format === "MSBJ_LINK"
-    ? `/${locale}/teachings/msbj-link/${slug}`
-    : `/${locale}/blog/${slug}`;
+  return contentPostPath(locale, post);
 }
 
 const title = (locale: string, p: ContentPost) =>

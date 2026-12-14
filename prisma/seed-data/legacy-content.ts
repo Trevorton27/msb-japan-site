@@ -981,7 +981,7 @@ export const legacyRedirects = [
   { fromPath: "/pg804.html", toPath: "/ja/teachings/teikan" },
   { fromPath: "/pg477.html", toPath: "/ja/teachings/keifu" },
   { fromPath: "/pg853.html", toPath: "/ja/teachings" },
-  { fromPath: "/pg641.html", toPath: "/ja/teachings/dharma-article" },
+  { fromPath: "/pg641.html", toPath: "/ja/blog" },
   { fromPath: "/pg642.html", toPath: "/ja/teachings/video-howa" },
   { fromPath: "/pg643.html", toPath: "/ja/teachings/sonota-no-howa" },
   { fromPath: "/pg805.html", toPath: "/ja/teachings/nenji-howa-2023" },
