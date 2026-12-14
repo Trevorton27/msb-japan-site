@@ -142,3 +142,14 @@ New static route `/lineage/modern-path` (`src/content/tpl/modern-path.ts`), link
 `/lineage/longchen-nyingtik` renders template `lineage.html` for JA (same subject as the outline v11 text it replaces; the five outline lines are in `coverage-ignore.json` as superseded). EN keeps the approved MSB English unchanged. The back link now goes to `/teachers#lineage` (the template's), and `/lineage` itself is unchanged. Visual: 0.088% or less (1px height rounding). Coverage: pass.
 
 Phase 5 is complete except `/history` and `/organization-info`, which wait for the copy review in `docs/template-v1-copy-diff.md`.
+
+## Phase 6a: topic seed and teaching import script (2026-12-14)
+
+`scripts/import-template-v1-teachings.ts` reads the vendored template (26 `dharma-*.html`, 4 `link-*.html`, `docs/teaching-topics.json`) and creates:
+
+- the seven `Topic` rows (JA title, prompt, scope; sort order as in the JSON);
+- one `ContentPost` per teaching: `type TEACHING`, `format DHARMA_ARTICLE | MSBJ_LINK`, slug per the route-map rule, `displayDate`, `issueNumber` (MSBJ Link), photo (`/images/tpl/dharma/…`), body reduced to plain `p`/`div`/`span` text markup, primary topic and related topics, and the template's `editorialRationale` as `editorialNote` (admin only, never rendered).
+
+Safety: dry run by default; `--apply --host=<host>` to write; new posts start in `REVIEW`; `--publish` moves only this import's `REVIEW` posts to `PUBLISHED` with `publishedAt` = display date. Existing slugs are never overwritten (same-format posts only get empty fields filled; any other post with the slug is reported as a conflict and skipped). Nothing is deleted. EN fields stay empty: EN listings omit untranslated teachings.
+
+Verified on the local DB: dry run, apply (30 created, 7 topics), re-run (30 unchanged). Unit tests: `tests/unit/lib/template-teachings-import.test.ts` (3).
