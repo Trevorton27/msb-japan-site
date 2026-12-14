@@ -2892,3 +2892,7 @@ Note: 現代における精神の道 is rendered "A Spiritual Path for Modern Ti
 | 『概念の覆いを取り除く』（2019年1月再投稿） | “Removing the Veil of Concepts” (reposted January 2019) |
 
 Note: these talks were given in English. If MSB has their original English titles, those should replace these translations.
+
+### The Longchen Nyingtik Lineage (`/en/lineage/longchen-nyingtik`) — `src/content/tpl/lineage.ts`
+
+No new translation: the English is the approved outline v11 text (excerpted from mangalashribhuti.org), which covers the same content as the template's Japanese. New strings only: page title "The Longchen Nyingtik Lineage", back link "Back to Teachers and Lineage", image alt "A thangka shown with the introduction to the Longchen Nyingtik lineage".

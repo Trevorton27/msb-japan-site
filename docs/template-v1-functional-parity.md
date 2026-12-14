@@ -136,3 +136,9 @@ New static route `/lineage/modern-path` (`src/content/tpl/modern-path.ts`), link
 - `/videos` keeps reading `getPublishedVideos()` and renders each video in the template layout (heading, embed, "Watch on YouTube"). The 10 sample placeholder videos shown when none are published are removed: they were fake content. `scripts/apply-template-v1-videos.ts` adds the template's five videos (dry run by default, `--apply --host=<host>`, create-only). Applied to the local DB only. Each section gets an anchor `#video-<youtube id>`.
 - EN lists only books and videos with English titles.
 - Visual: books 0%, videos 0.044% or less.
+
+## Phase 5d: Longchen Nyingtik (2026-12-14)
+
+`/lineage/longchen-nyingtik` renders template `lineage.html` for JA (same subject as the outline v11 text it replaces; the five outline lines are in `coverage-ignore.json` as superseded). EN keeps the approved MSB English unchanged. The back link now goes to `/teachers#lineage` (the template's), and `/lineage` itself is unchanged. Visual: 0.088% or less (1px height rounding). Coverage: pass.
+
+Phase 5 is complete except `/history` and `/organization-info`, which wait for the copy review in `docs/template-v1-copy-diff.md`.

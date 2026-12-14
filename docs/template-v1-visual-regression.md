@@ -70,5 +70,6 @@ Results go in `tests/visual/output/compare/<viewport>/<name>.{diff.png,json}`.
 | 2026-12-14 | `modern-path` vs `/ja/lineage/modern-path` (exception 8; diff is a 1px height-rounding row on a short page) | 0.090% | 0.057% | 0% | 0.090% | 0.091% |
 | 2026-12-14 | `resources` vs `/ja/books` (local DB with the three template books) | 0% | 0% | 0% | 0% | 0% |
 | 2026-12-14 | `video-teachings` vs `/ja/videos` (local DB with the five template videos; embeds hidden, exception 4) | 0% | 0% | 0.044% | 0% | 0.026% |
+| 2026-12-14 | `lineage` vs `/ja/lineage/longchen-nyingtik` (exception 8) | 0.088% | 0.054% | 0.053% | 0.087% | 0.082% |
 
 All shell results are under the 0.1% gate. The few differing pixels are anti-aliasing at glyph edges.

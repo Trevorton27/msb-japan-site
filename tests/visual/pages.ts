@@ -29,6 +29,7 @@ const APP_ROUTES: Record<string, string> = {
   "modern-path.html": "/ja/lineage/modern-path",
   "resources.html": "/ja/books",
   "video-teachings.html": "/ja/videos",
+  "lineage.html": "/ja/lineage/longchen-nyingtik",
 };
 
 const SITE_DIR = join(process.cwd(), "vendor/template-v1/site");
