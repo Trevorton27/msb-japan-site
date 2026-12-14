@@ -16,7 +16,9 @@ export const VIEWPORTS = [
 
 // Migrated routes. Teaching pages (dharma-*, link-*, topic-*) are added once
 // their records exist; their slugs follow the route map.
-const APP_ROUTES: Record<string, string> = {};
+const APP_ROUTES: Record<string, string> = {
+  "index.html": "/ja",
+};
 
 const SITE_DIR = join(process.cwd(), "vendor/template-v1/site");
 

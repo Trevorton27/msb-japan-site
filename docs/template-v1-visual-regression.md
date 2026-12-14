@@ -49,6 +49,8 @@ Results go in `tests/visual/output/compare/<viewport>/<name>.{diff.png,json}`.
 | 3 | Header | A utility row above the wordmark (language, search, donate, store, calendar, members) | Functional routes the template lacks. It is hidden during automated comparison |
 | 4 | `video-teachings` | YouTube embeds render blank in the harness | The sandbox blocks `youtube-nocookie.com`. The same blank state applies to both sides |
 | 5 | Footer | The credit line (a link to the old site plus "制作プレビュー") becomes the site's footer links (organization overview, bylaws, privacy, MSB HQ) and the copyright line, in the same `.photo-credit` style | The credit line is a prototype marker, not site copy. The footer links are required site navigation |
+| 6 | `index` (home) | A "Weekly Dharma Message" section after the centers section, in the template's `.vision-quote` style. Marked `data-tpl-extra` and hidden during automated comparison | DB-driven feature (admin-managed, cron-rotated) that only appeared on the home page. Kept so no capability is lost |
+| 7 | `index` on `/en` | The hero heading is set horizontally at every width (the template's mobile treatment) | English text in vertical writing mode is unreadable. `/ja` is unchanged |
 
 ## Results
 
@@ -56,5 +58,6 @@ Results go in `tests/visual/output/compare/<viewport>/<name>.{diff.png,json}`.
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-14 | Shell header | 0.005% | 0.006% | 0.002% | 0.022% | 0.020% |
 | 2026-12-14 | Shell menu open (desktop submenu; mobile menu) | 0.006% | 0.006% | 0.002% | 0.003% | 0.003% |
+| 2026-12-14 | `index` vs `/ja` (`<main>`, local DB with the three template books) | 0.025% | 0.022% | 0.029% | 0.017% | 0.017% |
 
 All shell results are under the 0.1% gate. The few differing pixels are anti-aliasing at glyph edges.

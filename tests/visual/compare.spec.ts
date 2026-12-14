@@ -6,7 +6,8 @@
 //   APP_URL=http://localhost:3100 pnpm test:visual:compare
 //
 // The header utility row is hidden on the app side: it is the one planned
-// addition to the template header (named exception 3).
+// addition to the template header (named exception 3). Sections marked
+// data-tpl-extra (app content the template lacks, exception 6) are hidden too.
 import { test, expect, type Page, type Locator } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -46,7 +47,7 @@ async function openTemplate(page: Page, path: string) {
 
 async function openApp(page: Page, path: string) {
   await page.goto(`${APP_URL}${path}`, { waitUntil: "load" });
-  await page.addStyleTag({ content: ".tpl-utility { display: none !important; }" });
+  await page.addStyleTag({ content: ".tpl-utility, [data-tpl-extra] { display: none !important; }" });
   await settle(page);
 }
 

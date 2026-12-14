@@ -1,53 +1,16 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getDictionary } from "@/lib/i18n/dictionaries";
-import type { Locale } from "@/lib/i18n/config";
-import { isValidLocale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
-import { EntryList, EntryRow } from "@/components/public/editorial";
-import { NewsletterForm } from "@/components/public/newsletter-form";
-import { getPublishedEvents } from "@/server/queries/events";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { isValidLocale, type Locale } from "@/lib/i18n/config";
 import { getPublishedBooks } from "@/server/queries/books";
 import { getCurrentDharmaMessage } from "@/server/queries/dharma-messages";
-import { BookSlider } from "@/components/public/book-slider";
-import { splitListItem } from "@/lib/content/list-item";
+import { homeCopy } from "@/content/tpl/home";
 
-function LinkedList({
-  items,
-  hrefs,
-  learnMore,
-}: {
-  items: string[];
-  hrefs: string[];
-  learnMore: string;
-}) {
-  return (
-    <ul className="mt-8 space-y-4">
-      {items.map((item, idx) => {
-        const { label, sep, text } = splitListItem(item);
-        return (
-          <li key={item} className="border-b border-[#1e3560]/10 pb-4 text-[#1e3560]">
-            <span className="font-semibold">{label}</span>
-            {text && (
-              <span className="text-sm">
-                {sep}
-                {text}
-              </span>
-            )}
-            {hrefs[idx] && (
-              <Link
-                href={hrefs[idx]}
-                className="ml-2 whitespace-nowrap text-xs font-bold text-burgundy-600 transition-opacity hover:opacity-75"
-              >
-                {learnMore} ›
-              </Link>
-            )}
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
+// Template v1 home (site/index.html). Markup mirrors the template so its
+// scoped CSS (src/styles/template-v1.css) applies unchanged. Books come from
+// the Book table; the weekly dharma message is DB-driven and sits after the
+// template sections (marked data-tpl-extra, hidden in the visual compare).
 
 export async function generateMetadata({
   params,
@@ -63,378 +26,188 @@ export async function generateMetadata({
   };
 }
 
+function Arrow() {
+  return <span aria-hidden="true">→</span>;
+}
+
 export default async function HomePage({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-
-  if (!isValidLocale(locale)) {
-    notFound();
-  }
+  if (!isValidLocale(locale)) notFound();
 
   const dict = await getDictionary(locale as Locale);
+  const t = homeCopy(locale as Locale);
+  const href = (path: string) => `/${locale}${path}`;
 
-  const [upcomingEvents, books, dharmaMessage] = await Promise.all([
-    getPublishedEvents({ upcoming: true }),
+  const [books, dharmaMessage] = await Promise.all([
     getPublishedBooks(),
     getCurrentDharmaMessage(),
   ]);
-  const nextEvent = upcomingEvents[0] ?? null;
+  const en = locale === "en";
+  // EN shows only translated books; JA shows every active book.
+  const shownBooks = books.filter((b) => (en ? b.titleEn : b.titleJa));
 
-  function formatEventDates(startsAt: Date, endsAt: Date): string {
-    if (locale === "ja") {
-      const start = startsAt.toLocaleDateString("ja-JP", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      });
-      const sameMonth =
-        startsAt.getMonth() === endsAt.getMonth() &&
-        startsAt.getFullYear() === endsAt.getFullYear();
-      const end = endsAt.toLocaleDateString("ja-JP", {
-        ...(sameMonth ? {} : { month: "long" }),
-        day: "numeric",
-      });
-      return `${start}～${end}`;
-    }
-    const start = startsAt.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-    });
-    const sameMonth =
-      startsAt.getMonth() === endsAt.getMonth() &&
-      startsAt.getFullYear() === endsAt.getFullYear();
-    if (sameMonth) {
-      return `${start} – ${endsAt.getDate()}, ${endsAt.getFullYear()}`;
-    }
-    return `${start} – ${endsAt.toLocaleDateString("en-US", { month: "short", day: "numeric" })}, ${endsAt.getFullYear()}`;
-  }
+  const quote = dharmaMessage
+    ? en
+      ? dharmaMessage.quoteEn
+      : dharmaMessage.quoteJa
+    : dict.home?.weeklyDharmaQuote;
+  const attribution = dharmaMessage
+    ? en
+      ? dharmaMessage.attributionEn
+      : dharmaMessage.attributionJa
+    : dict.home?.weeklyDharmaAttribution;
+  const source = dharmaMessage
+    ? en
+      ? dharmaMessage.sourceEn
+      : dharmaMessage.sourceJa
+    : null;
 
   return (
-    <>
-      {/* Hero image — nothing is laid over the photo of Rinpoche */}
-      <section className="bg-charcoal-900">
-        <img
-          src="/images/rinpocheHeader-cropped.png"
-          alt={dict.home?.weeklyDharmaAttribution ?? ""}
-          width={660}
-          height={356}
-          className="aspect-[660/356] max-h-[70vh] w-full object-cover object-[center_20%]"
-        />
-      </section>
-
-      {/* Hero buttons, below the image */}
-      <section className="bg-[#1e3560] px-4 py-8 text-center sm:px-6 sm:py-10 lg:px-8">
-        <div className="mx-auto max-w-3xl">
-          <h1 className="sr-only">{dict.home?.heroTitle}</h1>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href={`/${locale}/start`}
-              className="rounded-md bg-mist-200 px-6 py-3 text-sm font-semibold text-[#1e3560] transition-colors hover:bg-mist-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              {dict.home?.heroCta}
-            </Link>
-            <Link
-              href={`/${locale}/events`}
-              className="rounded-md bg-mist-200 px-6 py-3 text-sm font-semibold text-[#1e3560] transition-colors hover:bg-mist-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              {dict.common?.events}
-            </Link>
+    <div className="tpl home">
+      <div className="hero">
+        <div className="wrap hero-grid">
+          <div>
+            <p className="eyebrow">{t.eyebrow}</p>
+            <h1>
+              <span>{t.heroLines[0]}</span>
+              <span>{t.heroLines[1]}</span>
+            </h1>
+            <p>{t.heroLead}</p>
+            <Link href={href("/about#vision")}>{t.heroLink}</Link>
           </div>
-        </div>
-      </section>
-
-      {/* Quote & Nav Buttons */}
-      <section className="px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <blockquote className="text-xl leading-relaxed text-[#1e3560] sm:text-2xl">
-            {dict.home?.rinpocheQuote}
-          </blockquote>
-          <p className="mt-6 text-xs font-bold uppercase tracking-widest text-[#1e3560]">
-            {dict.home?.rinpocheQuoteAttribution}
-          </p>
-          <div className="mt-12 flex flex-wrap justify-center gap-6">
-            <Link
-              href={`/${locale}/teachers`}
-              className="rounded-sm bg-saffron-500 px-10 py-5 text-xs font-bold uppercase tracking-widest text-[#1e3560] transition-colors hover:bg-saffron-600"
-            >
-              {dict.home?.aboutRinpoche}
-            </Link>
-            <Link
-              href={`/${locale}/vision`}
-              className="rounded-sm bg-saffron-500 px-10 py-5 text-xs font-bold uppercase tracking-widest text-[#1e3560] transition-colors hover:bg-saffron-600"
-            >
-              {dict.home?.visionOfMsb}
-            </Link>
-            <Link
-              href={`/${locale}/programs`}
-              className="rounded-sm bg-saffron-500 px-10 py-5 text-xs font-bold uppercase tracking-widest text-[#1e3560] transition-colors hover:bg-saffron-600"
-            >
-              {dict.common?.programs}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Upcoming Program */}
-      {nextEvent && (() => {
-        const title =
-          locale === "en" && nextEvent.titleEn
-            ? nextEvent.titleEn
-            : nextEvent.titleJa;
-        const description =
-          locale === "en" && nextEvent.descriptionEn
-            ? nextEvent.descriptionEn
-            : nextEvent.descriptionJa;
-        const truncated = description
-          ? description.length > 180
-            ? description.slice(0, 180).trimEnd() + "…"
-            : description
-          : null;
-        const slug =
-          locale === "en" && nextEvent.slugEn
-            ? nextEvent.slugEn
-            : nextEvent.slugJa;
-        const dateRange = formatEventDates(nextEvent.startsAt, nextEvent.endsAt);
-        return (
-          <section className="bg-[#dff0ee] px-4 py-16 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-4xl">
-              <div className="text-center">
-                <h2 className="text-3xl font-semibold text-[#1e3560]">
-                  {dict.home?.upcomingProgram}
-                </h2>
-                <div className="mx-auto mt-3 h-0.5 w-20 bg-saffron-500" />
-              </div>
-              <div className="mt-10 flex flex-col gap-8 sm:flex-row sm:items-start">
-                {nextEvent.imageUrl && (
-                  <div className="shrink-0 sm:w-64">
-                    <img
-                      src={nextEvent.imageUrl}
-                      alt={title}
-                      className="w-full object-cover"
-                    />
-                  </div>
-                )}
-                <div className="flex-1">
-                  <h3 className="text-2xl font-semibold text-[#1e3560]">
-                    {title}
-                  </h3>
-                  <p className="mt-2 text-sm text-[#1e3560]">{dateRange}</p>
-                  {truncated && (
-                    <p className="mt-4 text-sm leading-relaxed text-[#1e3560]">
-                      {truncated}
-                    </p>
-                  )}
-                  <Link
-                    href={`/${locale}/events/${slug}`}
-                    className="mt-6 inline-block rounded-sm bg-saffron-500 px-8 py-3 text-xs font-bold uppercase tracking-widest text-[#1e3560] transition-colors hover:bg-saffron-600"
-                  >
-                    {dict.home?.learnMoreOrRegister}
-                  </Link>
-                </div>
-              </div>
-              <div className="mt-12 border-t border-[#1e3560]/20" />
-            </div>
-          </section>
-        );
-      })()}
-
-      {/* Programs & Activities */}
-      <section className="px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl">
-          <div className="text-center">
-            <h2 className="text-3xl font-semibold text-[#1e3560]">
-              {dict.home.programsTitle}
-            </h2>
-            <div className="mx-auto mt-3 h-0.5 w-20 bg-saffron-500" />
-          </div>
-          <blockquote className="mt-8 text-center text-lg leading-loose text-[#1e3560]">
-            {dict.home.programsQuote}
-            {dict.home.programsQuoteAttribution && (
-              <footer className="mt-3 text-xs font-bold uppercase tracking-widest">
-                {dict.home.programsQuoteAttribution}
-              </footer>
-            )}
-          </blockquote>
-          <p className="mt-8 leading-relaxed text-[#1e3560]">
-            {dict.home.programsIntro}
-          </p>
-          <LinkedList
-            items={dict.home.programsList}
-            hrefs={[
-              `/${locale}/programs#online-lineage-course`,
-              `/${locale}/programs#in-person`,
-              `/${locale}/programs#in-person`,
-              `/${locale}/programs#tsok`,
-              `/${locale}/programs#compassionate-activity`,
-            ]}
-            learnMore={dict.common.learnMore}
+          <img
+            src="/images/tpl/rinpoche-throne.jpg"
+            alt={t.heroImageAlt}
+            fetchPriority="high"
           />
         </div>
-      </section>
-
-      {/* Weekly Dharma Message */}
-      <section className="bg-[#dff0ee] px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-semibold text-[#1e3560]">
-            {dict.home?.weeklyDharmaMessage}
-          </h2>
-          <div className="mx-auto mt-3 h-0.5 w-20 bg-saffron-500" />
-          <blockquote className="mt-8 text-base leading-relaxed text-[#1e3560]">
-            {dharmaMessage
-              ? (locale === "en" && dharmaMessage.quoteEn
-                  ? dharmaMessage.quoteEn
-                  : dharmaMessage.quoteJa)
-              : dict.home?.weeklyDharmaQuote}
-          </blockquote>
-          <p className="mt-6 text-xs font-bold uppercase tracking-widest text-[#1e3560]">
-            {dharmaMessage
-              ? (locale === "en" && dharmaMessage.attributionEn
-                  ? dharmaMessage.attributionEn
-                  : dharmaMessage.attributionJa)
-              : dict.home?.weeklyDharmaAttribution}
-          </p>
-          {dharmaMessage?.sourceJa && (
-            <p className="mt-2 text-xs text-[#1e3560]/60">
-              {locale === "en" && dharmaMessage.sourceEn
-                ? dharmaMessage.sourceEn
-                : dharmaMessage.sourceJa}
-            </p>
-          )}
-        </div>
-      </section>
-
-      {/* Teachings & Learning Resources */}
-      <section className="px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl">
-          <div className="text-center">
-            <h2 className="text-3xl font-semibold text-[#1e3560]">
-              {dict.home.resourcesTitle}
-            </h2>
-            <div className="mx-auto mt-3 h-0.5 w-20 bg-saffron-500" />
-          </div>
-          <p className="mt-8 leading-relaxed text-[#1e3560]">
-            {dict.home.resourcesIntro}
-          </p>
-          <LinkedList
-            items={dict.home.resourcesList}
-            hrefs={[
-              `/${locale}/teachings/${locale === "en" ? "msbj-link-en" : "msbj-link"}`,
-              `/${locale}/blog`,
-              `/${locale}/videos`,
-              `/${locale}/shop`,
-            ]}
-            learnMore={dict.common.learnMore}
-          />
-        </div>
-      </section>
-
-      {/* Book Slider */}
-      {books.length > 0 && (
-        <section className="bg-[#dff0ee] px-4 py-16 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-5xl">
-            <div className="mb-8 text-center">
-              <h2 className="text-3xl font-semibold text-[#1e3560]">
-                {locale === "ja" ? "書籍・出版物" : "Books & Publications"}
-              </h2>
-              <div className="mx-auto mt-3 h-0.5 w-20 bg-saffron-500" />
-            </div>
-            <BookSlider
-              books={books.map((b) => ({
-                slug: locale === "en" && b.slugEn ? b.slugEn : b.slugJa,
-                title: locale === "en" && b.titleEn ? b.titleEn : b.titleJa,
-                author:
-                  locale === "en" && b.authorEn
-                    ? b.authorEn
-                    : (b.authorJa ?? null),
-                imageUrl: b.imageUrl,
-                href: `/${locale}/books/${locale === "en" && b.slugEn ? b.slugEn : b.slugJa}`,
-              }))}
-              heading={locale === "ja" ? "書籍・出版物" : "Books & Publications"}
-              learnMoreLabel={dict.common?.learnMore ?? ""}
-            />
+      </div>
+      <div className="wrap content">
+        <section>
+          <h2>{t.missionTitle}</h2>
+          <div className="missions">
+            {t.missions.map((m) => (
+              <article key={m.href}>
+                <h3>{m.title}</h3>
+                <p>{m.body}</p>
+                <Link className="text-link" href={href(m.href)}>
+                  {m.link} <Arrow />
+                </Link>
+              </article>
+            ))}
           </div>
         </section>
-      )}
-
-      {/* Our Centers */}
-      <section className="bg-ivory-100 px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-5xl">
-          <div className="text-center">
-            <h2 className="text-3xl font-semibold text-[#1e3560]">
-              {dict.home.ourCentersTitle}
-            </h2>
-            <div className="mx-auto mt-3 h-0.5 w-20 bg-saffron-500" />
-          </div>
-          <EntryList className="mx-auto mt-10 max-w-3xl">
-            {dict.home.ourCentersList.map((name, idx) => (
-              <EntryRow
-                key={name}
-                headingAs="h3"
-                href={`/${locale}/centres#${idx === 0 ? "kyoto" : "izu"}`}
-                title={name}
-              />
+        <section>
+          <h2>{t.teachersTitle}</h2>
+          <div className="portrait-grid teacher-portraits">
+            {t.teachers.map((p) => (
+              <article key={p.href}>
+                <img src={p.img} alt={p.alt} loading="lazy" />
+                <h3>{p.name}</h3>
+                <p>{p.body}</p>
+                <Link className="text-link" href={href(p.href)}>
+                  {p.link} <Arrow />
+                </Link>
+              </article>
             ))}
-          </EntryList>
-          <p className="mt-6 text-center text-sm text-charcoal-500">
-            {dict.home.ourCentersReference}
-          </p>
-        </div>
-      </section>
-
-      {/* Banners */}
-      <section className="px-4 py-16 sm:px-6 lg:px-8">
-        <EntryList className="mx-auto max-w-3xl">
-          {dict.home.banners.map((banner, idx) => {
-            const { label, text } = splitListItem(banner);
-            const href = [`/${locale}/start`, `/${locale}/events`, `/${locale}/teachings`][idx];
-            return (
-              <EntryRow
-                key={banner}
-                headingAs="h3"
-                href={href ?? `/${locale}`}
-                title={<span className="text-burgundy-500">{label}</span>}
-                description={text || undefined}
-              />
-            );
-          })}
-        </EntryList>
-      </section>
-
-      {/* Donate CTA */}
-      <section className="px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-2xl font-bold text-charcoal-900">
-            {dict.home?.donateCta}
-          </h2>
-          <p className="mt-4 text-charcoal-600">{dict.home?.donateDesc}</p>
-          <Link
-            href={`/${locale}/donate`}
-            className="mt-6 inline-block rounded-md bg-burgundy-500 px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-burgundy-600"
-          >
-            {dict.home?.donateButton}
-          </Link>
-        </div>
-      </section>
-
-      {/* Newsletter */}
-      <section className="bg-ivory-100 px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-xl text-center">
-          <h2 className="text-2xl font-bold text-charcoal-900">
-            {dict.home?.newsletterTitle}
-          </h2>
-          <p className="mt-2 text-charcoal-600">{dict.home?.newsletterDesc}</p>
-          <div className="mt-6 flex justify-center">
-            <NewsletterForm
-              placeholder={dict.home?.newsletterPlaceholder ?? ""}
-              buttonText={dict.home?.newsletterButton ?? ""}
-              successText={dict.home?.newsletterSuccess ?? ""}
-            />
           </div>
-        </div>
-      </section>
-    </>
+          <p>
+            <Link className="text-link" href={href("/participate#japan")}>
+              {t.teachersLink} <Arrow />
+            </Link>
+          </p>
+        </section>
+        <section id="ways-to-engage">
+          <h2>{t.engageTitle}</h2>
+          <p>{t.engageLead}</p>
+          <ul className="entry-grid">
+            {t.entries.map((e) => (
+              <li key={e.href}>
+                <Link href={href(e.href)}>
+                  <strong>{e.title}</strong>
+                  <span>{e.body}</span>
+                  <span className="entry-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+        {shownBooks.length > 0 && (
+          <section>
+            <h2>{t.booksTitle}</h2>
+            <div className="book-grid">
+              {shownBooks.map((b) => {
+                const title = (en ? b.titleEn : b.titleJa) ?? "";
+                const subtitle = en ? b.subtitleEn : b.subtitleJa;
+                return (
+                  <article key={b.id}>
+                    {b.imageUrl && (
+                      <div className="cover-stage">
+                        <img
+                          src={b.imageUrl}
+                          alt={t.coverAlt(title)}
+                          loading="lazy"
+                        />
+                      </div>
+                    )}
+                    <h3>{title}</h3>
+                    {subtitle && <p className="book-subtitle">{subtitle}</p>}
+                  </article>
+                );
+              })}
+            </div>
+            <p>
+              <Link className="text-link" href={href("/books")}>
+                {t.booksLink} <Arrow />
+              </Link>
+            </p>
+          </section>
+        )}
+        <section>
+          <h2>{t.centersTitle}</h2>
+          <p>{t.centersLead}</p>
+          <div className="portrait-grid centers">
+            {t.centers.map((c) => (
+              <article key={c.name}>
+                <img src={c.img} alt={c.alt} loading="lazy" />
+                <h3>{c.name}</h3>
+                <p>{c.body}</p>
+              </article>
+            ))}
+          </div>
+          <p>
+            <Link className="text-link" href={href("/about#centers")}>
+              {t.centersLink} <Arrow />
+            </Link>
+            {"　"}
+            <Link className="text-link" href={href("/about#sangha")}>
+              {t.sanghaLink} <Arrow />
+            </Link>
+          </p>
+        </section>
+        {quote && (
+          <section data-tpl-extra="">
+            <h2>{dict.home?.weeklyDharmaMessage}</h2>
+            <figure className="vision-quote">
+              <blockquote>
+                <p>{quote}</p>
+              </blockquote>
+              {attribution && (
+                <figcaption>
+                  {attribution}
+                  {source && <> ({source})</>}
+                </figcaption>
+              )}
+            </figure>
+          </section>
+        )}
+      </div>
+    </div>
   );
 }

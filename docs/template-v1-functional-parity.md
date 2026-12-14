@@ -81,3 +81,19 @@ Migration `prisma/migrations/20261214000000_template_v1_teachings/` adds the `Te
 - Verified on the local DB: apply, `down.sql`, re-apply, then `migrate diff --from-config-datasource` reports an empty migration.
 - Production: apply only after Trevor approves, on a Neon branch first, after a snapshot.
 - Gates: `tsc` 20 errors (unchanged baseline), unit 76/77 (same pre-existing failure).
+
+## Phase 4a: home page (2026-12-14)
+
+`/ja` and `/en` now render the template home (`src/app/[locale]/(public)/page.tsx`, copy in `src/content/tpl/home.ts`).
+
+| Before | After | Why |
+| --- | --- | --- |
+| Next upcoming event block | Removed from home; `/events` unchanged | Not in the template IA; no capability lost |
+| Book slider (`getPublishedBooks`) | Template book grid, still from `getPublishedBooks` (adds `subtitleJa/En`). EN lists only books with an English title | Template design; data stays in the DB |
+| Weekly dharma message (`getCurrentDharmaMessage`) | Kept, after the template sections (visual exception 6). EN shows the dictionary quote when a message has no English | Real admin/cron feature |
+| Newsletter form | Removed from home | It never submitted anything (client-side `TODO`, fake success message). Needs a decision before it returns |
+| Programs, resources, banners, donate CTA (dictionary copy) | Replaced by template sections; Donate stays in the header utility row | Template v1 supersedes outline v11 for home. The dictionary keys are now unused and will be pruned, with `coverage-ignore.json` entries, in Phase 9 |
+
+- Data: `scripts/apply-template-v1-books.ts` adds the three template books (dry run by default; `--apply --host=<host>`). It never overwrites or deactivates existing books. Applied to the local DB only.
+- Centers on home are static template copy (the DB `DharmaCenter` rows are used on `/about#centers` later).
+- Gates: visual 0.017–0.029% at all viewports; navigation + locale e2e 19/19; `tsc` 20 (baseline); lint clean on changed files (4 `no-img-element` warnings, plain `<img>` kept for pixel parity); coverage pass.

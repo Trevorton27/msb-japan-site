@@ -2596,3 +2596,70 @@ Teachers are displayed on a single page. Each teacher is linked by anchor.
 | Teachers | 4 | All with bios translated |
 | Member Resources | 0 | None translated yet |
 | Member Announcements | 0 | None translated yet |
+
+---
+
+## 9. Template v1 page copy (added 2026-12-14)
+
+English translations of the template v1 Japanese copy (source: `vendor/template-v1/site`, commit `643b4c1`). Code: `src/content/tpl/*.ts`. Please review each line against the Japanese.
+
+### Home (`/en`) — `src/content/tpl/home.ts`
+
+| Japanese (template) | English |
+| --- | --- |
+| チベット仏教の智慧と実践 | The Wisdom and Practice of Tibetan Buddhism |
+| 当たり前を問い直す。 | Question what we take for granted. |
+| 体験を通して、真実を探求する。 | Seek the truth through experience. |
+| チベット仏教の智慧を通して、心と世界の本質にやすらぐ。 | Through the wisdom of Tibetan Buddhism, rest in the true nature of mind and the world. |
+| MSBJのビジョンを読む → | Read MSBJ's Vision → |
+| スローンに座るズィガー・コントゥル・リンポチェ (alt) | Dzigar Kongtrul Rinpoche seated on a throne |
+| 仏教の智慧を広く届け、悟りへの道を支える。 | Sharing the wisdom of Buddhism widely, and supporting the path to awakening. |
+| 仏教の智慧を日常に。 | Buddhist wisdom in daily life. |
+| 信仰や所属にかかわらず、仏教の智慧に触れ、日々の暮らしや人との関わりに生かせる機会を届けます。 | Whatever your faith or affiliation, we offer opportunities to encounter the wisdom of Buddhism and bring it into your daily life and your relationships with others. |
+| 教えに触れる | Explore the Teachings |
+| 社会の中に生きながら、世俗を超える道を歩む。 | Living in society while walking a path beyond the worldly. |
+| チベット仏教の伝統に根ざし、仕事や家庭のある日々の中で、在家として悟りを目指すための学びと実践を支えます。 | Rooted in the Tibetan Buddhist tradition, we support the study and practice of lay practitioners who aspire to awakening amid days filled with work and family. |
+| 仏道を歩む | Walk the Buddhist Path |
+| 導師と伝承 | Teachers and Lineage (existing approved term) |
+| チベット仏教ニンマ派のロンチェン・ニンティックの伝承を受け継ぎ、現代を生きる人々に教えを伝えています。 | Holder of the Longchen Nyingtik lineage of the Nyingma school of Tibetan Buddhism, Rinpoche shares the teachings with people living in the modern world. |
+| リンポチェについて | About Rinpoche (existing approved term) |
+| 紫の藤の花のそばに立つズィガー・コントゥル・リンポチェ (alt) | Dzigar Kongtrul Rinpoche standing beside purple wisteria |
+| ドゥンセ・ジャンポール・ノルブ | Dungse Jampal Norbu (existing approved name; see note 1) |
+| コントゥル・リンポチェのご子息であり法脈の継承者。自らの学びと修行をもとに、仏教の教えを日々の暮らしに生かす道を伝えています。 | Kongtrul Rinpoche's son and lineage holder. Drawing on his own study and practice, he teaches a way of bringing the Buddhist teachings into daily life. |
+| ドゥンセ・ジャンポール・ノルブについて | About Dungse Jampal Norbu |
+| 来日・法話の案内 | Visits to Japan and Public Teachings |
+| あなたに合った入り口から。 | Begin from the entry point that suits you. |
+| 関心や暮らしに合わせて、どこからでも始められます。 | You can start anywhere, according to your interests and way of life. |
+| 短い法話、記事、動画、書籍から、自分のペースで学ぶ。 | Learn at your own pace through short teachings, articles, videos and books. |
+| 実際に体験する | Experience in Person |
+| 京都・亀岡を中心に、瞑想会や対面勉強会、公開法話に参加する。 | Join meditation sessions, in-person study groups and public teachings, centered in Kameoka, Kyoto. |
+| 体系的に学ぶ | Structured Learning |
+| 系譜オンライントレーニングで、仏教の教えと実践を段階的に学ぶ。 | Study the Buddhist teachings and practice step by step in the Online Lineage Course. (see note 2) |
+| リンポチェの著書から学ぶ | Learn from Rinpoche's Books |
+| 書籍の紹介を読む | Read about the books |
+| 『…』の表紙 (alt) | Cover of "…" |
+| 学びと実践の場 | Places to Study and Practice |
+| 京都・亀岡と南伊豆の拠点では、サンガの仲間が共に学び、実践し、互いの歩みを支えています。 | At our centers in Kameoka, Kyoto and Minami-Izu, members of the sangha study and practice together and support one another along the way. |
+| タシ・ガチル / 京都・亀岡の修学センター | Tashi Gachil / Study center in Kameoka, Kyoto |
+| タシ・チョリン / 南伊豆のリトリート・センター | Tashi Choling / Retreat center in Minami-Izu |
+| タシ・ガチルの建物 (alt) | The Tashi Gachil building |
+| タシ・チョリンの座禅会場 (alt) | The meditation hall at Tashi Choling |
+| 活動拠点について | About Our Centers |
+| サンガについて | About the Sangha |
+
+### Template books — `scripts/apply-template-v1-books.ts`
+
+| Japanese (template) | English |
+| --- | --- |
+| 心の温かみ、「ツェワ」の教え / 仏教が説く、世界を変える開かれた心 | Training in Tenderness / Buddhist Teachings on Tsewa, the Radical Openness of Heart That Can Change the World (published English edition) |
+| 心を開く力を育て、人との関わりや日々の実践に生かす。 | Cultivating the power to open our hearts, and bringing it into our relationships and daily practice. |
+| 心の鏡を見つめる / 日常に行き渡らせるチベット仏教の教え | It's Up to You (see note 3) / Tibetan Buddhist Teachings That Reach into Everyday Life |
+| 日常に起こる出来事を手がかりに、自分の心の働きを見つめる。 | Using the events of daily life as clues, we look at the workings of our own mind. |
+| 心の光が差し込むとき / 生来の知性に目覚める仏教の教え | Light Comes Through / Buddhist Teachings on Awakening to Our Natural Intelligence (published English edition) |
+| 生来の知性に目を向ける、ズィガー・コントゥル・リンポチェの教え。 | Dzigar Kongtrul Rinpoche's teachings on turning toward our natural intelligence. |
+
+**Notes for reviewers**
+
+1. The template spells the name ドゥンセ・ジャンポール・ノルブ; the Teacher record and outline v11 use ドゥンセ・ジャンパル・ノルブ. The JA page shows the template spelling verbatim. Please confirm which is correct.
+2. 系譜オンライントレーニング is rendered with the approved term "Online Lineage Course" (オンライン系譜コース). Please confirm they are the same program.
+3. 心の鏡を見つめる is assumed to be the Japanese edition of *It's Up to You*. The English subtitle translates the Japanese subtitle, which differs from the English edition's.

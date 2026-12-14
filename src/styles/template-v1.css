@@ -117,3 +117,12 @@ html.fade-pending .tpl :where(img, h1, h2)[data-fade-in] {
 .tpl .skip {
   z-index: 10;
 }
+
+/* English is not set vertically: on /en the home hero heading uses the
+   template's own horizontal (mobile) treatment at every width. */
+.tpl.home:lang(en) .hero-grid h1 {
+  writing-mode: horizontal-tb;
+  min-height: 0;
+  margin-inline: 0;
+  font-size: clamp(1.55rem, 3vw, 2.3rem);
+}
