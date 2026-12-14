@@ -10,15 +10,15 @@ datasource db {
 // ─── Auth & RBAC ────────────────────────────────────────────────────────────────
 
 model User {
-  id            String    @id @default(cuid())
-  name          String?
-  email         String    @unique
-  passwordHash  String?
-  emailVerified DateTime?
-  image         String?
+  id             String    @id @default(cuid())
+  name           String?
+  email          String    @unique
+  passwordHash   String?
+  emailVerified  DateTime?
+  image          String?
   isSanghaMember Boolean   @default(false)
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
   accounts                 Account[]
   sessions                 Session[]
@@ -29,13 +29,13 @@ model User {
   memberEventRegistrations MemberEventRegistration[]
 
   // Google Calendar sync
-  googleAccessToken          String?
-  googleRefreshToken         String?
-  googleTokenExpiry          DateTime?
-  googleCalendarSyncEnabled  Boolean  @default(false)
-  googleCalendarId           String?
-  googleCalendarLastSync     DateTime?
-  googleCalendarEvents       UserGoogleCalendarEvent[]
+  googleAccessToken         String?
+  googleRefreshToken        String?
+  googleTokenExpiry         DateTime?
+  googleCalendarSyncEnabled Boolean                   @default(false)
+  googleCalendarId          String?
+  googleCalendarLastSync    DateTime?
+  googleCalendarEvents      UserGoogleCalendarEvent[]
 
   @@map("users")
 }
@@ -178,31 +178,31 @@ model EventSeries {
 }
 
 model Event {
-  id              String      @id @default(cuid())
-  seriesId        String?
-  slugJa          String      @unique
-  slugEn          String?     @unique
-  titleJa         String
-  titleEn         String?
-  descriptionJa   String?
-  descriptionEn   String?
-  status          EventStatus @default(DRAFT)
-  visibility      EventVisibility @default(PUBLIC)
-  mode            EventMode   @default(IN_PERSON)
-  priceType       PriceType   @default(FREE)
-  priceAmount     Int?
-  capacity        Int?
-  beginnerFriendly Boolean    @default(false)
-  startsAt        DateTime
-  endsAt          DateTime
+  id                   String          @id @default(cuid())
+  seriesId             String?
+  slugJa               String          @unique
+  slugEn               String?         @unique
+  titleJa              String
+  titleEn              String?
+  descriptionJa        String?
+  descriptionEn        String?
+  status               EventStatus     @default(DRAFT)
+  visibility           EventVisibility @default(PUBLIC)
+  mode                 EventMode       @default(IN_PERSON)
+  priceType            PriceType       @default(FREE)
+  priceAmount          Int?
+  capacity             Int?
+  beginnerFriendly     Boolean         @default(false)
+  startsAt             DateTime
+  endsAt               DateTime
   registrationOpensAt  DateTime?
   registrationClosesAt DateTime?
-  venueId         String?
-  onlineUrl       String?
-  imageUrl        String?
-  recurrenceRule  String?
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  venueId              String?
+  onlineUrl            String?
+  imageUrl             String?
+  recurrenceRule       String?
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
 
   series               EventSeries?              @relation(fields: [seriesId], references: [id])
   venue                Venue?                    @relation(fields: [venueId], references: [id])
@@ -247,7 +247,7 @@ model EventRegistration {
 }
 
 model RegistrationAttendee {
-  id             String @id @default(cuid())
+  id             String  @id @default(cuid())
   registrationId String
   nameJa         String
   nameEn         String?
@@ -294,32 +294,84 @@ model Teacher {
 }
 
 model ContentPost {
-  id            String        @id @default(cuid())
-  slugJa        String        @unique
-  slugEn        String?       @unique
-  titleJa       String
-  titleEn       String?
-  bodyJa        String?
-  bodyEn        String?
-  excerptJa     String?
-  excerptEn     String?
-  type          ContentType   @default(BLOG)
-  status        ContentStatus @default(DRAFT)
-  teacherId     String?
-  authorId      String?
-  imageUrl      String?
-  mediaUrl      String?
-  publishedAt   DateTime?
-  scheduledAt   DateTime?
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
+  id          String        @id @default(cuid())
+  slugJa      String        @unique
+  slugEn      String?       @unique
+  titleJa     String
+  titleEn     String?
+  bodyJa      String?
+  bodyEn      String?
+  excerptJa   String?
+  excerptEn   String?
+  type        ContentType   @default(BLOG)
+  status      ContentStatus @default(DRAFT)
+  teacherId   String?
+  authorId    String?
+  imageUrl    String?
+  mediaUrl    String?
+  publishedAt DateTime?
+  scheduledAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
 
-  teacher Teacher? @relation(fields: [teacherId], references: [id])
-  author  User?    @relation(fields: [authorId], references: [id])
+  // Template v1 teaching fields (all optional; see docs/template-v1-route-map.md).
+  format         TeachingFormat?
+  displayDate    DateTime?       @db.Date // date shown on listings and used for sorting
+  talkDate       DateTime?       @db.Date // original talk date, when known
+  issueNumber    Int? // MSBJ Link issue number (not unique: issues can repeat)
+  talkNumber     String? // original talk number, kept separate from the issue number
+  editorialNote  String? // why this primary topic was chosen; admin only, never rendered
+  primaryTopicId String?
+
+  teacher       Teacher?              @relation(fields: [teacherId], references: [id])
+  author        User?                 @relation(fields: [authorId], references: [id])
+  primaryTopic  Topic?                @relation("PrimaryTopic", fields: [primaryTopicId], references: [id])
+  relatedTopics ContentRelatedTopic[]
 
   @@index([status, publishedAt])
   @@index([type])
+  @@index([primaryTopicId])
+  @@index([format, displayDate])
   @@map("content_posts")
+}
+
+enum TeachingFormat {
+  DHARMA_ARTICLE
+  MSBJ_LINK
+}
+
+// The seven template v1 teaching topics. One primary topic per post (a column
+// on ContentPost), any number of related topics (ContentRelatedTopic).
+model Topic {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  titleJa   String
+  titleEn   String?
+  promptJa  String?
+  promptEn  String?
+  scopeJa   String?
+  scopeEn   String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  primaryPosts ContentPost[]         @relation("PrimaryTopic")
+  relatedPosts ContentRelatedTopic[]
+
+  @@map("topics")
+}
+
+model ContentRelatedTopic {
+  postId    String
+  topicId   String
+  createdAt DateTime @default(now())
+
+  post  ContentPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  topic Topic       @relation(fields: [topicId], references: [id])
+
+  @@id([postId, topicId])
+  @@index([topicId])
+  @@map("content_related_topics")
 }
 
 // ─── Contacts ───────────────────────────────────────────────────────────────────
@@ -377,19 +429,19 @@ enum DonationDesignation {
 }
 
 model Donation {
-  id              String         @id @default(cuid())
-  email           String
-  amount          Int
-  currency        String         @default("jpy")
-  status          DonationStatus @default(PENDING)
-  recurring       Boolean        @default(false)
-  designation     DonationDesignation @default(GENERAL)
-  stripeSessionId String?
+  id                   String              @id @default(cuid())
+  email                String
+  amount               Int
+  currency             String              @default("jpy")
+  status               DonationStatus      @default(PENDING)
+  recurring            Boolean             @default(false)
+  designation          DonationDesignation @default(GENERAL)
+  stripeSessionId      String?
   stripeSubscriptionId String?
-  donorName       String?
-  message         String?
-  createdAt       DateTime       @default(now())
-  updatedAt       DateTime       @updatedAt
+  donorName            String?
+  message              String?
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
 
   @@index([status, createdAt])
   @@index([email])
@@ -418,18 +470,18 @@ model Product {
 }
 
 model ProductVariant {
-  id              String   @id @default(cuid())
-  productId       String
-  nameJa          String
-  nameEn          String?
-  sku             String?  @unique
-  priceAmount     Int
-  digital         Boolean  @default(false)
-  stockQuantity   Int      @default(0)
-  stripePriceId   String?
-  active          Boolean  @default(true)
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  id            String   @id @default(cuid())
+  productId     String
+  nameJa        String
+  nameEn        String?
+  sku           String?  @unique
+  priceAmount   Int
+  digital       Boolean  @default(false)
+  stockQuantity Int      @default(0)
+  stripePriceId String?
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   product              Product               @relation(fields: [productId], references: [id], onDelete: Cascade)
   inventoryAdjustments InventoryAdjustment[]
@@ -506,11 +558,11 @@ model Order {
 }
 
 model OrderItem {
-  id          String @id @default(cuid())
-  orderId     String
-  variantId   String
-  quantity    Int
-  unitPrice   Int
+  id        String @id @default(cuid())
+  orderId   String
+  variantId String
+  quantity  Int
+  unitPrice Int
 
   order   Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
   variant ProductVariant @relation(fields: [variantId], references: [id])
@@ -521,25 +573,25 @@ model OrderItem {
 // ─── Integrations ───────────────────────────────────────────────────────────────
 
 model StripeEvent {
-  id              String   @id @default(cuid())
-  stripeEventId   String   @unique
-  type            String
-  processed       Boolean  @default(false)
-  createdAt       DateTime @default(now())
+  id            String   @id @default(cuid())
+  stripeEventId String   @unique
+  type          String
+  processed     Boolean  @default(false)
+  createdAt     DateTime @default(now())
 
   @@map("stripe_events")
 }
 
 model SocialAccount {
-  id             String   @id @default(cuid())
+  id             String    @id @default(cuid())
   platform       String
   accountName    String
   accessToken    String
   refreshToken   String?
   tokenExpiresAt DateTime?
   pageId         String?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
   posts SocialPost[]
 
@@ -547,17 +599,17 @@ model SocialAccount {
 }
 
 model SocialPost {
-  id              String   @id @default(cuid())
+  id              String    @id @default(cuid())
   socialAccountId String
   contentPostId   String?
   caption         String?
   mediaUrl        String?
   platformPostId  String?
-  status          String   @default("draft")
+  status          String    @default("draft")
   scheduledAt     DateTime?
   publishedAt     DateTime?
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
 
   socialAccount SocialAccount @relation(fields: [socialAccountId], references: [id], onDelete: Cascade)
 
@@ -578,16 +630,15 @@ model NewsletterSubscriber {
 }
 
 model Redirect {
-  id          String   @id @default(cuid())
-  fromPath    String   @unique
-  toPath      String
-  statusCode  Int      @default(301)
-  active      Boolean  @default(true)
-  createdAt   DateTime @default(now())
+  id         String   @id @default(cuid())
+  fromPath   String   @unique
+  toPath     String
+  statusCode Int      @default(301)
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now())
 
   @@map("redirects")
 }
-
 
 model AuditLog {
   id        String   @id @default(cuid())
@@ -614,14 +665,14 @@ model SiteSetting {
 }
 
 model MediaAsset {
-  id          String   @id @default(cuid())
-  filename    String
-  url         String
-  mimeType    String
-  sizeBytes   Int
-  altTextJa   String?
-  altTextEn   String?
-  createdAt   DateTime @default(now())
+  id        String   @id @default(cuid())
+  filename  String
+  url       String
+  mimeType  String
+  sizeBytes Int
+  altTextJa String?
+  altTextEn String?
+  createdAt DateTime @default(now())
 
   @@map("media_assets")
 }
@@ -638,6 +689,8 @@ model Book {
   authorEn      String?
   descriptionJa String?
   descriptionEn String?
+  subtitleJa    String?
+  subtitleEn    String?
   imageUrl      String?
   purchaseUrl   String?
   active        Boolean  @default(false)
@@ -798,18 +851,18 @@ model Video {
 }
 
 model DharmaMessage {
-  id             String    @id @default(cuid())
-  quoteJa        String
-  quoteEn        String?
-  attributionJa  String
-  attributionEn  String?
-  sourceJa       String?
-  sourceEn       String?
-  sortOrder      Int       @default(0)
-  published      Boolean   @default(false)
-  publishedAt    DateTime?
-  createdAt      DateTime  @default(now())
-  updatedAt      DateTime  @updatedAt
+  id            String    @id @default(cuid())
+  quoteJa       String
+  quoteEn       String?
+  attributionJa String
+  attributionEn String?
+  sourceJa      String?
+  sourceEn      String?
+  sortOrder     Int       @default(0)
+  published     Boolean   @default(false)
+  publishedAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
 
   @@index([published, sortOrder])
   @@map("dharma_messages")

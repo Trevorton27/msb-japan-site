@@ -72,3 +72,12 @@ Most of these are unused variables, plus four React-compiler and rules-of-hooks 
 | e2e database guard | Clean | 20 (no change) | +5 passing (`e2e-db-guard.test.ts`) | Pass | Guard verified: it refuses when `DATABASE_URL` is unset | — |
 | Phase 2: design layer | Clean | 20 | +3 passing (`template-css-scope.test.ts`) | Pass | Not rerun (no page uses `.tpl` yet) | Build passes |
 | Phase 3: public shell | Clean | 20 | 76/77 (the same pre-existing failure) | Pass | **59 passed, 5 failed, 23 skipped** | All 5 failures are pre-existing (donations 9.6, members M-2 to M-5). The outline v11 navigation tests 14.4–14.10 were rewritten for the template header and now pass, including the mobile tests that failed at baseline. 14.12c now passes too |
+
+## Phase 6a: additive schema (2026-12-14)
+
+Migration `prisma/migrations/20261214000000_template_v1_teachings/` adds the `TeachingFormat` enum, the `topics` and `content_related_topics` tables, seven nullable `content_posts` columns (`format`, `displayDate`, `talkDate`, `issueNumber`, `talkNumber`, `editorialNote`, `primaryTopicId`) and `books.subtitleJa` / `subtitleEn`. Nothing is dropped, renamed or made NOT NULL on existing tables.
+
+- Generated with `prisma migrate diff` from the previous schema; applied with `prisma db execute`, never `migrate deploy` (prod is managed with `db push` and has no migration history).
+- Verified on the local DB: apply, `down.sql`, re-apply, then `migrate diff --from-config-datasource` reports an empty migration.
+- Production: apply only after Trevor approves, on a Neon branch first, after a snapshot.
+- Gates: `tsc` 20 errors (unchanged baseline), unit 76/77 (same pre-existing failure).
