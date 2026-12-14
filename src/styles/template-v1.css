@@ -126,3 +126,13 @@ html.fade-pending .tpl :where(img, h1, h2)[data-fade-in] {
   margin-inline: 0;
   font-size: clamp(1.55rem, 3vw, 2.3rem);
 }
+
+/* Links the app adds to template headings (e.g. book titles) look like the
+   template's plain heading text. */
+.tpl .tpl-plain-link {
+  color: inherit;
+  text-decoration: none;
+}
+.tpl .tpl-plain-link:hover {
+  text-decoration: underline;
+}

@@ -7,6 +7,7 @@ import { getPublishedBooks } from "@/server/queries/books";
 import { getCurrentDharmaMessage } from "@/server/queries/dharma-messages";
 import { homeCopy } from "@/content/tpl/home";
 import { TplEntryGrid } from "@/components/tpl/entry-grid";
+import { TplBookGrid, hasVisibleBooks } from "@/components/tpl/book-grid";
 
 // Template v1 home (site/index.html). Markup mirrors the template so its
 // scoped CSS (src/styles/template-v1.css) applies unchanged. Books come from
@@ -48,8 +49,6 @@ export default async function HomePage({
     getCurrentDharmaMessage(),
   ]);
   const en = locale === "en";
-  // EN shows only translated books; JA shows every active book.
-  const shownBooks = books.filter((b) => (en ? b.titleEn : b.titleJa));
 
   const quote = dharmaMessage
     ? en
@@ -127,30 +126,10 @@ export default async function HomePage({
           <p>{t.engageLead}</p>
           <TplEntryGrid locale={locale} entries={t.entries} />
         </section>
-        {shownBooks.length > 0 && (
+        {hasVisibleBooks(locale, books) && (
           <section>
             <h2>{t.booksTitle}</h2>
-            <div className="book-grid">
-              {shownBooks.map((b) => {
-                const title = (en ? b.titleEn : b.titleJa) ?? "";
-                const subtitle = en ? b.subtitleEn : b.subtitleJa;
-                return (
-                  <article key={b.id}>
-                    {b.imageUrl && (
-                      <div className="cover-stage">
-                        <img
-                          src={b.imageUrl}
-                          alt={t.coverAlt(title)}
-                          loading="lazy"
-                        />
-                      </div>
-                    )}
-                    <h3>{title}</h3>
-                    {subtitle && <p className="book-subtitle">{subtitle}</p>}
-                  </article>
-                );
-              })}
-            </div>
+            <TplBookGrid locale={locale} books={books} />
             <p>
               <Link className="text-link" href={href("/books")}>
                 {t.booksLink} <Arrow />

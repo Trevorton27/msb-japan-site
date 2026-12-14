@@ -129,3 +129,10 @@ New static routes `/participate/practice` (`#zazen`), `/participate/shedra` and 
 New static route `/lineage/modern-path` (`src/content/tpl/modern-path.ts`), linked from `/teachers#modern-path`. Visual: 0.09% or less (a 1px height-rounding row on a short page).
 
 `/history` and `/organization-info` are **not** replaced: their current copy differs from the template's (different subject on `/history`; personal contact details on the template's organization table). The side-by-side review is in `docs/template-v1-copy-diff.md`, awaiting approval.
+
+## Phase 5c: books index and videos (2026-12-14)
+
+- `/books` is new (`/books/[slug]` already existed): template `resources.html#books`, rendered from active `Book` rows with subtitle and description. Book titles on `/books` and home now link to `/books/[slug]` (styled as plain heading text, so the template look is unchanged).
+- `/videos` keeps reading `getPublishedVideos()` and renders each video in the template layout (heading, embed, "Watch on YouTube"). The 10 sample placeholder videos shown when none are published are removed: they were fake content. `scripts/apply-template-v1-videos.ts` adds the template's five videos (dry run by default, `--apply --host=<host>`, create-only). Applied to the local DB only. Each section gets an anchor `#video-<youtube id>`.
+- EN lists only books and videos with English titles.
+- Visual: books 0%, videos 0.044% or less.

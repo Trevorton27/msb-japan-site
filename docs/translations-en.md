@@ -2868,3 +2868,27 @@ Notes: 月例座禅会 / 一日座禅会 use the approved term "One-Day Meditati
 | 導師と伝承に戻る | Back to Teachers and Lineage |
 
 Note: 現代における精神の道 is rendered "A Spiritual Path for Modern Times". Please confirm, or supply the title used in MSB (U.S.) materials if there is one.
+
+### Books and videos pages — `src/content/tpl/media.ts`
+
+| Japanese (template) | English |
+| --- | --- |
+| 書籍 | Books |
+| 関心のあるテーマから、教えの背景をたどる。 | Trace the background of the teachings, starting from the themes that interest you. |
+| リンポチェの著書 | Rinpoche's Books |
+| 日本語字幕付きビデオ法話 | Video Teachings with Japanese Subtitles |
+| ズィガー・コントゥル・リンポチェの法話を動画で観る。 | Watch Dzigar Kongtrul Rinpoche's teachings on video. |
+| YouTubeで見る | Watch on YouTube |
+| 教えに触れるに戻る | Back to Explore the Teachings |
+
+#### Template videos — `scripts/apply-template-v1-videos.ts`
+
+| Japanese (template) | English |
+| --- | --- |
+| 『ダライ・ラマ・グローバル・ビジョン・サミット2024』でのリンポチェによる法話（2024年7月） | Rinpoche's Talk at the “Dalai Lama Global Vision Summit 2024” (July 2024) |
+| 『現代のヨーギ』（2010年8月） | “The Modern Yogi” (August 2010) |
+| 『進路を示す菩提心』（2011年9月） | “Bodhicitta Shows the Way” (September 2011) |
+| 『精神の道の歩みを遅らせる罪悪感』（2019年1月再投稿） | “Guilt That Slows Our Progress on the Spiritual Path” (reposted January 2019) |
+| 『概念の覆いを取り除く』（2019年1月再投稿） | “Removing the Veil of Concepts” (reposted January 2019) |
+
+Note: these talks were given in English. If MSB has their original English titles, those should replace these translations.

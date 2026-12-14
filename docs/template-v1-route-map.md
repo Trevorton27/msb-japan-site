@@ -17,7 +17,7 @@ The template's `.html` filenames were never public URLs, so they need no redirec
 | `link-*.html` (4) | `/teachings/msbj-link/[slug]` | New | ContentPost |
 | `dharma-articles.html` | `/blog` | Reuse, rebuild the listing | ContentPost, `format = DHARMA_ARTICLE` |
 | `dharma-*.html` (26) | `/blog/[slug]` | Reuse, rebuild the layout | ContentPost (imported) |
-| `video-teachings.html` | `/videos` | Reuse, rebuild | `Video` |
+| `video-teachings.html` | `/videos` | Reuse, rebuild (done, Phase 5) | `Video` |
 | `participate.html` | `/participate` | New | `getPublishedEvents()` |
 | `practice.html` | `/participate/practice` | New (done, Phase 5) | Static copy |
 | `shedra.html` | `/participate/shedra` | New (done, Phase 5) | Static copy |
@@ -30,7 +30,7 @@ The template's `.html` filenames were never public URLs, so they need no redirec
 | `lineage.html` | `/lineage/longchen-nyingtik` | Reuse, restyle | Inline content |
 | `history.html` | `/history` | Held: copy differs, see `template-v1-copy-diff.md` | Inline content |
 | `organization.html` | `/organization-info` | Held: copy differs, see `template-v1-copy-diff.md` | Inline content |
-| `resources.html` (books) | `/books` | New index (`/books/[slug]` already exists) | `Book` |
+| `resources.html` (books) | `/books` | New index (done, Phase 5; `/books/[slug]` already exists) | `Book` |
 
 ## Teaching slugs
 

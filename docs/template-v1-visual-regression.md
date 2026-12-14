@@ -47,7 +47,7 @@ Results go in `tests/visual/output/compare/<viewport>/<name>.{diff.png,json}`.
 | 1 | All pages, compared with `raw` | Typeface, glyph widths and Japanese line breaks | The site keeps Shippori Mincho and Noto Sans JP (`AGENTS.md`) |
 | 2 | Text links, entry-card titles, `dt`, `strong` in body text | Rendered at weight 300 instead of 600/700 | Only Noto Sans JP 300 is loaded, and `font-synthesis` is off |
 | 3 | Header | A utility row above the wordmark (language, search, donate, store, calendar, members) | Functional routes the template lacks. It is hidden during automated comparison |
-| 4 | `video-teachings` | YouTube embeds render blank in the harness | The sandbox blocks `youtube-nocookie.com`. The same blank state applies to both sides |
+| 4 | `video-teachings` | YouTube embeds render blank in the harness, and the browser's error icon appears at random | The sandbox blocks `youtube-nocookie.com`. Iframe contents are hidden on both sides during comparison; their boxes still count |
 | 5 | Footer | The credit line (a link to the old site plus "制作プレビュー") becomes the site's footer links (organization overview, bylaws, privacy, MSB HQ) and the copyright line, in the same `.photo-credit` style | The credit line is a prototype marker, not site copy. The footer links are required site navigation |
 | 6 | `index` (home) | A "Weekly Dharma Message" section after the centers section, in the template's `.vision-quote` style. Marked `data-tpl-extra` and hidden during automated comparison | DB-driven feature (admin-managed, cron-rotated) that only appeared on the home page. Kept so no capability is lost |
 | 7 | `index` on `/en` | The hero heading is set horizontally at every width (the template's mobile treatment) | English text in vertical writing mode is unreadable. `/ja` is unchanged |
@@ -68,5 +68,7 @@ Results go in `tests/visual/output/compare/<viewport>/<name>.{diff.png,json}`.
 | 2026-12-14 | `practice`, `nyingma-summer-seminar` vs `/ja/participate/…` | 0% | 0% | 0% | 0% | 0% |
 | 2026-12-14 | `shedra` vs `/ja/participate/shedra` | 0.0012% | 0.0003% | 0.0003% | 0.0007% | 0.0011% |
 | 2026-12-14 | `modern-path` vs `/ja/lineage/modern-path` (exception 8; diff is a 1px height-rounding row on a short page) | 0.090% | 0.057% | 0% | 0.090% | 0.091% |
+| 2026-12-14 | `resources` vs `/ja/books` (local DB with the three template books) | 0% | 0% | 0% | 0% | 0% |
+| 2026-12-14 | `video-teachings` vs `/ja/videos` (local DB with the five template videos; embeds hidden, exception 4) | 0% | 0% | 0.044% | 0% | 0.026% |
 
 All shell results are under the 0.1% gate. The few differing pixels are anti-aliasing at glyph edges.

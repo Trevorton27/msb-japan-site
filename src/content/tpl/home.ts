@@ -26,7 +26,6 @@ export type HomeCopy = {
   entries: { title: string; body: string; href: string }[];
   booksTitle: string;
   booksLink: string;
-  coverAlt: (title: string) => string;
   centersTitle: string;
   centersLead: string;
   centers: { name: string; body: string; img: string; alt: string }[];
@@ -96,7 +95,6 @@ const ja: HomeCopy = {
   ],
   booksTitle: "リンポチェの著書から学ぶ",
   booksLink: "書籍の紹介を読む",
-  coverAlt: (title) => `『${title}』の表紙`,
   centersTitle: "学びと実践の場",
   centersLead:
     "京都・亀岡と南伊豆の拠点では、サンガの仲間が共に学び、実践し、互いの歩みを支えています。",
@@ -186,7 +184,6 @@ const en: HomeCopy = {
   ],
   booksTitle: "Learn from Rinpoche's Books",
   booksLink: "Read about the books",
-  coverAlt: (title) => `Cover of "${title}"`,
   centersTitle: "Places to Study and Practice",
   centersLead:
     "At our centers in Kameoka, Kyoto and Minami-Izu, members of the sangha study and practice together and support one another along the way.",

@@ -38,6 +38,11 @@ async function settle(page: Page) {
   });
 }
 
+// YouTube is blocked in the harness (named exception 4) and its error page
+// renders at random times, so embed contents are hidden on both sides; the
+// iframe boxes still take up their space.
+const HIDE_EMBEDS = "iframe { visibility: hidden !important; }";
+
 async function openTemplate(page: Page, path: string) {
   await page.goto(path, { waitUntil: "load" });
   await page.addStyleTag({ url: NORMALIZE_FONTS_LINK });
@@ -46,12 +51,14 @@ async function openTemplate(page: Page, path: string) {
   // from ... profiles") are prototype provenance notes, not site copy (named
   // exception 8), so the app omits them.
   await page.addStyleTag({ content: "main .photo-credit { display: none !important; }" });
+  await page.addStyleTag({ content: HIDE_EMBEDS });
   await settle(page);
 }
 
 async function openApp(page: Page, path: string) {
   await page.goto(`${APP_URL}${path}`, { waitUntil: "load" });
   await page.addStyleTag({ content: ".tpl-utility, [data-tpl-extra] { display: none !important; }" });
+  await page.addStyleTag({ content: HIDE_EMBEDS });
   await settle(page);
 }
 
