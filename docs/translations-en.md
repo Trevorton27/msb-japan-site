@@ -2596,3 +2596,400 @@ Teachers are displayed on a single page. Each teacher is linked by anchor.
 | Teachers | 4 | All with bios translated |
 | Member Resources | 0 | None translated yet |
 | Member Announcements | 0 | None translated yet |
+
+---
+
+## 9. Template v1 page copy (added 2026-12-14)
+
+English translations of the template v1 Japanese copy (source: `vendor/template-v1/site`, commit `643b4c1`). Code: `src/content/tpl/*.ts`. Please review each line against the Japanese.
+
+### Home (`/en`) — `src/content/tpl/home.ts`
+
+| Japanese (template) | English |
+| --- | --- |
+| チベット仏教の智慧と実践 | The Wisdom and Practice of Tibetan Buddhism |
+| 当たり前を問い直す。 | Question what we take for granted. |
+| 体験を通して、真実を探求する。 | Seek the truth through experience. |
+| チベット仏教の智慧を通して、心と世界の本質にやすらぐ。 | Through the wisdom of Tibetan Buddhism, rest in the true nature of mind and the world. |
+| MSBJのビジョンを読む → | Read MSBJ's Vision → |
+| スローンに座るズィガー・コントゥル・リンポチェ (alt) | Dzigar Kongtrul Rinpoche seated on a throne |
+| 仏教の智慧を広く届け、悟りへの道を支える。 | Sharing the wisdom of Buddhism widely, and supporting the path to awakening. |
+| 仏教の智慧を日常に。 | Buddhist wisdom in daily life. |
+| 信仰や所属にかかわらず、仏教の智慧に触れ、日々の暮らしや人との関わりに生かせる機会を届けます。 | Whatever your faith or affiliation, we offer opportunities to encounter the wisdom of Buddhism and bring it into your daily life and your relationships with others. |
+| 教えに触れる | Explore the Teachings |
+| 社会の中に生きながら、世俗を超える道を歩む。 | Living in society while walking a path beyond the worldly. |
+| チベット仏教の伝統に根ざし、仕事や家庭のある日々の中で、在家として悟りを目指すための学びと実践を支えます。 | Rooted in the Tibetan Buddhist tradition, we support the study and practice of lay practitioners who aspire to awakening amid days filled with work and family. |
+| 仏道を歩む | Walk the Buddhist Path |
+| 導師と伝承 | Teachers and Lineage (existing approved term) |
+| チベット仏教ニンマ派のロンチェン・ニンティックの伝承を受け継ぎ、現代を生きる人々に教えを伝えています。 | Holder of the Longchen Nyingtik lineage of the Nyingma school of Tibetan Buddhism, Rinpoche shares the teachings with people living in the modern world. |
+| リンポチェについて | About Rinpoche (existing approved term) |
+| 紫の藤の花のそばに立つズィガー・コントゥル・リンポチェ (alt) | Dzigar Kongtrul Rinpoche standing beside purple wisteria |
+| ドゥンセ・ジャンポール・ノルブ | Dungse Jampal Norbu (existing approved name; see note 1) |
+| コントゥル・リンポチェのご子息であり法脈の継承者。自らの学びと修行をもとに、仏教の教えを日々の暮らしに生かす道を伝えています。 | Kongtrul Rinpoche's son and lineage holder. Drawing on his own study and practice, he teaches a way of bringing the Buddhist teachings into daily life. |
+| ドゥンセ・ジャンポール・ノルブについて | About Dungse Jampal Norbu |
+| 来日・法話の案内 | Visits to Japan and Public Teachings |
+| あなたに合った入り口から。 | Begin from the entry point that suits you. |
+| 関心や暮らしに合わせて、どこからでも始められます。 | You can start anywhere, according to your interests and way of life. |
+| 短い法話、記事、動画、書籍から、自分のペースで学ぶ。 | Learn at your own pace through short teachings, articles, videos and books. |
+| 実際に体験する | Experience in Person |
+| 京都・亀岡を中心に、瞑想会や対面勉強会、公開法話に参加する。 | Join meditation sessions, in-person study groups and public teachings, centered in Kameoka, Kyoto. |
+| 体系的に学ぶ | Structured Learning |
+| 系譜オンライントレーニングで、仏教の教えと実践を段階的に学ぶ。 | Study the Buddhist teachings and practice step by step in the Online Lineage Course. (see note 2) |
+| リンポチェの著書から学ぶ | Learn from Rinpoche's Books |
+| 書籍の紹介を読む | Read about the books |
+| 『…』の表紙 (alt) | Cover of "…" |
+| 学びと実践の場 | Places to Study and Practice |
+| 京都・亀岡と南伊豆の拠点では、サンガの仲間が共に学び、実践し、互いの歩みを支えています。 | At our centers in Kameoka, Kyoto and Minami-Izu, members of the sangha study and practice together and support one another along the way. |
+| タシ・ガチル / 京都・亀岡の修学センター | Tashi Gachil / Study center in Kameoka, Kyoto |
+| タシ・チョリン / 南伊豆のリトリート・センター | Tashi Choling / Retreat center in Minami-Izu |
+| タシ・ガチルの建物 (alt) | The Tashi Gachil building |
+| タシ・チョリンの座禅会場 (alt) | The meditation hall at Tashi Choling |
+| 活動拠点について | About Our Centers |
+| サンガについて | About the Sangha |
+
+### Template books — `scripts/apply-template-v1-books.ts`
+
+| Japanese (template) | English |
+| --- | --- |
+| 心の温かみ、「ツェワ」の教え / 仏教が説く、世界を変える開かれた心 | Training in Tenderness / Buddhist Teachings on Tsewa, the Radical Openness of Heart That Can Change the World (published English edition) |
+| 心を開く力を育て、人との関わりや日々の実践に生かす。 | Cultivating the power to open our hearts, and bringing it into our relationships and daily practice. |
+| 心の鏡を見つめる / 日常に行き渡らせるチベット仏教の教え | It's Up to You (see note 3) / Tibetan Buddhist Teachings That Reach into Everyday Life |
+| 日常に起こる出来事を手がかりに、自分の心の働きを見つめる。 | Using the events of daily life as clues, we look at the workings of our own mind. |
+| 心の光が差し込むとき / 生来の知性に目覚める仏教の教え | Light Comes Through / Buddhist Teachings on Awakening to Our Natural Intelligence (published English edition) |
+| 生来の知性に目を向ける、ズィガー・コントゥル・リンポチェの教え。 | Dzigar Kongtrul Rinpoche's teachings on turning toward our natural intelligence. |
+
+**Notes for reviewers**
+
+1. The template spells the name ドゥンセ・ジャンポール・ノルブ; the Teacher record and outline v11 use ドゥンセ・ジャンパル・ノルブ. The JA page shows the template spelling verbatim. Please confirm which is correct.
+2. 系譜オンライントレーニング is rendered with the approved term "Online Lineage Course" (オンライン系譜コース). Please confirm they are the same program.
+3. 心の鏡を見つめる is assumed to be the Japanese edition of *It's Up to You*. The English subtitle translates the Japanese subtitle, which differs from the English edition's.
+
+### Start Here (`/en/start`) — `src/content/tpl/start.ts`
+
+The entry cards reuse the Home translations (the template text is identical).
+
+| Japanese (template) | English |
+| --- | --- |
+| 初めての方へ | Start Here (existing nav label) |
+| 教えに触れる、実際に体験する、体系的に学ぶ。関心に合うところから始められます。 | Explore the teachings, experience them in person, study them systematically. You can begin wherever your interest lies. |
+| 色とりどりの花束を手にした人 (alt) | A person holding a colorful bouquet of flowers |
+| MSB Japanの二つの使命 | MSB Japan's Two Missions |
+| 仏教の智慧を日常に。 | Buddhist wisdom in daily life. |
+| 信仰や所属を問わず、仏教の智慧を暮らしや人との関わりに生かす機会を届けます。 | Regardless of faith or affiliation, we offer opportunities to bring the wisdom of Buddhism into daily life and our relationships with others. |
+| 社会の中に生きながら、世俗を超える道を歩む。 | Living in society while walking a path beyond the worldly. |
+| チベット仏教の伝承に沿って学び、実践し、在家として悟りを目指す人を支えます。 | We support those who study and practice in accordance with the Tibetan Buddhist lineage and aspire to awakening as lay practitioners. |
+| よくある質問 | Frequently Asked Questions (existing approved term) |
+| 仏教や瞑想の経験がなくても参加できますか？ | Can I take part without any experience of Buddhism or meditation? |
+| 初めての方も参加できる催しがあります。講座や行事によって対象が異なるので、各回の案内をご確認ください。 | Some gatherings are open to newcomers. Who each course or event is for varies, so please check the announcement for each one. |
+| 参加費やオンライン参加の有無はどこで分かりますか？ | Where can I find out about fees and whether I can join online? |
+| 催しごとの開催案内をご確認ください。月例座禅会については、座禅会の紹介もご覧いただけます。 | Please check the announcement for each gathering. For the monthly One-Day Meditation Retreat, you can also read the introduction to the One-Day Meditation Retreat. (座禅会 uses the approved term "One-Day Meditation Retreat") |
+
+### About MSB Japan (`/en/about`) — `src/content/tpl/about.ts`
+
+Where outline v11 already had approved English (vision quote, sangha motto and quote, the meanings of the center names), that English is used.
+
+| Japanese (template) | English |
+| --- | --- |
+| MSB Japanについて | About MSB Japan |
+| MSB Japanは、ズィガー・コントゥル・リンポチェの指導のもと、チベット仏教ニンマ派の教えを共に学び、実践するコミュニティーです。非営利の一般社団法人です。 | MSB Japan is a community that studies and practices the teachings of the Nyingma school of Tibetan Buddhism together, under the guidance of Dzigar Kongtrul Rinpoche. It is a non-profit general incorporated association. |
+| 富士山を望むベンチに座る人 | A person sitting on a bench looking out toward Mount Fuji |
+| MSBJのビジョン | MSBJ's Vision |
+| 結局のところ、伝統的な教えも、形式にとらわれない教えも、目指すところは一つである。自分を重要視する心を和らげ、真実が入る余地をつくることである。 | In the end, all teachings—traditional or informal—have one aim: to help reduce self-importance and make room for the truth. |
+| ズィガー・コントゥル・リンポチェ | Dzigar Kongtrul Rinpoche |
+| 体験を見つめ、先入観を問い直すと、幸せを願い、苦しみから自由でありたいという心を、すべての存在と分かち合っていることに気づきます。 | When we look closely at our experience and question our preconceptions, we realize that we share with all beings the wish to be happy and to be free from suffering. |
+| 生まれながらに備わる仏性を見いだし、自他の利益のために解放への道を歩む。MSBの活動を貫く目的は、すべての存在が苦しみから解放されることです。 | To discover the buddha nature with which we are born, and to walk the path of liberation for the benefit of ourselves and others: the purpose that runs through all of MSB's activities is the liberation of all beings from suffering. |
+| 学び・実践・奉仕 | Study, Practice and Service |
+| リトリート（隠遁修行）で伝授されるゾクチェンを目指し、仏教の教えを体系的に学び、ロジョン（心の訓練）などの修行を段階的に深めます。 | Aiming toward Dzogchen, which is transmitted in retreat, we study the Buddhist teachings systematically and deepen practices such as Lojong (mind training) step by step. |
+| 奉仕も修行の一部です。学び・実践・奉仕を通して自己へのとらわれを和らげ、他者のために行動する力を育てます。一人ひとりが生まれながらに具わる覚りの本性に触れられるよう、その歩みを支えます。 | Service is also part of practice. Through study, practice and service, we loosen our fixation on self and develop the strength to act for the sake of others. We support each person's journey so that they can come into contact with the awakened nature that is innately theirs. |
+| サンガ | Sangha |
+| 「仏法に調和した文化を築く」 | “Building a culture in harmony with the Dharma.” |
+| サンガは、仏法を共に学び、実践する共同体です。教えを聞き、熟考し、互いに支え合いながら、日々の考え方や行動に教えを生かします。 | The sangha is a community that studies and practices the Dharma together. Listening to the teachings, reflecting on them and supporting one another, we bring the teachings into our everyday thinking and actions. |
+| 共に取り組む中で出会う喜びや困難も、実践を深める機会です。リンポチェは、その歩みを次のように語っています。 | The joys and difficulties we meet as we work together are also opportunities to deepen our practice. Rinpoche describes this journey as follows: |
+| サンガにおける共同作業とは、目的地を同じとする者たちが1隻の船に乗り込み、共に輪廻の大海を航海するようなものだ。 | Working together within the sangha is like a group of people bound for the same destination boarding a single boat and sailing together across the great ocean of samsara. |
+| 初めての方へ | Start Here |
+| 導師と伝承 | Teachers and Lineage |
+| 日本での歩み | Our Path in Japan |
+| 2001年4月、リンポチェの初来日に合わせ、米国の | Founded in April 2001, to coincide with Rinpoche's first visit to Japan, as the Japanese branch of  |
+| の日本支部として設立。活動を将来に継承するため、2015年11月に一般社団法人となりました。 |  in the United States. In November 2015 it became a general incorporated association, so that its activities can be carried on into the future. |
+| 伝統的な仏典に基づく法話会や、月例の勉強会・座禅会を通して、教えを日々の暮らしに生かす機会を届けています。 | Through teaching gatherings based on traditional Buddhist texts, and monthly study groups and One-Day Meditation Retreats, we offer opportunities to bring the teachings into daily life. |
+| 法人概要 | Organization Overview |
+| 沿革 | History |
+| 定款 | Bylaws |
+| 活動拠点 | Our Centers |
+| タシ・ガチル | Tashi Gachil |
+| 京都・亀岡の修学センター | Study center in Kameoka, Kyoto |
+| 田園風景が広がる京都府亀岡市にある、築100年を超える古民家です。MSB Japanの主な修学拠点として、法話会や月例の勉強会・座禅会を開いています。 | A traditional farmhouse more than 100 years old, set amid the rural scenery of Kameoka City, Kyoto Prefecture. As MSB Japan's main center for study, it hosts teaching gatherings and monthly study groups and One-Day Meditation Retreats. |
+| タシ・ガチルは「吉祥なる歓喜の円環」を意味します。 | Tashi Gachil means “Auspicious Coil of Joy.” |
+| タシ・ガチルの建物 | The Tashi Gachil building |
+| タシ・チョリン | Tashi Choling |
+| 南伊豆のリトリート・センター | Retreat center in Minami-Izu |
+| 南伊豆の海近く、高台の自然に囲まれた山荘です。敷地内の能舞台では、座禅会やドゥルプチュ（集中的な供養行）を行っています。 | A mountain lodge surrounded by nature, on high ground near the sea in Minami-Izu. On the Noh stage on its grounds, we hold meditation retreats and drupchö (intensive offering practice). |
+| タシ・チョリンは「吉祥なる仏法の地」を意味します。 | Tashi Choling means “Auspicious Place of Dharma.” |
+| タシ・チョリンの座禅会場 | The meditation hall at Tashi Choling |
+
+Not rendered: the source line 日本公式サイト「MSBJについて」 (a link to the old site; see visual exception 8).
+
+### Teachers and Lineage (`/en/teachers`) — `src/content/tpl/teachers.ts`
+
+| Japanese (template) | English |
+| --- | --- |
+| 導師と伝承 | Teachers and Lineage |
+| 現代における精神の道 | A Spiritual Path for Modern Times |
+| 富士山を望むベンチに座る人 | A person sitting on a bench looking out toward Mount Fuji |
+| ズィガー・コントゥル・リンポチェは、精神修行と日常生活を結びつけることを大切にしています。教えを説き、家族や弟子と関わり、絵を描き、リトリートで修行する。その生き方にも、教えと暮らしのつながりが表れています。 | Dzigar Kongtrul Rinpoche places great importance on bringing spiritual practice and daily life together. Teaching, spending time with his family and students, painting, practicing in retreat: the connection between the teachings and life shows in the way he lives as well. |
+| 心の本性を離れず、人生の喜びや困難に探求心を持って向き合う。その一つひとつの体験が、修行の場になります。 | Without departing from the nature of mind, we meet life's joys and difficulties with a spirit of inquiry. Each of those experiences becomes a place of practice. |
+| 現代における精神の道を読む | Read “A Spiritual Path for Modern Times” |
+| ズィガー・コントゥル・リンポチェ | Dzigar Kongtrul Rinpoche |
+| ズィガー・コントゥル・リンポチェ | Dzigar Kongtrul Rinpoche |
+| 1964年、北インドに生まれ、幼少期にジャムグン・コントゥル・ロドゥ・タイェの化身と認定されました。根本の師ディルゴ・ケンツェ・リンポチェから、チベット仏教ニンマ派のロンチェン・ニンティクの教えを受け継ぎました。 | Born in northern India in 1964, Rinpoche was recognized in early childhood as an incarnation of Jamgön Kongtrul Lodrö Thayé. From his root teacher, Dilgo Khyentse Rinpoche, he received the Longchen Nyingtik teachings of the Nyingma school of Tibetan Buddhism. |
+| 1989年に米国へ移住し、ナロパ大学で仏教哲学を教え、同じ時期にマンガラ・シュリ・ブティを設立しました。仏教の古典を学ぶシェダを重視し、日常の困難の中で心にどう向き合うかを、現代の暮らしに即して伝えています。 | In 1989 he moved to the United States, where he taught Buddhist philosophy at Naropa University and, during the same period, founded Mangala Shri Bhuti. He places great emphasis on shedra, the study of the classical Buddhist texts, and teaches how to work with the mind amid everyday difficulties in ways suited to modern life. |
+| リンポチェの詳しいプロフィールを読む | Read Rinpoche's full profile |
+| ドゥンセ・ジャンポール・ノルブ | Dungse Jampal Norbu |
+| ドゥンセ・ジャンポール・ノルブ | Dungse Jampal Norbu |
+| ズィガー・コントゥル・リンポチェのご子息で、法脈の継承者です。ディルゴ・ケンツェ・リンポチェは、幼いドゥンセ・ジャンポール・ノルブを法脈の継承者として育てるよう、コントゥル・リンポチェに手紙で託しました。 | The son of Dzigar Kongtrul Rinpoche and a lineage holder. In a letter, Dilgo Khyentse Rinpoche entrusted Kongtrul Rinpoche with raising the young Dungse Jampal Norbu as a holder of the lineage. |
+| 父であり師でもあるリンポチェのもとで教えを受け、インドや米国でシェダを学び、リトリートで修行を深めてきました。自身の体験に根ざし、仏教の教えを日々の暮らしに生かす道を、ユーモアを交えて伝えています。 | He has received teachings from Rinpoche, who is both his father and his teacher, studied in shedra in India and the United States, and deepened his practice in retreat. Rooted in his own experience, he teaches, with humor, a way of bringing the Buddhist teachings into daily life. |
+| ドゥンセ・ジャンポール・ノルブの詳しいプロフィールを読む | Read Dungse Jampal Norbu's full profile |
+| ロンチェン・ニンティック系譜 | The Longchen Nyingtik Lineage |
+| ロンチェン・ニンティック系譜の紹介に掲載されているタンカ | A thangka shown with the introduction to the Longchen Nyingtik lineage |
+| ロンチェン・ニンティックは、18世紀にジグメ・リンパが明らかにした埋蔵経（テルマ）に基づく、チベット仏教ニンマ派の法脈です。成就法や教説を含み、その中心にゾクチェン（大いなる完成）の教えがあります。 | The Longchen Nyingtik is a lineage of the Nyingma school of Tibetan Buddhism based on the treasure teachings (terma) revealed by Jigme Lingpa in the eighteenth century. It includes sadhanas (practice texts) and instructions, and at its heart are the teachings of Dzogchen, the Great Perfection. |
+| 師から弟子へと受け継がれ、MSBの学びと実践の土台となっています。 | Passed down from teacher to student, it is the foundation of study and practice in MSB. |
+| 系譜について詳しく読む | Read more about the lineage |
+| 仏教について | About Buddhism |
+| 日本公式サイトの「仏教について」に掲載されている写真 | The photo shown on the “About Buddhism” page of the official Japanese site |
+| 仏教は、インドで悟りを開いたブッダが、自らの体験に基づいて説いた教えに始まります。心と体験をありのままに見つめ、苦しみの原因を理解し、本来備わる智慧と慈悲をあらわにする道です。 | Buddhism began with the teachings of the Buddha, who attained awakening in India and taught on the basis of his own experience. It is a path of looking at mind and experience just as they are, understanding the causes of suffering, and revealing the wisdom and compassion that are innately present. |
+| チベット仏教は、解脱を目指す基礎の教え、すべての存在の利益を願う大乗、金剛乗の実践を、段階的な道として伝えてきました。MSBが受け継ぐロンチェン・ニンティックは、チベット仏教のニンマ派に属する法脈です。 | Tibetan Buddhism has passed down, as a gradual path, the foundational teachings aimed at liberation, the Mahayana with its aspiration for the benefit of all beings, and the practices of the Vajrayana. The Longchen Nyingtik, which MSB carries on, is a lineage belonging to the Nyingma school of Tibetan Buddhism. |
+| 導師と伝承に戻る (profile pages, from rinpoche.html) | Back to Teachers and Lineage |
+
+Note: the template writes both ロンチェン・ニンティック (headings) and ロンチェン・ニンティク (Rinpoche paragraph); both are rendered as "Longchen Nyingtik". ジャムグン is rendered with the standard spelling "Jamgön".
+
+### Walking the Buddhist Path (`/en/path`) — `src/content/tpl/path.ts`
+
+| Japanese (template) | English |
+| --- | --- |
+| 社会の中に生きながら、 | Living in society, |
+| 世俗を超える道を歩む。 | while walking a path beyond the worldly. |
+| 仕事や家庭を持ちながら、在家として悟りへの道を歩む。 | Walking the path to awakening as lay practitioners, while having work and family. |
+| 青空と白い雲の下に連なる祈りの旗 | Prayer flags strung beneath a blue sky and white clouds |
+| 悟りへの道は、出家者だけのものではない。 | The path to awakening is not only for monastics. |
+| 仕事や家庭を持ちながら、導師のもとで仏教を学び、瞑想で確かめ、日々の暮らしで実践します。喜びや苦しみを智慧と慈悲を育てる機会として、すべての存在の利益のために悟りを目指します。 | While having work and family, we study Buddhism under a teacher, confirm it through meditation and practice it in daily life. Taking joys and sufferings as opportunities to cultivate wisdom and compassion, we aspire to awakening for the benefit of all beings. |
+| 古典を学び、実践の土台を築く | Studying the classics to build a foundation for practice |
+| シェダでは、毎年、仏教の古典から教えの思想的・哲学的な根幹を学びます。現代に伝えられる教えの背景を理解し、日常でどう実践するかを考える土台とします。 | In shedra, each year we study the intellectual and philosophical core of the teachings through the classical Buddhist texts. This gives us a foundation for understanding the background of the teachings handed down to the present day, and for considering how to practice them in daily life. |
+| シェダについて | About Shedra |
+| 師弟関係を結ぶ | Entering a Teacher–Student Relationship |
+| リンポチェの教えに触れ、この伝承に沿って修行を深めたいと思う方は、師の教えや資質をよく知ったうえで、弟子として歩むかどうかを自ら選びます。 | Those who have encountered Rinpoche's teachings and wish to deepen their practice in accordance with this lineage first come to know the teacher's teachings and qualities well, and then choose for themselves whether to walk the path as a student. |
+| 師弟関係を結んだ後は、リンポチェの導きのもと、前行で修行の土台を築き、成就法の実践を深めます。心の本性についての教えと伝授を受けながら、ゾクチェンの道を歩みます。 | After entering the teacher–student relationship, under Rinpoche's guidance, students build a foundation for practice through the preliminary practices and deepen their practice of sadhanas. Receiving teachings and transmissions on the nature of mind, they walk the path of Dzogchen. |
+| コース３「ニンティック（心髄）」を見る | See Course 3, “Nyingtik (Heart Essence)” |
+| 導師と伝承 | Teachers and Lineage |
+| 瞑想と実践 | Meditation and Practice |
+
+### Online Lineage Course (`/en/lineage-training`) — `src/content/tpl/path.ts`
+
+| Japanese (template) | English |
+| --- | --- |
+| 系譜オンライントレーニング | Online Lineage Course |
+| チベット仏教の伝承に沿って、教えと実践を体系的に学ぶ。 | Study the teachings and practice systematically, in accordance with the Tibetan Buddhist lineage. |
+| 雲間から差す光が海面に映る風景 | Light breaking through the clouds, reflected on the surface of the sea |
+| 教えを聞き、考え、実践する | Hearing, contemplating and practicing the teachings |
+| 系譜オンライントレーニングは、MSB Japanの主要な修学プログラムです。法話を題材に、教えを聞き、熟考し、瞑想する「聞思修」を重ねます。教えを日々の体験と結びつけ、そこで得た気づきを分かち合いながら、理解を深めます。 | The Online Lineage Course is MSB Japan's main study program. Taking dharma talks as its material, it repeats the cycle of hearing, contemplating and meditating on the teachings. By connecting the teachings with everyday experience and sharing the insights that arise there, participants deepen their understanding. |
+| 3つの講座 | Three Courses |
+| コース１　目覚めた知性と穏やかな心 | Course 1: Awakened Intelligence and a Peaceful Mind |
+| 日々の苦しみや葛藤にどう向き合うかを、仏教徒であることを前提とせずに学びます。呼吸に注意を向けるシャマタ瞑想から始め、ツェワ（心の温かみ）、自己内省、人無我、四無量心を取り上げます。 | Without assuming that you are a Buddhist, you learn how to meet everyday suffering and conflict. Beginning with shamatha meditation, which directs attention to the breath, the course takes up tsewa (warmth of heart), self-reflection, the selflessness of the person and the four immeasurables. |
+| 開催・受講案内を見る | See course dates and how to apply |
+| コース２　仏教徒であること | Course 2: Being a Buddhist |
+| コース１を修了した方を対象に、仏教の基本的な教えの中で、日々の学びと実践を深めます。三宝への帰依、菩提心と菩薩戒、空性・縁起・仏性を学び、四無量心の瞑想や菩薩戒の実践を通して、教えを日常につなげます。 | For those who have completed Course 1, this course deepens daily study and practice within the basic teachings of Buddhism. Participants study refuge in the Three Jewels; bodhichitta and the bodhisattva vow; and emptiness, interdependence and buddha nature, and connect the teachings with daily life through meditation on the four immeasurables and the practice of the bodhisattva vow. |
+| コース３　ニンティック（心髄） | Course 3: Nyingtik (Heart Essence) |
+| コース２を修了し、ズィガー・コントゥル・リンポチェの弟子として、ロンチェン・ニンティックの伝承に沿って金剛乗の道を歩むことを考えている方のための講座です。四つの熟考、師と系譜との関わり、灌頂と誓いを学び、MSBの系譜に加わることの意味を考えます。 | A course for those who have completed Course 2 and are considering walking the Vajrayana path as students of Dzigar Kongtrul Rinpoche, in accordance with the Longchen Nyingtik lineage. Participants study the four contemplations, the relationship with the teacher and the lineage, and empowerment and vows, and consider what it means to join the MSB lineage. |
+| 関心に合わせて | According to Your Interests |
+| 法話や記事を自分のペースで読むことも、京都・亀岡などでの対面活動を体験することもできます。 | You can read talks and articles at your own pace, or experience in-person activities in places such as Kameoka, Kyoto. |
+| 教えに触れる | Explore the Teachings |
+| 実際に体験する | Experience in Person |
+| 仏道を歩む | Walk the Buddhist Path |
+
+Notes: 前行 is rendered "the preliminary practices" and 四つの熟考 "the four contemplations". The course 1 link (開催・受講案内を見る) pointed at the old site's pg852; it now points at the `online-training` post, which is where the app's legacy redirect sends pg852.
+
+### Participate subpages — `src/content/tpl/participate.ts`
+
+#### Meditation and Practice (/en/participate/practice)
+
+| Japanese (template) | English |
+| --- | --- |
+| 瞑想と実践 | Meditation and Practice |
+| 一時的な安らぎから、条件付けられない自由へ。 | From temporary relief to unconditioned freedom. |
+| 雲間から差す光が海面に映る風景 | Light breaking through the clouds, reflected on the surface of the sea |
+| 瞑想を日々の暮らしに生かす | Bringing meditation into daily life |
+| 瞑想では、心に浮かぶ思いや感情に気づき、その動きを見つめます。穏やかさや特別な体験が訪れても、それを追い求めず、心に起こることをありのままに見つめます。 | In meditation, we notice the thoughts and emotions that arise in the mind and watch how they move. Even when calm or special experiences come, we do not chase after them; we simply look at whatever arises in the mind, just as it is. |
+| その気づきは、日々の暮らしで、喜びを追い求めたり、苦しみを遠ざけようとしたりする心の習慣を見つめ、とらわれを手放す支えになります。こうした実践を通して、心と物事の本性を、自らの体験の中で見いだしていきます。 | That awareness helps us, in daily life, to look at the mind's habits of chasing after pleasure and pushing away suffering, and to let go of our fixations. Through this practice, we come to discover the nature of mind and of things within our own experience. |
+| タシ・ガチルの月例座禅会 | Monthly One-Day Meditation Retreat at Tashi Gachil |
+| 京都・亀岡のタシ・ガチルで、月に一度、一日座禅会を開いています。瞑想や座禅に関心のある方はどなたでも、1セッションから参加できます。 | Once a month, we hold a One-Day Meditation Retreat at Tashi Gachil in Kameoka, Kyoto. Anyone interested in meditation or zazen is welcome, and you can join for as little as one session. |
+| 次回の開催・申込みについて | Next session and registration |
+| 会場について | About the venue |
+
+#### Shedra (/en/participate/shedra)
+
+| Japanese (template) | English |
+| --- | --- |
+| シェダ | Shedra |
+| 現代に生きる教えを、その源流から学ぶ。 | Studying teachings that live in the present day, from their source. |
+| 法話の席に座るズィガー・コントゥル・リンポチェ | Dzigar Kongtrul Rinpoche seated to give a teaching |
+| 仏教の古典に基づく毎年の学び | Annual study based on the classical Buddhist texts |
+| 毎年のシェダでは、仏教の古典に基づき、教えの思想的・哲学的な根幹を体系的に学びます。現代に即した教えの背景に触れることで、理解を深め、瞑想と実践の土台を築きます。 | In the annual shedra, we study the intellectual and philosophical core of the teachings systematically, on the basis of the classical Buddhist texts. Encountering the background of teachings presented for modern times deepens our understanding and builds a foundation for meditation and practice. |
+| 日本でのシェダでは、リンポチェの法話を映像で視聴し、日本語の同時通訳を聞きながら学びます。参加はサンガ（僧伽）のメンバーに限ります。 | In the shedra in Japan, we study by watching video of Rinpoche's teachings with simultaneous Japanese interpretation. Participation is limited to members of the sangha. |
+| 関連ページ | Related Pages |
+| 導師と伝承 | Teachers and Lineage |
+| 学びと参加 | Study and Participation |
+
+#### Nyingma Summer Seminar (/en/participate/nyingma-summer-seminar)
+
+| Japanese (template) | English |
+| --- | --- |
+| ニンマ・サマー・セミナー | Nyingma Summer Seminar |
+| チベット仏教の三乗を学ぶ、夏の修学プログラム。 | A summer study program on the three yanas of Tibetan Buddhism. |
+| 山あいに広がる緑の風景 | Green landscape spreading between the mountains |
+| ニンマ・サマー・セミナーとは | What is the Nyingma Summer Seminar? |
+| 米国のマンガラ・シュリ・ブティが毎年夏に開く、学びと実践の主要なプログラムです。四聖諦などの基礎から、大乗、金剛乗へと、チベット仏教の三乗を通して仏道の全体像を学びます。 | The main program of study and practice held every summer by Mangala Shri Bhuti in the United States. From the foundations, such as the Four Noble Truths, through the Mahayana and the Vajrayana, participants study the whole of the Buddhist path through the three yanas of Tibetan Buddhism. |
+| 講義や瞑想を通して、仏教の見方を自分の体験と結びつけます。大乗の部では、仏教の古典を題材に、解説や討議を通じて理解を深めます。 | Through lectures and meditation, participants connect the Buddhist view with their own experience. In the Mahayana portion, they deepen their understanding of classical Buddhist texts through commentary and discussion. |
+| 米国MSBのセミナー紹介（英語） | The seminar on the MSB (U.S.) site (in English) |
+| 日本での学び方 | How We Study in Japan |
+| 日本では、ズィガー・コントゥル・リンポチェの法話を映像で視聴し、日本語の同時通訳を聞きながら学びます。開催日程や参加方法は、国内の開催案内をご確認ください。 | In Japan, we study by watching video of Dzigar Kongtrul Rinpoche's teachings with simultaneous Japanese interpretation. For dates and how to take part, please check the announcements for sessions in Japan. |
+| 日本での開催・申込みについて | Sessions in Japan and registration |
+
+Notes: 月例座禅会 / 一日座禅会 use the approved term "One-Day Meditation Retreat". 学びと参加 (shedra related link) is rendered "Study and Participation"; the header labels the same page "Experience in Person" (実際に体験する), so the template itself uses two names.
+
+### Study and Participation (`/en/participate`) — `src/content/tpl/participate-index.ts`
+
+| Japanese (template) | English |
+| --- | --- |
+| 学びと参加 | Study and Participation |
+| 京都・亀岡を中心に、教えを実際に体験する。 | Experiencing the teachings in person, centered on Kameoka, Kyoto. |
+| 木々に囲まれた丘に座る僧侶たち | Monks seated on a hill surrounded by trees |
+| 次の開催・申込み | Upcoming Sessions and Registration |
+| 現在、このページに掲載できる次回日程は確認できていません。参加をご希望の方は、日程、対象、会場、申込方法をMSB Japanにご確認ください。 | At present, we have not been able to confirm upcoming dates to list on this page. If you would like to take part, please check the dates, who the session is for, the venue and how to apply with MSB Japan. |
+| 開催日・申込みについて問い合わせる | Ask about dates and registration |
+| 実際に体験する | Experience in Person |
+| タシ・ガチルでの月例座禅会や対面勉強会、公開法話などを通して、教えと実際の体験を結びつけます。 | Through the monthly One-Day Meditation Retreat at Tashi Gachil, in-person study groups, public dharma talks and more, we connect the teachings with actual experience. |
+| 来日法話や、ニンマ・サマー・セミナー、シェダなどの開催や参加条件をご案内します。 | We also provide information on when teachings during visits to Japan, the Nyingma Summer Seminar, the shedra and other programs are held, and on the conditions for taking part. |
+| 来日法話 | Teachings During Visits to Japan |
+| ニンマ・サマー・セミナー | Nyingma Summer Seminar |
+| シェダについて | About the Shedra |
+| 瞑想と実践 | Meditation and Practice |
+| 瞑想を通して気づきを育て、日々の暮らしに生かします。 | Through meditation, we cultivate awareness and bring it into daily life. |
+| 瞑想と実践について | About meditation and practice |
+| 月例座禅会 | Monthly One-Day Meditation Retreat |
+| 体系的に学ぶ | Structured Learning |
+| オンラインで仏教の全体像を学びたい方へ、系譜オンライントレーニングをご案内します。 | For those who want to learn the whole picture of Buddhism online, we offer the Online Lineage Course. |
+| 系譜オンライントレーニングを見る | See the Online Lineage Course |
+| ズィガー・コントゥル・リンポチェやドゥンセ・ジャンポール・ノルブから、日本で直接教えを受ける機会です。日程や日本語通訳、参加条件は各回の案内でお知らせします。 | These are opportunities to receive teachings directly, in Japan, from Dzigar Kongtrul Rinpoche and Dungse Jampal Norbu. Dates, Japanese interpretation and the conditions for taking part are given in the announcement for each session. |
+
+Reviewer notes: 来日法話 is rendered "Teachings During Visits to Japan" (heading and link). Dungse's name follows the existing approved English, "Dungse Jampal Norbu" (spelling question still open). The upcoming-events list under this section is app UI, not template copy: when published upcoming events exist it replaces the "no dates confirmed" paragraph, and EN lists only events that have an English title.
+
+### A Spiritual Path for Modern Times (`/en/lineage/modern-path`) — `src/content/tpl/modern-path.ts`
+
+| Japanese (template) | English |
+| --- | --- |
+| 現代における精神の道 | A Spiritual Path for Modern Times |
+| 現代における精神の道の詳細 | A Spiritual Path for Modern Times, in full |
+| 富士山を望むベンチに座る人 | A person sitting on a bench looking out toward Mount Fuji |
+| 人生には、ときおり初対面でも心に深い印象を残す人がいます。おそらく、そのとき心打たれるのは、その人の醸し出す無私の力強さや、溢れる自信、目の奥に輝く智慧の光、身体からにじみ出る暖かさではないでしょうか。そのような人と出会うことで、私たちの知性や好奇心は刺激され、「ただ平凡に生きるこの人生の本当の意味とは何だろう？」という探求心が芽生えることがあります。ズィガー・コントゥル・リンポチェは、そのような人物のひとりです。 | Every so often in life we meet someone who leaves a deep impression on us, even at a first meeting. Perhaps what moves us then is the selfless strength they give off, their abundant confidence, the light of wisdom shining in their eyes, the warmth that radiates from them. Meeting such a person can stimulate our intellect and curiosity, and awaken in us a spirit of inquiry: “What is the true meaning of this life, lived in such an ordinary way?” Dzigar Kongtrul Rinpoche is one such person. |
+| 今の時代、智慧を連綿と受け継ぐ法脈に出会うことは稀です。そのような中、ズィガー・コントゥル・リンポチェは、チベット仏教ニンマ派の正当な法脈を伝承しています。インドの地で高僧の父と熱心な修行者の母のもとに生まれたコントゥル・リンポチェは、幼い頃に化身ラマ（トゥルク）として認定され、僧院で伝統的な仏教の教えを修習しました。その後、インドという地に生まれながらも、彼の人生は伝統的な枠を超えて展開します。青年期には、各地の導師から教えを授かるために、一人、生活に必要なわずかな荷物を背負い、路傍の廃屋を寝床としながら、インド国内を旅します。後に、現在の妻エリザベスと出会い、結婚。これがアメリカに移り住むきっかけとなりました。現在、コントゥル・リンポチェはアメリカを中心に、精神性の遺産を現代文化の糸で編み込みながら、彼が「生涯を賭けた仕事」と呼ぶ、仏法の真正な智慧を関心のある人に伝えるという仕事に従事しています。 | In our times it is rare to encounter a lineage through which wisdom has been passed down unbroken. Dzigar Kongtrul Rinpoche holds an authentic lineage of the Nyingma school of Tibetan Buddhism. Born in India to a father who was a high lama and a mother who was a devoted practitioner, Kongtrul Rinpoche was recognized as a reincarnate lama (tulku) when he was young and trained in the traditional Buddhist teachings in a monastery. Although he was born in India, his life went on to unfold beyond the traditional framework. As a young man, in order to receive teachings from masters in many places, he traveled across India alone, carrying on his back the few belongings he needed and sleeping in abandoned houses by the roadside. Later he met his wife, Elizabeth, and they married; this was what led him to move to the United States. Today, based mainly in the United States, Kongtrul Rinpoche weaves a spiritual heritage together with the threads of modern culture as he carries out what he calls his “life's work”: sharing the authentic wisdom of the Dharma with those who are interested. |
+| コントゥル・リンポチェは、「現代社会における精神の道とは、精神修行と日常生活を融合させることにある」と述べています。リンポチェは自らの人生においても、仏教を説き、法脈・家族・弟子に誠実に関わり、ときにはアーティストとして抽象画の製作に情熱を注ぎながら、その一方で自立心を保ち、リトリート（隠遁修行）に喜びを見出して自ら道を歩むという揺るぎなき決意を堅持することに努めています。これらすべてを実践し、修行と日常生活を融合させています。修行と日常を融合するとは、心の本性を離れることなく、人生の喜びや困難など、あらゆる体験に、柔軟かつ勇敢に、そして探求心を持って取り組むことを意味します。 | Kongtrul Rinpoche has said that “the spiritual path in modern society lies in integrating spiritual practice with daily life.” In his own life, too, while teaching Buddhism, engaging sincerely with his lineage, family and students, and at times devoting himself as an artist to abstract painting, he strives to keep his independence and to hold to an unwavering determination to walk the path himself, finding joy in retreat. Practicing all of these, he integrates practice and daily life. To integrate practice and daily life means, without departing from the nature of mind, to engage every experience, including life's joys and difficulties, with flexibility, courage and a spirit of inquiry. |
+| 導師と伝承に戻る | Back to Teachers and Lineage |
+
+Note: 現代における精神の道 is rendered "A Spiritual Path for Modern Times". Please confirm, or supply the title used in MSB (U.S.) materials if there is one.
+
+### Books and videos pages — `src/content/tpl/media.ts`
+
+| Japanese (template) | English |
+| --- | --- |
+| 書籍 | Books |
+| 関心のあるテーマから、教えの背景をたどる。 | Trace the background of the teachings, starting from the themes that interest you. |
+| リンポチェの著書 | Rinpoche's Books |
+| 日本語字幕付きビデオ法話 | Video Teachings with Japanese Subtitles |
+| ズィガー・コントゥル・リンポチェの法話を動画で観る。 | Watch Dzigar Kongtrul Rinpoche's teachings on video. |
+| YouTubeで見る | Watch on YouTube |
+| 教えに触れるに戻る | Back to Explore the Teachings |
+
+#### Template videos — `scripts/apply-template-v1-videos.ts`
+
+| Japanese (template) | English |
+| --- | --- |
+| 『ダライ・ラマ・グローバル・ビジョン・サミット2024』でのリンポチェによる法話（2024年7月） | Rinpoche's Talk at the “Dalai Lama Global Vision Summit 2024” (July 2024) |
+| 『現代のヨーギ』（2010年8月） | “The Modern Yogi” (August 2010) |
+| 『進路を示す菩提心』（2011年9月） | “Bodhicitta Shows the Way” (September 2011) |
+| 『精神の道の歩みを遅らせる罪悪感』（2019年1月再投稿） | “Guilt That Slows Our Progress on the Spiritual Path” (reposted January 2019) |
+| 『概念の覆いを取り除く』（2019年1月再投稿） | “Removing the Veil of Concepts” (reposted January 2019) |
+
+Note: these talks were given in English. If MSB has their original English titles, those should replace these translations.
+
+### The Longchen Nyingtik Lineage (`/en/lineage/longchen-nyingtik`) — `src/content/tpl/lineage.ts`
+
+No new translation: the English is the approved outline v11 text (excerpted from mangalashribhuti.org), which covers the same content as the template's Japanese. New strings only: page title "The Longchen Nyingtik Lineage", back link "Back to Teachers and Lineage", image alt "A thangka shown with the introduction to the Longchen Nyingtik lineage".
+
+### Teaching pages — `src/content/tpl/teachings.ts`
+
+(X stands for a series title; 1 / 2 for its position.)
+
+| Japanese (template) | English |
+| --- | --- |
+| ダルマ・アーティクル | Dharma Article |
+| MSBJリンク | MSBJ Link |
+| 教えに触れる | Explore the Teachings |
+| 心の働きに目を向け、日々の体験を通して、いつもの物事の見方を問い直す。 | Turn your attention to how the mind works and, through everyday experience, question your usual way of seeing things. |
+| 葉の間から伸びる蓮のつぼみ | A lotus bud rising between the leaves |
+| テーマから探す | Browse by Theme |
+| 形式から探す | Browse by Format |
+| 記事 | Articles |
+| ダルマ・アーティクル | Dharma Articles |
+| 短編法話 | Short Teachings |
+| MSBJリンク | MSBJ Link |
+| ビデオ法話 | Video Teachings |
+| 日本語字幕付きビデオ法話 | Video Teachings with Japanese Subtitles |
+| 書籍 | Books |
+| リンポチェの著書 | Rinpoche's Books |
+| 関連する学びと実践 | Related Study and Practice |
+| 月例座禅会 | Monthly One-Day Meditation Retreat |
+| シェダで古典を学ぶ | Study the Classics in Shedra |
+| このテーマの教え | Teachings on This Theme |
+| ほかのテーマ | Other Themes |
+| テーマから探すに戻る | Back to Browse by Theme |
+| MSBJリンク | MSBJ Link |
+| リンポチェの短編法話を日本語で読む。 | Read Rinpoche's short teachings in Japanese. |
+| 短編法話を読む | Read the Short Teachings |
+| リンポチェの法話「パーソナルリンク」の要約を日本語に訳したシリーズです。 | A series of Japanese translations of summaries of Rinpoche's “Personal Link” teachings. |
+| 教えに触れるに戻る | Back to Explore the Teachings |
+| ダルマ・アーティクル | Dharma Articles |
+| リンポチェの法話と、MSB Japanの活動に関する記事。 | Rinpoche's teachings, and articles about MSB Japan's activities. |
+| 教えに触れるに戻る | Back to Explore the Teachings |
+| ダルマ・アーティクルの一覧に戻る | Back to the list of Dharma Articles |
+| MSBJリンクの一覧に戻る | Back to the list of MSBJ Link teachings |
+| 連載「X」 | Series: “X” |
+| X（1 / 2） | X (1 / 2) |
+| 前の記事 | Previous article |
+| 次の記事 | Next article |
+
+#### Teaching topics (Topic rows) — `scripts/import-template-v1-teachings.ts` (`TOPIC_EN`)
+
+| Japanese (template) | English |
+| --- | --- |
+| 自己内省 | Self-Reflection |
+| 自分の心には、何が起きているのか。 | What is happening in my own mind? |
+| 感情や我執、無意識に繰り返す反応を見つめ、心の働きを知る。 | Looking at our emotions, self-clinging and the reactions we repeat without noticing, to understand how the mind works. |
+| 四無量心 | The Four Immeasurables |
+| 慈しみ、慈悲、喜び、分け隔てのない心を育てる。 | Cultivating loving-kindness, compassion, joy and an impartial heart. |
+| 慈・悲・喜・捨の意味と、四つの心を育てる教え。 | The meaning of loving-kindness, compassion, joy and equanimity, and teachings on cultivating these four qualities of heart. |
+| 人との関わり | Relationships with Others |
+| 相手を思いながら、どう心を開いていくか。 | How do we open our hearts while caring for others? |
+| ツェワ（心の温かさ）やレンチャック（執着が絡む愛情）を手がかりに、身近な関係を見つめる。 | Looking at our close relationships through tsewa (warmth of heart) and lenchak (affection entangled with attachment). |
+| 空性とものの見え方 | Emptiness and How Things Appear |
+| 自分や世界は、見えているとおりなのだろうか。 | Are we and the world really as we see them? |
+| 空性、無我、縁起、心の本性や仏性について学ぶ。 | Learning about emptiness, selflessness, interdependence, the nature of mind and buddha nature. |
+| 心の訓練 | Mind Training |
+| 日々の出来事に、どう向き合うか。 | How do we meet the events of everyday life? |
+| ロジョンや、喜び・困難のなかで心の向きを変える実践。 | Lojong, and practices for turning the mind around amid joys and difficulties. |
+| 瞑想の実践 | Meditation Practice |
+| 瞑想のとき、何に注意を向け、どう取り組むか。 | In meditation, what do we pay attention to, and how do we work? |
+| シャマタ、思考の扱い方、瞑想の障害、気づきを保つ具体的な方法。 | Shamatha, working with thoughts, obstacles to meditation, and practical ways of maintaining awareness. |
+| 帰依・敬信と師 | Refuge, Devotion and the Teacher |
+| 仏道の拠り所を知り、師との関係を考える。 | Knowing what we rely on along the Buddhist path, and reflecting on our relationship with the teacher. |
+| 三宝への帰依、敬信、師弟関係、系譜やサンガについて学ぶ。 | Learning about refuge in the Three Jewels, devotion, the teacher–student relationship, the lineage and the sangha. |
+
+Notes: レンチャック is romanized "lenchak". The MSBJ Link page lead (リンポチェの短編法話を日本語で読む。) and intro say the series is in Japanese; translated as written. The 30 teachings themselves have no English yet, so EN teaching lists are empty until translations are added in the admin.

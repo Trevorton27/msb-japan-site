@@ -1,14 +1,24 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/lib/i18n/config";
 import { db } from "@/lib/db";
+import { contentPostPath } from "@/lib/content-path";
 
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://msbjapan.org";
+
+const SUPERSEDED_INDEXES = new Set(["dharma-article", "msbj-link"]);
 
 const staticPages = [
   "",
   "/about",
   "/centres",
   "/teachers",
+  "/path",
+  "/lineage-training",
+  "/participate",
+  "/participate/practice",
+  "/participate/shedra",
+  "/participate/nyingma-summer-seminar",
+  "/lineage/modern-path",
   "/lineage",
   "/lineage/buddhism",
   "/lineage/tibetan-buddhism",
@@ -17,6 +27,10 @@ const staticPages = [
   "/events",
   "/start",
   "/teachings",
+  "/teachings/msbj-link",
+  "/blog",
+  "/books",
+  "/videos",
   "/contact",
   "/donate",
   "/shop",
@@ -52,7 +66,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const event of events) {
     for (const locale of locales) {
-      const slug = locale === "en" && event.slugEn ? event.slugEn : event.slugJa;
+      const slug =
+        locale === "en" && event.slugEn ? event.slugEn : event.slugJa;
       entries.push({
         url: `${baseUrl}/${locale}/events/${slug}`,
         lastModified: event.updatedAt,
@@ -62,20 +77,57 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  // Dynamic: published teachings
+  // Dynamic: published teachings, plus template dharma articles and MSBJ
+  // Link (format set), each at its canonical path. A template teaching gets
+  // an EN entry only once its English title and body exist.
   const teachings = await db.contentPost.findMany({
-    where: { status: "PUBLISHED", type: "TEACHING" },
-    select: { slugJa: true, slugEn: true, updatedAt: true },
+    where: {
+      status: "PUBLISHED",
+      OR: [{ type: "TEACHING" }, { format: { not: null } }],
+      AND: [
+        { OR: [{ publishedAt: { lte: new Date() } }, { publishedAt: null }] },
+      ],
+    },
+    select: {
+      slugJa: true,
+      slugEn: true,
+      type: true,
+      format: true,
+      titleEn: true,
+      bodyEn: true,
+      updatedAt: true,
+    },
   });
 
   for (const teaching of teachings) {
+    // The old single-post indexes, now redirected to the archive pages.
+    if (SUPERSEDED_INDEXES.has(teaching.slugJa)) continue;
     for (const locale of locales) {
-      const slug = locale === "en" && teaching.slugEn ? teaching.slugEn : teaching.slugJa;
+      if (
+        locale === "en" &&
+        teaching.format &&
+        !(teaching.titleEn && teaching.bodyEn)
+      ) {
+        continue;
+      }
       entries.push({
-        url: `${baseUrl}/${locale}/teachings/${slug}`,
+        url: `${baseUrl}${contentPostPath(locale, teaching)}`,
         lastModified: teaching.updatedAt,
         changeFrequency: "monthly",
         priority: 0.7,
+      });
+    }
+  }
+
+  // Dynamic: teaching topics
+  const topics = await db.topic.findMany({ select: { slug: true } });
+  for (const topic of topics) {
+    for (const locale of locales) {
+      entries.push({
+        url: `${baseUrl}/${locale}/teachings/topics/${topic.slug}`,
+        lastModified: new Date(),
+        changeFrequency: "monthly",
+        priority: 0.6,
       });
     }
   }
@@ -106,7 +158,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const center of centers) {
     for (const locale of locales) {
-      const slug = locale === "en" && center.slugEn ? center.slugEn : center.slugJa;
+      const slug =
+        locale === "en" && center.slugEn ? center.slugEn : center.slugJa;
       entries.push({
         url: `${baseUrl}/${locale}/dharma-centers/${slug}`,
         lastModified: center.updatedAt,

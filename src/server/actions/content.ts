@@ -16,12 +16,93 @@ const contentPostSchema = z.object({
   excerptJa: z.string().max(500).optional(),
   excerptEn: z.string().max(500).optional(),
   type: z.enum(["BLOG", "TEACHING", "ARTICLE", "AUDIO", "VIDEO"]),
-  status: z.enum(["DRAFT", "REVIEW", "APPROVED", "SCHEDULED", "PUBLISHED", "ARCHIVED"]),
+  status: z.enum([
+    "DRAFT",
+    "REVIEW",
+    "APPROVED",
+    "SCHEDULED",
+    "PUBLISHED",
+    "ARCHIVED",
+  ]),
   teacherId: z.string().optional(),
   imageUrl: z.string().url().optional().or(z.literal("")),
   mediaUrl: z.string().url().optional().or(z.literal("")),
   scheduledAt: z.string().optional(),
+  // Template v1 teaching fields (all optional; "" clears a value).
+  format: z.enum(["DHARMA_ARTICLE", "MSBJ_LINK"]).optional().or(z.literal("")),
+  displayDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional()
+    .or(z.literal("")),
+  talkDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional()
+    .or(z.literal("")),
+  issueNumber: z
+    .string()
+    .regex(/^\d{0,6}$/)
+    .optional(),
+  talkNumber: z.string().max(100).optional(),
+  editorialNote: z.string().max(2000).optional(),
+  primaryTopicId: z.string().optional(),
+  relatedTopicIds: z.array(z.string()).max(20).optional(),
+  seriesJa: z.string().max(200).optional(),
+  seriesEn: z.string().max(200).optional(),
+  seriesPart: z
+    .string()
+    .regex(/^\d{0,4}$/)
+    .optional(),
 });
+
+/** Maps the optional teaching fields to columns; empty input clears them. */
+function teachingColumns(p: z.infer<typeof contentPostSchema>) {
+  const date = (v?: string) => (v ? new Date(`${v}T00:00:00Z`) : null);
+  const int = (v?: string) => (v ? Number(v) : null);
+  return {
+    format: p.format || null,
+    displayDate: date(p.displayDate),
+    talkDate: date(p.talkDate),
+    issueNumber: int(p.issueNumber),
+    talkNumber: p.talkNumber || null,
+    editorialNote: p.editorialNote || null,
+    primaryTopicId: p.primaryTopicId || null,
+    seriesJa: p.seriesJa || null,
+    seriesEn: p.seriesEn || null,
+    seriesPart: int(p.seriesPart),
+  };
+}
+
+const TEACHING_KEYS = [
+  "format",
+  "displayDate",
+  "talkDate",
+  "issueNumber",
+  "talkNumber",
+  "editorialNote",
+  "primaryTopicId",
+  "relatedTopicIds",
+  "seriesJa",
+  "seriesEn",
+  "seriesPart",
+] as const;
+
+function baseColumns(p: z.infer<typeof contentPostSchema>) {
+  const rest: Record<string, unknown> = { ...p };
+  for (const k of TEACHING_KEYS) delete rest[k];
+  return rest as Omit<
+    z.infer<typeof contentPostSchema>,
+    (typeof TEACHING_KEYS)[number]
+  >;
+}
+
+function revalidatePublic() {
+  for (const locale of ["ja", "en"]) {
+    revalidatePath(`/${locale}/teachings`, "layout");
+    revalidatePath(`/${locale}/blog`, "layout");
+  }
+}
 
 export type ContentPostFormValues = z.infer<typeof contentPostSchema>;
 
@@ -31,9 +112,14 @@ export async function createContentPost(data: ContentPostFormValues) {
 
   const parsed = contentPostSchema.parse(data);
 
+  const related = (parsed.relatedTopicIds ?? []).filter(
+    (t) => t && t !== parsed.primaryTopicId
+  );
   const post = await db.contentPost.create({
     data: {
-      ...parsed,
+      ...baseColumns(parsed),
+      ...teachingColumns(parsed),
+      relatedTopics: { create: related.map((topicId) => ({ topicId })) },
       authorId: user?.id,
       imageUrl: parsed.imageUrl || null,
       mediaUrl: parsed.mediaUrl || null,
@@ -44,10 +130,14 @@ export async function createContentPost(data: ContentPostFormValues) {
   });
 
   revalidatePath("/admin/content");
+  revalidatePublic();
   return { success: true, id: post.id };
 }
 
-export async function updateContentPost(id: string, data: ContentPostFormValues) {
+export async function updateContentPost(
+  id: string,
+  data: ContentPostFormValues
+) {
   await requirePermission(PERMISSIONS.CONTENT_EDIT);
 
   const parsed = contentPostSchema.parse(data);
@@ -58,10 +148,23 @@ export async function updateContentPost(id: string, data: ContentPostFormValues)
       ? new Date()
       : existing?.publishedAt;
 
+  const related = (parsed.relatedTopicIds ?? []).filter(
+    (t) => t && t !== parsed.primaryTopicId
+  );
   await db.contentPost.update({
     where: { id },
     data: {
-      ...parsed,
+      ...baseColumns(parsed),
+      ...teachingColumns(parsed),
+      // The form always sends the full related-topic selection.
+      ...(parsed.relatedTopicIds
+        ? {
+            relatedTopics: {
+              deleteMany: {},
+              create: related.map((topicId) => ({ topicId })),
+            },
+          }
+        : {}),
       imageUrl: parsed.imageUrl || null,
       mediaUrl: parsed.mediaUrl || null,
       teacherId: parsed.teacherId || null,
@@ -71,8 +174,7 @@ export async function updateContentPost(id: string, data: ContentPostFormValues)
   });
 
   revalidatePath("/admin/content");
-  revalidatePath("/ja/teachings");
-  revalidatePath("/en/teachings");
+  revalidatePublic();
   return { success: true };
 }
 
@@ -85,7 +187,8 @@ export async function deleteContentPost(id: string) {
 
 export async function updatePostStatus(
   id: string,
-  status: "DRAFT" | "REVIEW" | "APPROVED" | "SCHEDULED" | "PUBLISHED" | "ARCHIVED"
+  status:
+    "DRAFT" | "REVIEW" | "APPROVED" | "SCHEDULED" | "PUBLISHED" | "ARCHIVED"
 ) {
   const requiredPerm =
     status === "PUBLISHED"

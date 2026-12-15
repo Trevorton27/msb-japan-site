@@ -2,8 +2,8 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { isValidLocale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
-import { SiteHeader } from "@/components/public/site-header";
-import { SiteFooter } from "@/components/public/site-footer";
+import { TplSiteHeader } from "@/components/tpl/site-header";
+import { TplSiteFooter } from "@/components/tpl/site-footer";
 
 // Serve public pages from the cache and re-render in the background at most
 // once a minute. Most admin actions don't revalidatePath the public routes,
@@ -27,10 +27,11 @@ export default async function PublicLayout({
 
   return (
     <>
-      <SiteHeader locale={locale as Locale} dict={dict} />
-      <main className="flex-1">{children}</main>
-      <SiteFooter locale={locale as Locale} dict={dict} />
-
+      <TplSiteHeader locale={locale as Locale} dict={dict} />
+      <main id="content" className="tpl-tokens flex-1">
+        {children}
+      </main>
+      <TplSiteFooter locale={locale as Locale} dict={dict} />
     </>
   );
 }

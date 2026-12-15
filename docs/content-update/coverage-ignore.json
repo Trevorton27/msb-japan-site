@@ -6,5 +6,10 @@
   {"line": 325, "reason": "Guided Meditations (New) has no content yet (新規作成予定); no nav item or page until it does (D6)"},
   {"line": 326, "reason": "Guided Meditations (New) has no content yet; no nav item or page until it does (D6)"},
   {"line": 4, "reason": "Home 'Words from Rinpoche' heading removed at client request (2026-10); quote and attribution still rendered"},
-  {"line": 340, "reason": "Donate page title replaced by ご寄付 per client design PDF (2026-10); source wording superseded"}
+  {"line": 340, "reason": "Donate page title replaced by ご寄付 per client design PDF (2026-10); source wording superseded"},
+  {"line": 254, "reason": "superseded by template v1 (approved 2026-12-14): /ja/lineage/longchen-nyingtik renders template lineage.html"},
+  {"line": 256, "reason": "superseded by template v1 (approved 2026-12-14): /ja/lineage/longchen-nyingtik renders template lineage.html"},
+  {"line": 258, "reason": "superseded by template v1 (approved 2026-12-14): /ja/lineage/longchen-nyingtik renders template lineage.html"},
+  {"line": 260, "reason": "superseded by template v1 (approved 2026-12-14): /ja/lineage/longchen-nyingtik renders template lineage.html"},
+  {"line": 262, "reason": "superseded by template v1 (approved 2026-12-14): /ja/lineage/longchen-nyingtik renders template lineage.html"}
 ]

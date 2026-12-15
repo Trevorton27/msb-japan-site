@@ -1,0 +1,200 @@
+/*
+ * Template v1 design layer.
+ *
+ * The template's own rules are generated into template-v1.generated.css,
+ * every one scoped to `.tpl`. This file adds what the app needs on top of
+ * them. Both files are imported unlayered (see src/app/layout.tsx), so they
+ * win over Tailwind's layered reset and utilities without needing extra
+ * specificity.
+ *
+ * A template root is any element with class `tpl`: the public header, the
+ * public footer, and the top element of each migrated page. Pages that
+ * haven't been migrated aren't inside a root, so they keep their Tailwind
+ * styles.
+ */
+@import "./template-v1.generated.css";
+
+/*
+ * 1. Bring back the browser's default styles inside template roots.
+ *
+ * The template was designed on top of the browser's built-in stylesheet:
+ * paragraph and heading margins, list padding and bullets, underlined links,
+ * bold headings, inline images. Tailwind's preflight zeroes all of these.
+ * `revert` rolls each property back to the browser default. The selectors
+ * have zero specificity, so every template rule still overrides them.
+ */
+:where(.tpl) :where(*) {
+  margin: revert;
+  padding: revert;
+  border: revert;
+  font-size: revert;
+  font-weight: revert;
+  list-style: revert;
+  text-decoration: revert;
+  vertical-align: revert;
+  outline: revert;
+}
+:where(.tpl) :where(img, video, iframe) {
+  display: revert;
+  max-width: revert;
+}
+:where(.tpl) :where(a) {
+  color: revert;
+}
+/*
+ * Inside the roots, the template's own `.tpl *` rule keeps box-sizing at
+ * border-box. Because these rules are unlayered, they also beat Tailwind
+ * utilities. Don't use utility classes inside a template root; style with
+ * this file instead.
+ */
+
+/*
+ * 2. No fade-in inside template roots. The template has no animation, and
+ * the public FadeIn (globals.css) would hide images and headings until they
+ * scroll into view. These selectors outrank the globals.css ones.
+ */
+html.fade-pending .tpl :where(img, h1, h2),
+html.fade-pending .tpl :where(img, h1, h2)[data-fade-in] {
+  opacity: 1;
+  animation: none;
+}
+
+/*
+ * 3. Utility row: the one deliberate addition to the template header. It
+ * holds the functional routes the template doesn't show (language, search,
+ * calendar, store, donate, members). It's styled in the template's own
+ * type and colors, and the visual comparison hides it (named exception 3 in
+ * docs/template-v1-visual-regression.md).
+ */
+.tpl .tpl-utility {
+  border-bottom: 1px solid var(--line);
+  background: #fffdf8;
+  font-size: .8125rem;
+  line-height: 1.6;
+}
+.tpl .tpl-utility .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .25rem 1rem;
+  padding-block: .3rem;
+}
+.tpl .tpl-utility ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tpl .tpl-utility a {
+  text-decoration: none;
+}
+.tpl .tpl-utility a:hover,
+.tpl .tpl-utility a[aria-current] {
+  text-decoration: underline;
+}
+.tpl .tpl-utility .tpl-utility-strong {
+  color: var(--accent);
+}
+
+.tpl .tpl-search-trigger {
+  display: inline-flex;
+  align-items: center;
+  padding: .15rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.tpl .tpl-search-trigger svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* The template's skip link is only visible when focused. */
+.tpl .skip {
+  z-index: 10;
+}
+
+/* English is not set vertically: on /en the home hero heading uses the
+   template's own horizontal (mobile) treatment at every width. */
+.tpl.home:lang(en) .hero-grid h1 {
+  writing-mode: horizontal-tb;
+  min-height: 0;
+  margin-inline: 0;
+  font-size: clamp(1.55rem, 3vw, 2.3rem);
+}
+
+/* Links the app adds to template headings (e.g. book titles) look like the
+   template's plain heading text. */
+.tpl .tpl-plain-link {
+  color: inherit;
+  text-decoration: none;
+}
+.tpl .tpl-plain-link:hover {
+  text-decoration: underline;
+}
+
+/*
+ * Template tokens for public pages the template doesn't cover (events, shop,
+ * donate, contact, search, legal pages, lineage subpages and the rest).
+ *
+ * Those pages keep their markup and Tailwind utilities. The public layout puts
+ * `tpl-tokens` on <main>, which re-points the app's palette variables at the
+ * template's colours (warm paper, ink, line, gold, accent brown), so every
+ * utility that reads them picks up the template look. Fonts are unchanged.
+ * Member and admin pages are outside the public layout and keep their UI.
+ *
+ * Template values: ink #292621, paper #faf7f0, line #dfd4c2, gold #d7a050,
+ * accent #825119, muted text #695842, panels #fffcf4 / #f7eddd / #eee4d3.
+ */
+.tpl-tokens {
+  --tpl-ink: #292621;
+  --tpl-paper: #faf7f0;
+  --tpl-line: #dfd4c2;
+  --tpl-gold: #d7a050;
+  --tpl-accent: #825119;
+  --tpl-muted: #695842;
+
+  --ivory-50: var(--tpl-paper);
+  --ivory-100: #f7eddd;
+  --charcoal-200: var(--tpl-line);
+  --charcoal-400: color-mix(in srgb, var(--tpl-muted) 80%, var(--tpl-paper));
+  --charcoal-500: var(--tpl-muted);
+  --charcoal-600: color-mix(in srgb, var(--tpl-muted) 60%, var(--tpl-ink));
+  --charcoal-700: color-mix(in srgb, var(--tpl-muted) 30%, var(--tpl-ink));
+  --charcoal-800: var(--tpl-ink);
+  --charcoal-900: var(--tpl-ink);
+  --burgundy-50: #f7eddd;
+  --burgundy-500: var(--tpl-accent);
+  --burgundy-600: color-mix(in srgb, var(--tpl-accent) 85%, var(--tpl-ink));
+  --burgundy-700: color-mix(in srgb, var(--tpl-accent) 70%, var(--tpl-ink));
+  --gold-300: #ead29f;
+  --gold-400: #d4af69;
+  --gold-500: var(--tpl-gold);
+  --gold-600: #927139;
+  --gold-700: var(--tpl-accent);
+  --navy-700: var(--tpl-ink);
+  --navy-800: var(--tpl-ink);
+
+  /* shadcn/ui tokens used by the public forms (inputs, buttons, cards). */
+  --background: var(--tpl-paper);
+  --foreground: var(--tpl-ink);
+  --card: #fffcf4;
+  --card-foreground: var(--tpl-ink);
+  --popover: #fffdf8;
+  --popover-foreground: var(--tpl-ink);
+  --primary: var(--tpl-ink);
+  --primary-foreground: var(--tpl-paper);
+  --secondary: #eee4d3;
+  --secondary-foreground: var(--tpl-ink);
+  --muted: #f7eddd;
+  --muted-foreground: var(--tpl-muted);
+  --accent: #f7eddd;
+  --accent-foreground: var(--tpl-ink);
+  --border: var(--tpl-line);
+  --input: var(--tpl-line);
+  --ring: var(--tpl-gold);
+}

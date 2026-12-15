@@ -10,6 +10,8 @@ export interface BookFormValues {
   slugEn?: string;
   titleJa: string;
   titleEn?: string;
+  subtitleJa?: string;
+  subtitleEn?: string;
   authorJa?: string;
   authorEn?: string;
   descriptionJa?: string;
@@ -29,6 +31,8 @@ export async function createBook(data: BookFormValues) {
       slugEn: data.slugEn || null,
       titleJa: data.titleJa,
       titleEn: data.titleEn || null,
+      subtitleJa: data.subtitleJa || null,
+      subtitleEn: data.subtitleEn || null,
       authorJa: data.authorJa || null,
       authorEn: data.authorEn || null,
       descriptionJa: data.descriptionJa || null,
@@ -41,6 +45,7 @@ export async function createBook(data: BookFormValues) {
   });
 
   revalidatePath("/admin/books");
+  revalidatePublicBooks();
   return { success: true };
 }
 
@@ -54,6 +59,8 @@ export async function updateBook(id: string, data: BookFormValues) {
       slugEn: data.slugEn || null,
       titleJa: data.titleJa,
       titleEn: data.titleEn || null,
+      subtitleJa: data.subtitleJa || null,
+      subtitleEn: data.subtitleEn || null,
       authorJa: data.authorJa || null,
       authorEn: data.authorEn || null,
       descriptionJa: data.descriptionJa || null,
@@ -66,6 +73,7 @@ export async function updateBook(id: string, data: BookFormValues) {
   });
 
   revalidatePath("/admin/books");
+  revalidatePublicBooks();
   revalidatePath(`/admin/books/${id}`);
   return { success: true };
 }
@@ -76,5 +84,14 @@ export async function deleteBook(id: string) {
   await db.book.delete({ where: { id } });
 
   revalidatePath("/admin/books");
+  revalidatePublicBooks();
   return { success: true };
+}
+
+/** Books render on the public home page and /books in both locales. */
+function revalidatePublicBooks() {
+  for (const locale of ["ja", "en"]) {
+    revalidatePath(`/${locale}`);
+    revalidatePath(`/${locale}/books`);
+  }
 }

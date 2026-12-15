@@ -1,77 +1,52 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { getDictionary } from "@/lib/i18n/dictionaries";
-import type { Locale } from "@/lib/i18n/config";
-import { isValidLocale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { isValidLocale, type Locale } from "@/lib/i18n/config";
 import { getPostBySlug } from "@/server/queries/content";
-import { PostBody } from "@/components/public/post-body";
+import { teachingsCopy } from "@/content/tpl/teachings";
+import {
+  loadTeaching,
+  TplTeachingReading,
+} from "@/components/tpl/teaching-page";
 
-// No paths at build time; each page is rendered on first visit, then cached
-// and revalidated like the rest of the public section.
-export function generateStaticParams() {
-  return [];
+// Template v1 dharma article reading page (site/dharma-*.html). Blog posts
+// (type BLOG) render in the same layout.
+
+type Props = { params: Promise<{ locale: string; slug: string }> };
+
+async function load(params: Props["params"]) {
+  const teaching = await loadTeaching(params, "DHARMA_ARTICLE");
+  if (teaching) return { ...teaching, kind: "article" as const };
+  const { locale, slug } = await params;
+  if (!isValidLocale(locale)) return null;
+  const post = await getPostBySlug(decodeURIComponent(slug), locale);
+  if (!post || post.type !== "BLOG") return null;
+  return { locale, post, kind: "blog" as const };
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string; slug: string }>;
-}): Promise<Metadata> {
-  const { locale, slug } = await params;
-  if (!isValidLocale(locale)) return {};
-  const post = await getPostBySlug(slug, locale as "ja" | "en");
-  if (!post) return {};
-  const title = locale === "en" && post.titleEn ? post.titleEn : post.titleJa;
-  return { title: `${title} — MSB Japan` };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const data = await load(params);
+  if (!data) return {};
+  const title = data.locale === "en" ? data.post.titleEn : data.post.titleJa;
+  return { title: title ?? undefined };
 }
 
-export default async function BlogDetailPage({
-  params,
-}: {
-  params: Promise<{ locale: string; slug: string }>;
-}) {
-  const { locale, slug } = await params;
-  if (!isValidLocale(locale)) notFound();
-
-  const post = await getPostBySlug(slug, locale as "ja" | "en");
-  if (!post || post.type !== "BLOG") notFound();
-
-  const dict = await getDictionary(locale as Locale);
-
-  const title = locale === "en" && post.titleEn ? post.titleEn : post.titleJa;
-  const body = locale === "en" && post.bodyEn ? post.bodyEn : post.bodyJa;
-
+export default async function BlogDetailPage({ params }: Props) {
+  const data = await load(params);
+  if (!data) notFound();
+  const t = teachingsCopy(data.locale as Locale);
+  const dict = await getDictionary(data.locale as Locale);
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-      <Link
-        href={`/${locale}/blog`}
-        className="text-charcoal-500 hover:text-charcoal-900 text-sm"
-      >
-        &larr; {dict.common?.blog}
-      </Link>
-
-      <h1 className="text-charcoal-900 mt-4 text-3xl font-bold">{title}</h1>
-
-      <div className="text-charcoal-500 mt-3 flex flex-wrap items-center gap-2 text-sm">
-        {post.teacher && (
-          <span>
-            {locale === "en" && post.teacher.nameEn
-              ? post.teacher.nameEn
-              : post.teacher.nameJa}
-          </span>
-        )}
-        {post.publishedAt && (
-          <span>
-            {post.publishedAt.toLocaleDateString(
-              locale === "ja" ? "ja-JP" : "en-US",
-              { year: "numeric", month: "long", day: "numeric" }
-            )}
-          </span>
-        )}
-      </div>
-
-      {body && <PostBody body={body} />}
-    </div>
+    <TplTeachingReading
+      locale={data.locale}
+      post={data.post}
+      label={
+        data.kind === "article"
+          ? t.formatLabel.DHARMA_ARTICLE
+          : (dict.common?.blog ?? "")
+      }
+      back={t.backToList.DHARMA_ARTICLE}
+      series={data.kind === "article" ? data.series : undefined}
+    />
   );
 }

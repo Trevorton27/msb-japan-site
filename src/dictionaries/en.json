@@ -484,5 +484,21 @@
     "books": "Books",
     "videos": "Videos",
     "products": "Store"
+  },
+  "tpl": {
+    "skipToContent": "Skip to main content",
+    "mainMenu": "Main menu",
+    "menu": "Menu",
+    "start": "Start Here",
+    "wisdom": "Explore the Teachings",
+    "participate": "Experience in Person",
+    "training": "Structured Learning",
+    "path": "Walking the Buddhist Path",
+    "about": "About MSB Japan",
+    "aboutVision": "MSBJ's Vision",
+    "aboutSangha": "Sangha",
+    "aboutTeachers": "Teachers and Lineage",
+    "aboutCenters": "Our Centers",
+    "utilityMenu": "Site menu"
   }
 }

@@ -21,11 +21,26 @@ const nextConfig: NextConfig = {
   // paths with a file extension, so these are handled here rather than by the
   // admin-managed Redirect table.
   async redirects() {
-    return legacyRedirects.map((r) => ({
-      source: r.fromPath,
-      destination: r.toPath,
-      permanent: true,
-    }));
+    return [
+      ...legacyRedirects.map((r) => ({
+        source: r.fromPath,
+        destination: r.toPath,
+        permanent: true,
+      })),
+      // Template v1: the old single-post indexes of the dharma articles and
+      // MSBJ Link are replaced by real archive pages.
+      ...[
+        ["/ja/teachings/dharma-article", "/ja/blog"],
+        ["/ja/teachings/dharma-articles", "/ja/blog"],
+        ["/en/teachings/dharma-article", "/en/blog"],
+        ["/en/teachings/dharma-articles", "/en/blog"],
+        ["/en/teachings/msbj-link-en", "/en/teachings/msbj-link"],
+      ].map(([source, destination]) => ({
+        source: source!,
+        destination: destination!,
+        permanent: true,
+      })),
+    ];
   },
 };
 

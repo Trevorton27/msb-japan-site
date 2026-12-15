@@ -67,6 +67,7 @@ export async function createEvent(data: EventFormValues) {
   }
 
   revalidatePath("/admin/events");
+  revalidatePublicEvents();
   return { success: true, id: event.id };
 }
 
@@ -103,8 +104,7 @@ export async function updateEvent(id: string, data: EventFormValues) {
   }
 
   revalidatePath("/admin/events");
-  revalidatePath(`/ja/events`);
-  revalidatePath(`/en/events`);
+  revalidatePublicEvents();
   return { success: true };
 }
 
@@ -123,5 +123,14 @@ export async function deleteEvent(id: string) {
   await db.event.delete({ where: { id } });
 
   revalidatePath("/admin/events");
+  revalidatePublicEvents();
   return { success: true };
+}
+
+/** Public pages that list events: /events and /participate (#upcoming). */
+function revalidatePublicEvents() {
+  for (const locale of ["ja", "en"]) {
+    revalidatePath(`/${locale}/events`);
+    revalidatePath(`/${locale}/participate`);
+  }
 }

@@ -78,6 +78,7 @@ export default async function EventsPage({
           locale={locale}
           labels={{
             allModes: dict.events?.allModes ?? "All",
+            filterMode: dict.events?.filterMode,
             online: dict.events?.online ?? "Online",
             inPerson: dict.events?.inPerson ?? "In Person",
             hybrid: dict.events?.hybrid ?? "Hybrid",
