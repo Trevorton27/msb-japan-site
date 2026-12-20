@@ -118,14 +118,6 @@ html.fade-pending .tpl :where(img, h1, h2)[data-fade-in] {
   z-index: 10;
 }
 
-/* English is not set vertically: on /en the home hero heading uses the
-   template's own horizontal (mobile) treatment at every width. */
-.tpl.home:lang(en) .hero-grid h1 {
-  writing-mode: horizontal-tb;
-  min-height: 0;
-  margin-inline: 0;
-  font-size: clamp(1.55rem, 3vw, 2.3rem);
-}
 
 /* Links the app adds to template headings (e.g. book titles) look like the
    template's plain heading text. */
@@ -197,4 +189,63 @@ html.fade-pending .tpl :where(img, h1, h2)[data-fade-in] {
   --border: var(--tpl-line);
   --input: var(--tpl-line);
   --ring: var(--tpl-gold);
+}
+
+/* Approved homepage and start page design refresh. */
+.tpl:is(.home, .start) {
+  --home-card: #e9ecdf;
+  --home-mission-warm: #eee8d9;
+  --home-entry-card: #f1f3e9;
+  --home-entry-hover: #e5eadb;
+}
+.tpl.home .hero-grid h1 {
+  writing-mode: horizontal-tb;
+  min-height: 0;
+  margin: 1rem 0 1.2rem;
+  font-size: clamp(1.65rem, 2.8vw, 2.5rem);
+  line-height: 1.65;
+  letter-spacing: .035em;
+}
+.tpl:is(.home, .start) .missions article,
+.tpl:is(.home, .start) .entry-grid a {
+  background: var(--home-card);
+  border: 0;
+  border-radius: 1rem;
+}
+.tpl:is(.home, .start) .missions article { padding: clamp(1.25rem, 3vw, 2rem); }
+.tpl:is(.home, .start) .missions article + article { background: var(--home-mission-warm); }
+.tpl.home .teacher-portraits,
+.tpl.home .centers { margin-inline: auto; }
+.tpl:is(.home, .start) .entry-grid { gap: 1.25rem; }
+.tpl:is(.home, .start) .entry-grid a {
+  background: var(--home-entry-card);
+  padding: 1.35rem 1.5rem 1.5rem;
+  min-height: 13.5rem;
+  text-align: center;
+  justify-items: center;
+  align-content: start;
+  gap: .7rem;
+}
+.tpl:is(.home, .start) .entry-grid a:hover { background: var(--home-entry-hover); }
+.tpl:is(.home, .start) .entry-lotus {
+  display: block;
+  width: 4rem;
+  height: 3rem;
+  margin-bottom: .25rem;
+}
+.tpl:is(.home, .start) .entry-grid strong { font-weight: 500; font-size: 1.3rem; }
+.tpl:is(.home, .start) .entry-grid .entry-arrow { color: #65734f; }
+.tpl.home .book-grid article { padding: clamp(1rem, 2vw, 1.5rem); }
+.tpl.home .book-grid h3 { font-size: 1.12rem; font-weight: 500; }
+@media (max-width: 43rem) {
+  .tpl.home .hero-grid h1 { font-size: clamp(1.65rem, 5vw, 2.3rem); }
+  .tpl:is(.home, .start) .entry-grid a { min-height: auto; }
+}
+
+.tpl.home:lang(en) .hero-grid h1 { font-size: clamp(1.55rem, 3vw, 2.3rem); }
+
+/* Align attribution with the right edge of the quote text. */
+.tpl .vision-quote figcaption {
+  max-width: 45rem;
+  text-align: right;
 }

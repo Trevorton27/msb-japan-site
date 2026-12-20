@@ -13,6 +13,13 @@ export function TplEntryGrid({
       {entries.map((e) => (
         <li key={e.href}>
           <Link href={`/${locale}${e.href}`}>
+            <img
+              className="entry-lotus"
+              src="/images/tpl/lotus-motif.svg"
+              alt=""
+              width={64}
+              height={48}
+            />
             <strong>{e.title}</strong>
             <span>{e.body}</span>
             <span className="entry-arrow" aria-hidden="true">

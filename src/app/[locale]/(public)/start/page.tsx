@@ -32,7 +32,7 @@ export default async function StartPage({
   const t = startCopy(locale as Locale);
 
   return (
-    <div className="tpl">
+    <div className="tpl start">
       <div className="hero page-hero">
         <div className="wrap page-hero-grid">
           <div>
@@ -70,6 +70,10 @@ export default async function StartPage({
           <p>{t.faq1.a}</p>
           <h3>{t.faq2.q}</h3>
           <p>
+            {t.faq2.beforeEvents}
+            <Link href={`/${locale}/participate#upcoming`}>
+              {t.faq2.eventsLink}
+            </Link>
             {t.faq2.before}
             <Link href={`/${locale}/participate/practice#zazen`}>
               {t.faq2.link}

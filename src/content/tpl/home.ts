@@ -102,7 +102,7 @@ const ja: HomeCopy = {
     {
       name: "タシ・ガチル",
       body: "京都・亀岡の修学センター",
-      img: "/images/tpl/kameoka.jpg",
+      img: "/images/tpl/kameoka-home.jpg",
       alt: "タシ・ガチルの建物",
     },
     {
@@ -191,7 +191,7 @@ const en: HomeCopy = {
     {
       name: "Tashi Gachil",
       body: "Study center in Kameoka, Kyoto",
-      img: "/images/tpl/kameoka.jpg",
+      img: "/images/tpl/kameoka-home.jpg",
       alt: "The Tashi Gachil building",
     },
     {
