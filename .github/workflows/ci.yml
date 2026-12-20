@@ -81,9 +81,7 @@ jobs:
       # Run the db guard before anything touches the database, not only
       # when Playwright starts.
       - name: Check the target database
-        run: >-
-          pnpm exec tsx -e
-          "import('./tests/e2e/db-guard.ts').then(m => m.assertSafeDatabase())"
+        run: pnpm exec tsx scripts/e2e-db-guard.ts
 
       - name: Sync the schema
         run: pnpm exec prisma db push --url "$DATABASE_URL"
