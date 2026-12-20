@@ -21,6 +21,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm tsc --noEmit
+        env:
+          # The default heap ran out on a GitHub runner (PR #3).
+          NODE_OPTIONS: --max-old-space-size=6144
 
   test:
     runs-on: ubuntu-latest
@@ -38,6 +41,23 @@ jobs:
 
   e2e:
     runs-on: ubuntu-latest
+    # Every run writes to the same Neon branch (ci-e2e), so runs must not
+    # overlap. Queue them instead of cancelling a run part-way through.
+    concurrency:
+      group: e2e-database
+      cancel-in-progress: false
+    env:
+      # The disposable Neon ci-e2e branch. Never production, never a Vercel
+      # preview branch. tests/e2e/db-guard.ts checks all three values.
+      DATABASE_URL: ${{ secrets.E2E_DATABASE_URL }}
+      E2E_DB_HOST: ${{ secrets.E2E_DB_HOST }}
+      E2E_FORBIDDEN_DB_HOSTS: ${{ secrets.E2E_FORBIDDEN_DB_HOSTS }}
+      # Test-only admin account, created by the seed on the ci-e2e branch.
+      # Its password is generated fresh for each run (see below).
+      ADMIN_EMAIL: e2e-admin@example.test
+      ADMIN_NAME: E2E Admin
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      AUTH_TRUST_HOST: "true"
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -49,4 +69,33 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
+
+      - name: Generate per-run secrets
+        run: |
+          for name in ADMIN_PASSWORD AUTH_SECRET ENCRYPTION_SECRET; do
+            value="$(openssl rand -hex 32)"
+            echo "::add-mask::$value"
+            echo "$name=$value" >> "$GITHUB_ENV"
+          done
+
+      # Run the db guard before anything touches the database, not only
+      # when Playwright starts.
+      - name: Check the target database
+        run: >-
+          pnpm exec tsx -e
+          "import('./tests/e2e/db-guard.ts').then(m => m.assertSafeDatabase())"
+
+      - name: Sync the schema
+        run: pnpm exec prisma db push --url "$DATABASE_URL"
+
+      - name: Seed
+        run: pnpm exec tsx prisma/seed.ts
+
       - run: pnpm test:e2e
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
