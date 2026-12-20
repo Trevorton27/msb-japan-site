@@ -40,7 +40,8 @@ async function signInAsMember(page: import("@playwright/test").Page) {
   await page.goto(`${BASE}/en/members/sign-in`);
   await page.fill('input[name="email"]', MEMBER_EMAIL);
   await page.fill('input[name="password"]', MEMBER_PASSWORD);
-  await page.getByRole("button", { name: /sign in/i }).click();
+  // Exact: the page also has a "Sign in with Google" button.
+  await page.getByRole("button", { name: "Sign In", exact: true }).click();
   await page.waitForURL(`${BASE}/en/members`, { timeout: 10_000 });
 }
 
@@ -87,7 +88,7 @@ base.describe("Members Portal – Auth & Access", () => {
     const page = await ctx.newPage();
     await page.goto(`${BASE}/en/members/sign-in`);
     await expect(page).not.toHaveURL(/\/admin/, { timeout: 5_000 });
-    await expect(page.getByRole("button", { name: /sign in/i })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Sign In", exact: true })).toBeVisible();
     await ctx.close();
   });
 

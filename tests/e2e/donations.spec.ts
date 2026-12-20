@@ -31,19 +31,11 @@ test.describe("Donations", () => {
     const page = await ctx.newPage();
     await page.goto("/en/donate");
 
-    // Find the recurring toggle/radio
-    const recurringToggle = page
-      .getByRole("radio", { name: /monthly|定期|recurring/i })
-      .or(page.getByRole("button", { name: /monthly|定期/i }))
-      .or(page.locator('input[type="radio"][value="true"], input[type="checkbox"][name="recurring"]'));
-
-    if (await recurringToggle.isVisible({ timeout: 3_000 }).catch(() => false)) {
-      await recurringToggle.click();
-      // UI should update to reflect recurring mode (e.g., "per month" label)
-      await expect(
-        page.getByText(/month|月|recurring|定期/i)
-      ).toBeVisible({ timeout: 3_000 });
-    }
+    const monthly = page.getByRole("radio", { name: "Monthly", exact: true });
+    await monthly.check();
+    await expect(monthly).toBeChecked();
+    // The submit button switches to the monthly wording ("Donate ¥… / mo").
+    await expect(page.getByRole("button", { name: /^Donate ¥[\d,]+ \/ mo$/ })).toBeVisible();
     await ctx.close();
   });
 
