@@ -83,8 +83,13 @@ jobs:
       - name: Check the target database
         run: pnpm exec tsx scripts/e2e-db-guard.ts
 
+      # --accept-data-loss lets the schema replace whatever the ci-e2e copy
+      # holds, including tables this app does not own (analytics_events,
+      # copied from production). Safe only because the db guard step above
+      # has already confirmed this is the disposable ci-e2e branch. Never
+      # use this flag against production.
       - name: Sync the schema
-        run: pnpm exec prisma db push --url "$DATABASE_URL"
+        run: pnpm exec prisma db push --url "$DATABASE_URL" --accept-data-loss
 
       - name: Seed
         run: pnpm exec tsx prisma/seed.ts
