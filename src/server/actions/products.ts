@@ -122,12 +122,29 @@ export async function updateProduct(id: string, data: ProductFormValues) {
   return { success: true };
 }
 
-export async function deleteProduct(id: string) {
+export async function deleteProduct(
+  id: string
+): Promise<{ success: true } | { success: false; reason: "HAS_ORDERS" }> {
   await requirePermission(PERMISSIONS.COMMERCE_MANAGE);
 
-  await db.product.delete({ where: { id } });
+  // Order items keep a reference to the variant they sold, so a product
+  // that has been ordered stays (it can be made inactive instead).
+  const ordered = await db.orderItem.count({
+    where: { variant: { productId: id } },
+  });
+  if (ordered > 0) return { success: false, reason: "HAS_ORDERS" };
+
+  // Cart items also reference variants but are transient: drop them, then
+  // the product (its variants cascade).
+  await db.$transaction([
+    db.cartItem.deleteMany({ where: { variant: { productId: id } } }),
+    db.product.delete({ where: { id } }),
+  ]);
 
   revalidatePath("/admin/products");
+  for (const locale of ["ja", "en"]) {
+    revalidatePath(`/${locale}/shop`, "layout");
+  }
   return { success: true };
 }
 

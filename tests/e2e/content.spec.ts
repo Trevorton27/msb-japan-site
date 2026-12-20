@@ -54,6 +54,19 @@ test.describe("Content CRUD", () => {
     await expect(page.locator("#slugEn")).toHaveValue(SLUG_EN);
   });
 
+  test("3.11a update post saves an edited title", async ({ adminPage: page }) => {
+    test.skip(!postId, "Post was not created in 3.10");
+    // Keeps TITLE_EN as a prefix, so later tests that match it still do.
+    const edited = `${TITLE_EN} edited`;
+    await page.goto(`/admin/content/${postId}`);
+    await page.fill("#titleEn", edited);
+    await page.getByRole("button", { name: "Update Post" }).click();
+    await page.waitForURL(/\/admin\/content$/, { timeout: 10_000 });
+    await expect(page.locator("tr").filter({ hasText: edited })).toBeVisible();
+    await page.goto(`/admin/content/${postId}`);
+    await expect(page.locator("#titleEn")).toHaveValue(edited);
+  });
+
   test("3.12 status action button updates displayed status", async ({ adminPage: page }) => {
     test.skip(!postId, "Post was not created in 3.10");
     await page.goto(`/admin/content/${postId}`);
@@ -93,9 +106,7 @@ test.describe("Content CRUD", () => {
     await ctx.close();
   });
 
-  // The admin edit page has no Delete button: the deleteContentPost server action
-  // exists, but no UI calls it. Re-enable once the button is built.
-  test.fixme("3.13 delete post removes it from the list", async ({ adminPage: page }) => {
+  test("3.13 delete post removes it from the list", async ({ adminPage: page }) => {
     test.skip(!postId, "Post was not created in 3.10");
     await page.goto(`/admin/content/${postId}`);
     const deleteBtn = page.getByRole("button", { name: /delete/i });
