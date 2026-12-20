@@ -331,8 +331,9 @@ Content can also be **Archived** at any point, which removes it from the public 
 
 The content list page provides:
 
-- **Filters** at the top to narrow by type, status, or search by title
-- A table showing title, type, status, author, and last updated date
+- **Filters** at the top to narrow by type, format, status, or search by title. Set the format filter to **Dharma Article** to see the articles listed on the public blog (`/blog`), or to **MSBJ Link** for `/teachings/msbj-link`. **Other** shows posts with no format, such as news posts.
+- A table showing title, type, format, status, author, and last updated date
+- Publishing, archiving or deleting a post updates the public blog and teachings pages straight away
 - Click the **Edit** link to modify any piece of content
 
 ### Creating New Content

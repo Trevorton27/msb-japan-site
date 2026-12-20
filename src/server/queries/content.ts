@@ -1,7 +1,14 @@
 "use server";
 
 import { db } from "@/lib/db";
-import type { ContentType, ContentStatus } from "@prisma/client";
+import type {
+  ContentType,
+  ContentStatus,
+  TeachingFormat,
+} from "@prisma/client";
+
+/** Admin list filter: a teaching format, or NONE for posts without one. */
+export type AdminFormatFilter = TeachingFormat | "NONE";
 
 export async function getPublishedPosts(filters?: {
   type?: ContentType;
@@ -38,11 +45,15 @@ export async function getPostBySlug(slug: string, locale: "ja" | "en") {
 export async function getAllPostsAdmin(filters?: {
   type?: ContentType;
   status?: ContentStatus;
+  format?: AdminFormatFilter;
   search?: string;
 }) {
   const where: Record<string, unknown> = {};
 
   if (filters?.type) where.type = filters.type;
+  if (filters?.format) {
+    where.format = filters.format === "NONE" ? null : filters.format;
+  }
   if (filters?.status) where.status = filters.status;
   if (filters?.search) {
     where.OR = [
