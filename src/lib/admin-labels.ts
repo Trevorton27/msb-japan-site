@@ -49,6 +49,11 @@ const labels = {
     // Content
     newPost: "新規投稿",
     type: "種類",
+    format: "形式",
+    formatDharmaArticle: "ダルマ・アーティクル",
+    formatMsbjLink: "MSBJリンク",
+    formatNone: "その他",
+    allFormats: "すべての形式",
     author: "著者",
     updated: "更新日",
     noContent: "コンテンツはまだありません。",
@@ -227,6 +232,11 @@ const labels = {
 
     newPost: "New Post",
     type: "Type",
+    format: "Format",
+    formatDharmaArticle: "Dharma Article",
+    formatMsbjLink: "MSBJ Link",
+    formatNone: "Other",
+    allFormats: "All Formats",
     author: "Author",
     updated: "Updated",
     noContent: "No content posts yet.",

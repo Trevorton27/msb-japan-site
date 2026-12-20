@@ -1,13 +1,22 @@
 import Link from "next/link";
 import { requirePermission } from "@/lib/auth/rbac";
 import { PERMISSIONS } from "@/lib/auth/permissions";
-import { getAllPostsAdmin } from "@/server/queries/content";
+import {
+  getAllPostsAdmin,
+  type AdminFormatFilter,
+} from "@/server/queries/content";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ContentFilters } from "@/components/admin/content-filters";
 import { getAdminLocale, t } from "@/lib/admin-locale";
 import { getLabels } from "@/lib/admin-labels";
 import type { ContentType, ContentStatus } from "@prisma/client";
+
+const FORMAT_FILTERS: AdminFormatFilter[] = [
+  "DHARMA_ARTICLE",
+  "MSBJ_LINK",
+  "NONE",
+];
 
 const statusColors: Record<string, string> = {
   DRAFT: "bg-gray-100 text-gray-700",
@@ -37,6 +46,7 @@ export default async function AdminContentPage({
     getAllPostsAdmin({
       type: query.type as ContentType | undefined,
       status: query.status as ContentStatus | undefined,
+      format: FORMAT_FILTERS.find((f) => f === query.format),
       search: query.search,
     }),
     getAdminLocale(),
@@ -53,7 +63,7 @@ export default async function AdminContentPage({
         </Link>
       </div>
 
-      <ContentFilters />
+      <ContentFilters labels={l} />
 
       <div className="mt-4 rounded-lg border bg-white">
         <table className="w-full text-sm">
@@ -61,6 +71,7 @@ export default async function AdminContentPage({
             <tr className="border-b text-left text-gray-500">
               <th className="px-4 py-3 font-medium">{l.title}</th>
               <th className="px-4 py-3 font-medium">{l.type}</th>
+              <th className="px-4 py-3 font-medium">{l.format}</th>
               <th className="px-4 py-3 font-medium">{l.status}</th>
               <th className="px-4 py-3 font-medium">{l.author}</th>
               <th className="px-4 py-3 font-medium">{l.updated}</th>
@@ -76,8 +87,18 @@ export default async function AdminContentPage({
                 <td className="px-4 py-3 text-gray-600">
                   {typeLabels[post.type] ?? post.type}
                 </td>
+                <td className="px-4 py-3 text-gray-600">
+                  {post.format === "DHARMA_ARTICLE"
+                    ? l.formatDharmaArticle
+                    : post.format === "MSBJ_LINK"
+                      ? l.formatMsbjLink
+                      : "—"}
+                </td>
                 <td className="px-4 py-3">
-                  <Badge className={statusColors[post.status] ?? ""} variant="secondary">
+                  <Badge
+                    className={statusColors[post.status] ?? ""}
+                    variant="secondary"
+                  >
                     {post.status}
                   </Badge>
                 </td>
@@ -88,7 +109,10 @@ export default async function AdminContentPage({
                   {post.updatedAt.toLocaleDateString(dateFmt)}
                 </td>
                 <td className="px-4 py-3">
-                  <Link href={`/admin/content/${post.id}`} className="text-blue-600 hover:underline">
+                  <Link
+                    href={`/admin/content/${post.id}`}
+                    className="text-blue-600 hover:underline"
+                  >
                     {l.edit}
                   </Link>
                 </td>
@@ -96,7 +120,7 @@ export default async function AdminContentPage({
             ))}
             {posts.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-gray-500">
+                <td colSpan={7} className="px-4 py-8 text-center text-gray-500">
                   {l.noContent}
                 </td>
               </tr>

@@ -2,8 +2,9 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { Input } from "@/components/ui/input";
+import type { AdminLabels } from "@/lib/admin-labels";
 
-export function ContentFilters() {
+export function ContentFilters({ labels }: { labels: AdminLabels }) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -30,6 +31,18 @@ export function ContentFilters() {
         <option value="ARTICLE">Article</option>
         <option value="AUDIO">Audio</option>
         <option value="VIDEO">Video</option>
+      </select>
+
+      <select
+        className="rounded-md border px-3 py-2 text-sm"
+        aria-label={labels.format}
+        value={searchParams.get("format") ?? ""}
+        onChange={(e) => updateFilter("format", e.target.value)}
+      >
+        <option value="">{labels.allFormats}</option>
+        <option value="DHARMA_ARTICLE">{labels.formatDharmaArticle}</option>
+        <option value="MSBJ_LINK">{labels.formatMsbjLink}</option>
+        <option value="NONE">{labels.formatNone}</option>
       </select>
 
       <select

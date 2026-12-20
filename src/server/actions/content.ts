@@ -182,6 +182,7 @@ export async function deleteContentPost(id: string) {
   await requirePermission(PERMISSIONS.CONTENT_EDIT);
   await db.contentPost.delete({ where: { id } });
   revalidatePath("/admin/content");
+  revalidatePublic();
   return { success: true };
 }
 
@@ -204,6 +205,9 @@ export async function updatePostStatus(
 
   await db.contentPost.update({ where: { id }, data });
 
+  // Publishing, archiving or unpublishing changes what /blog and /teachings
+  // list, and those pages are prerendered.
   revalidatePath("/admin/content");
+  revalidatePublic();
   return { success: true };
 }
