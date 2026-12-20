@@ -89,7 +89,7 @@ const ja: AboutCopy = {
       location: "京都・亀岡の修学センター",
       body: "田園風景が広がる京都府亀岡市にある、築100年を超える古民家です。MSB Japanの主な修学拠点として、法話会や月例の勉強会・座禅会を開いています。",
       meaning: "タシ・ガチルは「吉祥なる歓喜の円環」を意味します。",
-      img: "/images/tpl/kameoka.jpg",
+      img: "/images/tpl/kameoka-home.jpg",
       alt: "タシ・ガチルの建物",
     },
     {
@@ -155,7 +155,7 @@ const en: AboutCopy = {
       location: "Study center in Kameoka, Kyoto",
       body: "A traditional farmhouse more than 100 years old, set amid the rural scenery of Kameoka City, Kyoto Prefecture. As MSB Japan's main center for study, it hosts teaching gatherings and monthly study groups and One-Day Meditation Retreats.",
       meaning: "Tashi Gachil means “Auspicious Coil of Joy.”",
-      img: "/images/tpl/kameoka.jpg",
+      img: "/images/tpl/kameoka-home.jpg",
       alt: "The Tashi Gachil building",
     },
     {

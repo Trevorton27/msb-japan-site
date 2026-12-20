@@ -16,7 +16,14 @@ export type StartCopy = {
   entries: HomeCopy["entries"];
   faqTitle: string;
   faq1: { q: string; a: string };
-  faq2: { q: string; before: string; link: string; after: string };
+  faq2: {
+    q: string;
+    beforeEvents: string;
+    eventsLink: string;
+    before: string;
+    link: string;
+    after: string;
+  };
 };
 
 const ja: Omit<StartCopy, "engageTitle" | "engageLead" | "entries"> = {
@@ -41,7 +48,9 @@ const ja: Omit<StartCopy, "engageTitle" | "engageLead" | "entries"> = {
   },
   faq2: {
     q: "参加費やオンライン参加の有無はどこで分かりますか？",
-    before: "催しごとの開催案内をご確認ください。月例座禅会については、",
+    beforeEvents: "催しごとの",
+    eventsLink: "開催案内",
+    before: "をご確認ください。月例座禅会については、",
     link: "座禅会の紹介",
     after: "もご覧いただけます。",
   },
@@ -69,8 +78,10 @@ const en: typeof ja = {
   },
   faq2: {
     q: "Where can I find out about fees and whether I can join online?",
+    beforeEvents: "Please check the ",
+    eventsLink: "announcement for each gathering",
     before:
-      "Please check the announcement for each gathering. For the monthly One-Day Meditation Retreat, you can also read the ",
+      ". For the monthly One-Day Meditation Retreat, you can also read the ",
     link: "introduction to the One-Day Meditation Retreat",
     after: ".",
   },

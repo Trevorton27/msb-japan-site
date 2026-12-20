@@ -114,7 +114,7 @@ export function PullQuote({
     >
       {children}
       {attribution && (
-        <footer className="text-charcoal-500 mt-3 text-sm tracking-wide">
+        <footer className="text-charcoal-500 mt-3 text-right text-sm tracking-wide">
           {attribution}
         </footer>
       )}

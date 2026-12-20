@@ -49,6 +49,9 @@ export default async function HomePage({
     getCurrentDharmaMessage(),
   ]);
   const en = locale === "en";
+  const heroLines = en
+    ? t.heroLines
+    : t.heroLines.flatMap((line) => line.split(/(?<=、)/));
 
   const quote = dharmaMessage
     ? en
@@ -73,8 +76,9 @@ export default async function HomePage({
           <div>
             <p className="eyebrow">{t.eyebrow}</p>
             <h1>
-              <span>{t.heroLines[0]}</span>
-              <span>{t.heroLines[1]}</span>
+              {heroLines.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
             </h1>
             <p>{t.heroLead}</p>
             <Link href={href("/about#vision")}>{t.heroLink}</Link>
