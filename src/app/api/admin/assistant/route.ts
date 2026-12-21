@@ -34,6 +34,17 @@ export type AssistantStreamEvent =
 
 let client: Anthropic | null = null;
 
+/** Bad key or no credits: retrying won't help, an administrator has to act. */
+function isAccountError(error: unknown): boolean {
+  if (error instanceof Anthropic.AuthenticationError) return true;
+  if (!(error instanceof Anthropic.APIError)) return false;
+  // An empty balance arrives as a generic 400 invalid_request_error, so the
+  // message is the only way to tell it from a malformed request.
+  return (
+    error.status === 402 || /credit balance is too low/i.test(error.message)
+  );
+}
+
 export async function POST(request: Request) {
   const session = await auth();
   const user = session?.user;
@@ -126,8 +137,11 @@ export async function POST(request: Request) {
             locale === "ja"
               ? "アシスタントが混み合っています。少し待ってから再度お試しください。"
               : "The assistant is busy right now. Please wait a moment and try again.";
-        } else if (error instanceof Anthropic.AuthenticationError) {
-          message = "The assistant's API key is invalid. Please contact the site administrator.";
+        } else if (isAccountError(error)) {
+          message =
+            locale === "ja"
+              ? "アシスタントのAPIアカウントに問題があるため、現在ご利用いただけません。サイト管理者にご連絡ください。"
+              : "The assistant is unavailable because its API account needs attention. Please contact the site administrator.";
         }
         send({ type: "error", message });
       } finally {
