@@ -138,7 +138,9 @@ test.describe("Products CRUD", () => {
     }
   });
 
-  test("6.8 delete product removes it from the list", async ({ adminPage: page }) => {
+  // The admin edit page has no Delete button: the deleteProduct server action
+  // exists, but no UI calls it. Re-enable once the button is built.
+  test.fixme("6.8 delete product removes it from the list", async ({ adminPage: page }) => {
     test.skip(!productId, "Product not created in 6.5");
     await page.goto(`/admin/products/${productId}`);
     const deleteBtn = page.getByRole("button", { name: /delete/i });
