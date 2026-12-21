@@ -97,11 +97,16 @@ function baseColumns(p: z.infer<typeof contentPostSchema>) {
   >;
 }
 
+// Route patterns, not URLs: with "layout", revalidatePath matches the file
+// structure, so "/ja/blog" would match nothing. One pattern covers both
+// locales and every page beneath (lists and article pages).
+const PUBLIC_CONTENT_ROUTES = [
+  "/[locale]/(public)/blog",
+  "/[locale]/(public)/teachings",
+] as const;
+
 function revalidatePublic() {
-  for (const locale of ["ja", "en"]) {
-    revalidatePath(`/${locale}/teachings`, "layout");
-    revalidatePath(`/${locale}/blog`, "layout");
-  }
+  for (const route of PUBLIC_CONTENT_ROUTES) revalidatePath(route, "layout");
 }
 
 export type ContentPostFormValues = z.infer<typeof contentPostSchema>;

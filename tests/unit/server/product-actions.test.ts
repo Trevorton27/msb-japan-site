@@ -1,4 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import { existsSync } from "node:fs";
+import path from "node:path";
 
 // A product whose variants were ever ordered must not be deleted: order
 // items reference the variant with no cascade. Otherwise its cart items go
@@ -57,7 +59,13 @@ describe("deleteProduct", () => {
     expect(productDelete).toHaveBeenCalledWith({ where: { id: "prod_1" } });
     expect(transaction).toHaveBeenCalledOnce();
     expect(revalidatePath).toHaveBeenCalledWith("/admin/products");
-    expect(revalidatePath).toHaveBeenCalledWith("/ja/shop", "layout");
-    expect(revalidatePath).toHaveBeenCalledWith("/en/shop", "layout");
+    // A route pattern: "/ja/shop" with "layout" would match nothing.
+    expect(revalidatePath).toHaveBeenCalledWith(
+      "/[locale]/(public)/shop",
+      "layout"
+    );
+    expect(existsSync(path.join("src/app", "/[locale]/(public)/shop"))).toBe(
+      true
+    );
   });
 });

@@ -47,7 +47,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "pnpm dev",
+    // CI builds first (see .github/workflows/ci.yml) and tests the
+    // production server, which caches pages like the live site does.
+    command: process.env.CI ? "pnpm start" : "pnpm dev",
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
   },

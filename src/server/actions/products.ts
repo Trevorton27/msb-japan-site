@@ -5,6 +5,10 @@ import { requirePermission } from "@/lib/auth/rbac";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 import { revalidatePath } from "next/cache";
 
+// A route pattern, not a URL (see revalidatePublic in ./content): covers
+// /ja|en/shop and every product page beneath it.
+const SHOP_ROUTE = "/[locale]/(public)/shop";
+
 export interface ProductFormValues {
   slugJa: string;
   slugEn?: string;
@@ -56,6 +60,7 @@ export async function createProduct(data: ProductFormValues) {
   });
 
   revalidatePath("/admin/products");
+  revalidatePath(SHOP_ROUTE, "layout");
   return { success: true };
 }
 
@@ -119,6 +124,7 @@ export async function updateProduct(id: string, data: ProductFormValues) {
 
   revalidatePath("/admin/products");
   revalidatePath(`/admin/products/${id}`);
+  revalidatePath(SHOP_ROUTE, "layout");
   return { success: true };
 }
 
@@ -142,9 +148,7 @@ export async function deleteProduct(
   ]);
 
   revalidatePath("/admin/products");
-  for (const locale of ["ja", "en"]) {
-    revalidatePath(`/${locale}/shop`, "layout");
-  }
+  revalidatePath(SHOP_ROUTE, "layout");
   return { success: true };
 }
 

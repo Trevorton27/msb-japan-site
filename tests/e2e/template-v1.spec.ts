@@ -25,13 +25,15 @@ test.describe("Template v1 routes", () => {
     await page.goto("/ja/blog");
     // Only dharma articles redirect. Legacy blog posts, listed in the news
     // section ([data-tpl-extra]), have no format and stay on /teachings.
-    const href = await page
+    const article = page
       .locator(
         "xpath=//main//a[starts-with(@href, '/ja/blog/')][not(ancestor::*[@data-tpl-extra])]"
       )
-      .first()
-      .getAttribute("href")
-      .catch(() => null);
+      .first();
+    // count() doesn't wait: getAttribute would wait for a link until the
+    // test timed out on a database without template teachings.
+    const href =
+      (await article.count()) > 0 ? await article.getAttribute("href") : null;
     test.skip(!href, "Template teachings not imported in this database");
     const slug = href!.split("/").pop()!;
     // The public layout streams, so the redirect arrives as a meta refresh
