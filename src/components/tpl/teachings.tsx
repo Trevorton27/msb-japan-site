@@ -42,7 +42,7 @@ export function TplTeachingArchive({
   thumbnails?: boolean;
 }) {
   return (
-    <ul className="teaching-archive">
+    <ul className={thumbnails ? "teaching-archive dharma-archive" : "teaching-archive"}>
       {posts.map((p) => (
         <li key={p.id}>
           <article>
@@ -141,7 +141,7 @@ export function TplTeachingArticle({
   ].join("\n");
   return (
     <article
-      className="teaching-reading"
+      className={post.format === "DHARMA_ARTICLE" ? "teaching-reading dharma-reading" : "teaching-reading"}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

@@ -68,19 +68,29 @@ export async function getTeachingBySlug(
   });
 }
 
-/** Published posts that are not template teachings (legacy pages, audio, video). */
-export async function getOtherPublishedPosts(
-  locale: Locale,
-  types: Prisma.ContentPostWhereInput["type"]
-) {
+/** Published announcements, newest first. CMS stores these as unformatted BLOG posts. */
+export async function getPublishedNews(locale: Locale, limit?: number) {
   return db.contentPost.findMany({
+    where: { ...published(locale), type: "BLOG", format: null },
+    orderBy: [
+      { publishedAt: { sort: "desc", nulls: "last" } },
+      { createdAt: "desc" },
+      { slugJa: "asc" },
+    ],
+    take: limit,
+  });
+}
+
+export async function getNewsBySlug(slug: string, locale: Locale) {
+  return db.contentPost.findFirst({
     where: {
-      ...(locale === "en" ? { titleEn: { not: null } } : {}),
-      status: "PUBLISHED",
+      ...published(locale),
+      type: "BLOG",
       format: null,
-      type: types,
+      ...(locale === "en"
+        ? { OR: [{ slugEn: slug }, { slugJa: slug }] }
+        : { slugJa: slug }),
     },
-    orderBy: { publishedAt: "desc" },
   });
 }
 

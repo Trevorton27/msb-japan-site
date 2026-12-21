@@ -26,7 +26,7 @@ export function ContentFilters({ labels }: { labels: AdminLabels }) {
         onChange={(e) => updateFilter("type", e.target.value)}
       >
         <option value="">All Types</option>
-        <option value="BLOG">Blog</option>
+        <option value="BLOG">News / お知らせ</option>
         <option value="TEACHING">Teaching</option>
         <option value="ARTICLE">Article</option>
         <option value="AUDIO">Audio</option>

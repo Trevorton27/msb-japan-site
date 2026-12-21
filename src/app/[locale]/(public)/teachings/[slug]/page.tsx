@@ -29,7 +29,7 @@ export async function generateMetadata({
     title: `${title} — MSB Japan`,
     // Template teachings redirect to their own page (see below); point
     // crawlers there too.
-    ...(post.format
+    ...(post.format || post.type === "BLOG"
       ? { alternates: { canonical: contentPostPath(locale, post) } }
       : {}),
   };
@@ -49,7 +49,7 @@ export default async function TeachingDetailPage({
   if (!post) notFound();
   // Template teachings (dharma articles, MSBJ Link) have their own pages;
   // send this duplicate URL there.
-  if (post.format) permanentRedirect(contentPostPath(locale, post));
+  if (post.format || post.type === "BLOG") permanentRedirect(contentPostPath(locale, post));
 
   const dict = await getDictionary(locale as Locale);
 

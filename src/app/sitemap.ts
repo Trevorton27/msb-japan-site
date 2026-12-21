@@ -30,6 +30,7 @@ const staticPages = [
   "/teachings",
   "/teachings/msbj-link",
   "/blog",
+  "/news",
   "/books",
   "/videos",
   "/contact",
@@ -84,7 +85,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const teachings = await db.contentPost.findMany({
     where: {
       status: "PUBLISHED",
-      OR: [{ type: "TEACHING" }, { format: { not: null } }],
+      OR: [{ type: "TEACHING" }, { type: "BLOG" }, { format: { not: null } }],
       AND: [
         { OR: [{ publishedAt: { lte: new Date() } }, { publishedAt: null }] },
       ],
@@ -106,7 +107,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const locale of locales) {
       if (
         locale === "en" &&
-        teaching.format &&
+        (teaching.format || teaching.type === "BLOG") &&
         !(teaching.titleEn && teaching.bodyEn)
       ) {
         continue;

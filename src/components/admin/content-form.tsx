@@ -189,7 +189,7 @@ export function ContentForm({
               className="mt-1 w-full rounded-md border px-3 py-2 text-sm"
               defaultValue={initialData?.type ?? "BLOG"}
             >
-              <option value="BLOG">Blog</option>
+              <option value="BLOG">News / お知らせ</option>
               <option value="TEACHING">Teaching</option>
               <option value="ARTICLE">Article</option>
               <option value="AUDIO">Audio</option>

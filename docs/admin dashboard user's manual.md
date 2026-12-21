@@ -301,7 +301,7 @@ This section manages all written content on the site -- blog posts, teachings, a
 
 | Type | Description |
 |------|-------------|
-| **Blog** | General blog posts and news |
+| **News / お知らせ** | Announcements, displayed on the News archive and latest two on the homepage when published (existing Blog records are retained). Leave teaching format unset. |
 | **Teaching** | Dharma teachings and talks |
 | **Article** | Long-form articles |
 | **Audio** | Audio recordings (talks, guided meditations, etc.) |
@@ -352,7 +352,7 @@ The content list page provides:
 | Excerpt (EN) | No | A short summary in English |
 | Body (JA) | No | The full content in Japanese |
 | Body (EN) | No | The full content in English |
-| Type | Yes | Blog, Teaching, Article, Audio, or Video |
+| Type | Yes | News, Teaching, Article, Audio, or Video |
 | Status | Yes | Draft, Review, Approved, Scheduled, or Published |
 | Teacher/Author | No | Select the teacher or author |
 | Image URL | No | A link to the featured image |

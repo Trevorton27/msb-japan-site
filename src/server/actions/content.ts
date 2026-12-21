@@ -102,10 +102,12 @@ function baseColumns(p: z.infer<typeof contentPostSchema>) {
 // locales and every page beneath (lists and article pages).
 const PUBLIC_CONTENT_ROUTES = [
   "/[locale]/(public)/blog",
+  "/[locale]/(public)/news",
   "/[locale]/(public)/teachings",
 ] as const;
 
 function revalidatePublic() {
+  revalidatePath("/[locale]/(public)", "page");
   for (const route of PUBLIC_CONTENT_ROUTES) revalidatePath(route, "layout");
 }
 
