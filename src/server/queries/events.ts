@@ -2,11 +2,16 @@
 
 import { db } from "@/lib/db";
 import type { EventMode } from "@prisma/client";
+import {
+  PROGRAM_EVENT_SERIES,
+  newProgramSeriesId,
+} from "@/lib/event-series";
 
 export async function getPublishedEvents(filters?: {
   mode?: EventMode;
   beginnerFriendly?: boolean;
   upcoming?: boolean;
+  seriesSlug?: string;
 }) {
   const where: Record<string, unknown> = {
     status: "PUBLISHED",
@@ -19,6 +24,10 @@ export async function getPublishedEvents(filters?: {
 
   if (filters?.beginnerFriendly) {
     where.beginnerFriendly = true;
+  }
+
+  if (filters?.seriesSlug) {
+    where.series = { slugJa: filters.seriesSlug };
   }
 
   if (filters?.upcoming !== false) {
@@ -105,4 +114,21 @@ export async function getEventDetailsById(id: string) {
 
 export async function getVenues() {
   return db.venue.findMany({ orderBy: { nameJa: "asc" } });
+}
+
+export async function getEventSeriesOptions() {
+  const series = await db.eventSeries.findMany({
+    select: { id: true, slugJa: true, titleJa: true, titleEn: true },
+    orderBy: { titleJa: "asc" },
+  });
+
+  const programs = PROGRAM_EVENT_SERIES.map((program) => ({
+    ...program,
+    id: series.find((item) => item.slugJa === program.slugJa)?.id ??
+      newProgramSeriesId(program.slugJa),
+  }));
+  const others = series.filter(
+    (item) => !PROGRAM_EVENT_SERIES.some((program) => program.slugJa === item.slugJa)
+  );
+  return [...programs, ...others];
 }

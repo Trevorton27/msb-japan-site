@@ -25,9 +25,7 @@ type Strings = {
   shedraLink: string;
   practiceTitle: string;
   practice: string;
-  practiceLink: string;
   zazenLink: string;
-  linkSep: string;
   onlineTitle: string;
   online: string;
   onlineLink: string;
@@ -53,9 +51,7 @@ const ja: Strings = {
   shedraLink: "シェダについて",
   practiceTitle: "瞑想と実践",
   practice: "瞑想を通して気づきを育て、日々の暮らしに生かします。",
-  practiceLink: "瞑想と実践について",
   zazenLink: "月例座禅会",
-  linkSep: "　",
   onlineTitle: "体系的に学ぶ",
   online:
     "オンラインで仏教の全体像を学びたい方へ、系譜オンライントレーニングをご案内します。",
@@ -84,9 +80,7 @@ const en: Strings = {
   practiceTitle: "Meditation and Practice",
   practice:
     "Through meditation, we cultivate awareness and bring it into daily life.",
-  practiceLink: "About meditation and practice",
   zazenLink: "Monthly One-Day Meditation Retreat",
-  linkSep: " ",
   onlineTitle: "Structured Learning",
   online:
     "For those who want to learn the whole picture of Buddhism online, we offer the Online Lineage Course.",
@@ -128,7 +122,7 @@ export function participateCopy(locale: Locale, events: ReactNode): TplPage {
           {
             kind: "related",
             links: [
-              { label: t.japanLink, href: "/participate#japan" },
+              { label: t.japanLink, href: "/participate/japan" },
               {
                 label: t.nssLink,
                 href: "/participate/nyingma-summer-seminar",
@@ -143,12 +137,8 @@ export function participateCopy(locale: Locale, events: ReactNode): TplPage {
         blocks: [
           { kind: "p", parts: [t.practice] },
           {
-            kind: "links",
-            sep: t.linkSep,
-            links: [
-              { label: t.practiceLink, href: "/participate/practice" },
-              { label: t.zazenLink, href: "/participate/practice#zazen" },
-            ],
+            kind: "link",
+            link: { label: t.zazenLink, href: "/participate/practice#zazen" },
           },
         ],
       },
@@ -166,7 +156,13 @@ export function participateCopy(locale: Locale, events: ReactNode): TplPage {
       {
         id: "japan",
         title: t.japanTitle,
-        blocks: [{ kind: "p", parts: [t.japan] }],
+        blocks: [
+          { kind: "p", parts: [t.japan] },
+          {
+            kind: "link",
+            link: { label: t.japanLink, href: "/participate/japan" },
+          },
+        ],
       },
     ],
   };

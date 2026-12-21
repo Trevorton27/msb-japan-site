@@ -120,7 +120,7 @@ export default async function HomePage({
             ))}
           </div>
           <p>
-            <Link className="text-link" href={href("/participate#japan")}>
+            <Link className="text-link" href={href("/participate/japan")}>
               {t.teachersLink} <Arrow />
             </Link>
           </p>

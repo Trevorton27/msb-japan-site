@@ -13,9 +13,10 @@ import {
 
 interface EventFormProps {
   initialData?: EventFormValues & { id?: string };
+  seriesOptions: { id: string; titleJa: string; titleEn: string | null }[];
 }
 
-export function EventForm({ initialData }: EventFormProps) {
+export function EventForm({ initialData, seriesOptions }: EventFormProps) {
   const router = useRouter();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -52,6 +53,7 @@ export function EventForm({ initialData }: EventFormProps) {
       registrationClosesAt:
         (formData.get("registrationClosesAt") as string) || undefined,
       venueId: (formData.get("venueId") as string) || undefined,
+      seriesId: (formData.get("seriesId") as string) || undefined,
       onlineUrl: (formData.get("onlineUrl") as string) || undefined,
       imageUrl: (formData.get("imageUrl") as string) || undefined,
       recurrenceRule: (formData.get("recurrenceRule") as string) || undefined,
@@ -121,6 +123,24 @@ export function EventForm({ initialData }: EventFormProps) {
               defaultValue={initialData?.slugEn}
             />
           </div>
+        </div>
+
+        <div>
+          <Label htmlFor="seriesId">Event Series / イベントシリーズ</Label>
+          <select
+            id="seriesId"
+            name="seriesId"
+            defaultValue={initialData?.seriesId ?? ""}
+            className="mt-1 w-full rounded-md border px-3 py-2 text-sm"
+          >
+            <option value="">No series / 指定なし</option>
+            {seriesOptions.map((series) => (
+              <option key={series.id} value={series.id}>
+                {series.titleJa}
+                {series.titleEn ? ` / ${series.titleEn}` : ""}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div>

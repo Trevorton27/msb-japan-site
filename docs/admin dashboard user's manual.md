@@ -217,6 +217,7 @@ The events list shows a table with:
 |-------|-----------|-------------|
 | Title (JA) | Yes | The event title in Japanese |
 | Title (EN) | No | The event title in English |
+| Event Series | No | Select the series for the monthly Tashi Gachil retreat, visits to Japan, shedra, or Nyingma Summer Seminar. Upcoming public published events appear on the corresponding program page as well as the event listings. Edit older events to assign the appropriate series. |
 | Slug (JA) | Yes | A URL-friendly version of the title (e.g., "summer-retreat-2026"). Used in the event's web address. Use lowercase letters, numbers, and hyphens only. |
 | Slug (EN) | No | English version of the slug |
 | Description (JA) | No | Full description in Japanese |

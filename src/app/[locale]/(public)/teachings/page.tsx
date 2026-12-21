@@ -1,20 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getDictionary } from "@/lib/i18n/dictionaries";
 import { isValidLocale, type Locale } from "@/lib/i18n/config";
-import { getOtherPublishedPosts, getTopics } from "@/server/queries/teachings";
+import { getTopics } from "@/server/queries/teachings";
 import { teachingsCopy } from "@/content/tpl/teachings";
 import { TplPageHero } from "@/components/tpl/simple-page";
 
 // Template v1 "教えに触れる" landing (site/wisdom.html). Topics are Topic rows.
-// Other published posts (legacy pages, audio, video) stay listed after the
-// template sections (data-tpl-extra) and keep their /teachings/[slug] pages.
 
 type Props = { params: Promise<{ locale: string }> };
-
-// Legacy index posts replaced by /blog and /teachings/msbj-link.
-const SUPERSEDED = new Set(["dharma-article", "msbj-link"]);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -27,15 +21,8 @@ export default async function TeachingsPage({ params }: Props) {
   if (!isValidLocale(locale)) notFound();
   const en = locale === "en";
   const t = teachingsCopy(locale as Locale).landing;
-  const dict = await getDictionary(locale as Locale);
-  const [topics, others] = await Promise.all([
-    getTopics(),
-    getOtherPublishedPosts(locale, {
-      in: ["TEACHING", "ARTICLE", "AUDIO", "VIDEO"],
-    }),
-  ]);
+  const topics = await getTopics();
   const href = (path: string) => `/${locale}${path}`;
-  const otherPosts = others.filter((p) => !SUPERSEDED.has(p.slugJa));
 
   return (
     <div className="tpl">
@@ -86,25 +73,6 @@ export default async function TeachingsPage({ params }: Props) {
             ))}
           </ul>
         </section>
-        {otherPosts.length > 0 && (
-          <section id="other" data-tpl-extra="">
-            <h2>{dict.common?.teachings}</h2>
-            <ul className="related">
-              {otherPosts.map((p) => (
-                <li key={p.id}>
-                  <Link
-                    href={href(
-                      `/teachings/${en ? (p.slugEn ?? p.slugJa) : p.slugJa}`
-                    )}
-                  >
-                    {en ? p.titleEn : p.titleJa}{" "}
-                    <span aria-hidden="true">↗</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
       </div>
     </div>
   );
