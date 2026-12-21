@@ -50,7 +50,7 @@ export function ContentForm({
       imageUrl: (fd.get("imageUrl") as string) || undefined,
       mediaUrl: (fd.get("mediaUrl") as string) || undefined,
       scheduledAt: (fd.get("scheduledAt") as string) || undefined,
-      format: (fd.get("format") as ContentPostFormValues["format"]) || "",
+      format: fd.get("format") as ContentPostFormValues["format"],
       displayDate: (fd.get("displayDate") as string) || "",
       talkDate: (fd.get("talkDate") as string) || "",
       issueNumber: (fd.get("issueNumber") as string) || "",
@@ -180,6 +180,32 @@ export function ContentForm({
       <fieldset className="space-y-4 rounded-lg border p-4">
         <legend className="px-2 text-sm font-semibold">Metadata</legend>
 
+        <div>
+          <Label htmlFor="format">Format / 形式 *</Label>
+          <select
+            id="format"
+            name="format"
+            required
+            className={selectClass}
+            defaultValue={initialData?.format ?? ""}
+          >
+            <option value="" disabled>
+              Select a format
+            </option>
+            <option value="DHARMA_ARTICLE">
+              Dharma Article / ダルマ・アーティクル
+            </option>
+            <option value="MSBJ_LINK">MSBJ Link / MSBJリンク</option>
+            <option value="OTHER">Other / その他</option>
+          </select>
+          <p className="text-muted-foreground mt-1 text-xs">
+            Dharma Articles are listed on /blog and MSBJ Link on
+            /teachings/msbj-link. Other posts are listed on /blog when the type
+            is Blog, and under その他 / Other on /teachings for every other
+            type.
+          </p>
+        </div>
+
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
             <Label htmlFor="type">Type *</Label>
@@ -267,25 +293,11 @@ export function ContentForm({
           Teaching (dharma article / MSBJ Link)
         </legend>
         <p className="text-muted-foreground text-xs">
-          Set a format to list this post on /blog (Dharma Article) or
-          /teachings/msbj-link (MSBJ Link). Topics place it on the topic pages.
-          Leave everything empty for other posts.
+          Optional details for teachings. Topics place the post on the topic
+          pages.
         </p>
 
-        <div className="grid gap-4 sm:grid-cols-3">
-          <div>
-            <Label htmlFor="format">Format</Label>
-            <select
-              id="format"
-              name="format"
-              className={selectClass}
-              defaultValue={initialData?.format ?? ""}
-            >
-              <option value="">None</option>
-              <option value="DHARMA_ARTICLE">Dharma Article</option>
-              <option value="MSBJ_LINK">MSBJ Link</option>
-            </select>
-          </div>
+        <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <Label htmlFor="displayDate">Display date</Label>
             <Input

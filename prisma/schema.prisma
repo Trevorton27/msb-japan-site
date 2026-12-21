@@ -314,8 +314,10 @@ model ContentPost {
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
 
+  // Required by the content actions. Nullable only for rows saved before OTHER
+  // existed; code treats null as OTHER (src/lib/content-format.ts).
+  format         TeachingFormat? @default(OTHER)
   // Template v1 teaching fields (all optional; see docs/template-v1-route-map.md).
-  format         TeachingFormat?
   displayDate    DateTime?       @db.Date // date shown on listings and used for sorting
   talkDate       DateTime?       @db.Date // original talk date, when known
   issueNumber    Int? // MSBJ Link issue number (not unique: issues can repeat)
@@ -342,6 +344,7 @@ model ContentPost {
 enum TeachingFormat {
   DHARMA_ARTICLE
   MSBJ_LINK
+  OTHER // その他: any post outside the formats above
 }
 
 // The seven template v1 teaching topics. One primary topic per post (a column

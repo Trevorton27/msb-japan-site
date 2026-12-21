@@ -24,7 +24,7 @@ test.describe("Template v1 routes", () => {
   }) => {
     await page.goto("/ja/blog");
     // Only dharma articles redirect. Legacy blog posts, listed in the news
-    // section ([data-tpl-extra]), have no format and stay on /teachings.
+    // section ([data-tpl-extra]), have the OTHER format and stay on /teachings.
     const article = page
       .locator(
         "xpath=//main//a[starts-with(@href, '/ja/blog/')][not(ancestor::*[@data-tpl-extra])]"

@@ -4,7 +4,8 @@
 import { test, expect } from "./fixtures";
 
 const TS = Date.now();
-const SLUG_JA = `test-kyoshi-${TS}`;
+// Non-ASCII on purpose: the page receives it percent-encoded.
+const SLUG_JA = `テスト教え-${TS}`;
 const SLUG_EN = `test-teaching-${TS}`;
 const TITLE_JA = `テスト教え ${TS}`;
 const TITLE_EN = `Test Teaching ${TS}`;
@@ -17,6 +18,7 @@ async function fillContentForm(
   await page.fill("#titleEn", opts.titleEn);
   await page.fill("#slugJa", opts.slugJa);
   await page.fill("#slugEn", opts.slugEn);
+  await page.selectOption("#format", "OTHER");
   await page.selectOption('select[name="type"]', "TEACHING");
   await page.selectOption('select[name="status"]', opts.status);
 }
@@ -52,6 +54,7 @@ test.describe("Content CRUD", () => {
     await expect(page.locator("#titleEn")).toHaveValue(TITLE_EN);
     await expect(page.locator("#slugJa")).toHaveValue(SLUG_JA);
     await expect(page.locator("#slugEn")).toHaveValue(SLUG_EN);
+    await expect(page.locator("#format")).toHaveValue("OTHER");
   });
 
   test("3.11a update post saves an edited title", async ({ adminPage: page }) => {
@@ -103,6 +106,16 @@ test.describe("Content CRUD", () => {
     const page = await ctx.newPage();
     await page.goto(`/en/teachings/${SLUG_EN}`);
     await expect(page.locator("h1")).toContainText(TITLE_EN, { timeout: 10_000 });
+    await ctx.close();
+  });
+
+  test("3.16a a post with a Japanese slug opens from the Other list", async ({ browser }) => {
+    test.skip(!postId, "Post not created");
+    const ctx = await browser.newContext();
+    const page = await ctx.newPage();
+    await page.goto("/ja/teachings");
+    await page.locator("#other").getByRole("link", { name: TITLE_JA }).click();
+    await expect(page.locator("h1")).toHaveText(TITLE_JA, { timeout: 10_000 });
     await ctx.close();
   });
 

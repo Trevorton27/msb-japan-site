@@ -6,6 +6,7 @@
 // Topic titles, prompts and scopes are Topic rows; teachings are ContentPosts.
 import type { Locale } from "@/lib/i18n/config";
 import type { TeachingFormat } from "@prisma/client";
+import type { ArchiveFormat } from "@/lib/content-format";
 import type { TplHero, TplLink } from "@/components/tpl/simple-page";
 
 export type TeachingsCopy = {
@@ -21,7 +22,7 @@ export type TeachingsCopy = {
   topic: { listTitle: string; otherTopics: string; back: TplLink };
   msbjLink: { hero: TplHero; listTitle: string; intro: string; back: TplLink };
   dharma: { hero: TplHero; back: TplLink };
-  backToList: Record<TeachingFormat, TplLink>;
+  backToList: Record<ArchiveFormat, TplLink>;
   series: {
     aria: (title: string) => string;
     position: (title: string, n: number, total: number) => string;
@@ -34,6 +35,7 @@ const ja: TeachingsCopy = {
   formatLabel: {
     DHARMA_ARTICLE: "ダルマ・アーティクル",
     MSBJ_LINK: "MSBJリンク",
+    OTHER: "その他", // app addition, not in the template
   },
   landing: {
     hero: {
@@ -110,7 +112,11 @@ const ja: TeachingsCopy = {
 };
 
 const en: TeachingsCopy = {
-  formatLabel: { DHARMA_ARTICLE: "Dharma Article", MSBJ_LINK: "MSBJ Link" },
+  formatLabel: {
+    DHARMA_ARTICLE: "Dharma Article",
+    MSBJ_LINK: "MSBJ Link",
+    OTHER: "Other",
+  },
   landing: {
     hero: {
       titleLines: ["Explore the Teachings"],

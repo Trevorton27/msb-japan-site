@@ -4,6 +4,8 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { isValidLocale } from "@/lib/i18n/config";
 import { notFound, permanentRedirect } from "next/navigation";
+import { isOtherFormat } from "@/lib/content-format";
+import { decodeSlug } from "@/lib/slug-param";
 import { contentPostPath } from "@/lib/content-path";
 import { getPostBySlug } from "@/server/queries/content";
 import { MetaList } from "@/components/public/editorial";
@@ -22,14 +24,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isValidLocale(locale)) return {};
-  const post = await getPostBySlug(slug, locale as "ja" | "en");
+  const post = await getPostBySlug(decodeSlug(slug), locale as "ja" | "en");
   if (!post) return {};
   const title = locale === "en" && post.titleEn ? post.titleEn : post.titleJa;
   return {
     title: `${title} — MSB Japan`,
     // Template teachings redirect to their own page (see below); point
     // crawlers there too.
-    ...(post.format
+    ...(!isOtherFormat(post.format)
       ? { alternates: { canonical: contentPostPath(locale, post) } }
       : {}),
   };
@@ -43,11 +45,12 @@ export default async function TeachingDetailPage({
   const { locale, slug } = await params;
   if (!isValidLocale(locale)) notFound();
 
-  const post = await getPostBySlug(slug, locale as "ja" | "en");
+  const post = await getPostBySlug(decodeSlug(slug), locale as "ja" | "en");
   if (!post) notFound();
   // Template teachings (dharma articles, MSBJ Link) have their own pages;
   // send this duplicate URL there.
-  if (post.format) permanentRedirect(contentPostPath(locale, post));
+  if (!isOtherFormat(post.format))
+    permanentRedirect(contentPostPath(locale, post));
 
   const dict = await getDictionary(locale as Locale);
 

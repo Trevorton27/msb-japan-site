@@ -3,6 +3,7 @@
 import { db } from "@/lib/db";
 import { requirePermission, getCurrentUser } from "@/lib/auth/rbac";
 import { PERMISSIONS } from "@/lib/auth/permissions";
+import { CONTENT_FORMATS } from "@/lib/content-format";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 
@@ -28,8 +29,9 @@ const contentPostSchema = z.object({
   imageUrl: z.string().url().optional().or(z.literal("")),
   mediaUrl: z.string().url().optional().or(z.literal("")),
   scheduledAt: z.string().optional(),
+  // Every post needs a format; OTHER covers posts outside the archives.
+  format: z.enum(CONTENT_FORMATS),
   // Template v1 teaching fields (all optional; "" clears a value).
-  format: z.enum(["DHARMA_ARTICLE", "MSBJ_LINK"]).optional().or(z.literal("")),
   displayDate: z
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/)
@@ -61,7 +63,6 @@ function teachingColumns(p: z.infer<typeof contentPostSchema>) {
   const date = (v?: string) => (v ? new Date(`${v}T00:00:00Z`) : null);
   const int = (v?: string) => (v ? Number(v) : null);
   return {
-    format: p.format || null,
     displayDate: date(p.displayDate),
     talkDate: date(p.talkDate),
     issueNumber: int(p.issueNumber),
@@ -75,7 +76,6 @@ function teachingColumns(p: z.infer<typeof contentPostSchema>) {
 }
 
 const TEACHING_KEYS = [
-  "format",
   "displayDate",
   "talkDate",
   "issueNumber",

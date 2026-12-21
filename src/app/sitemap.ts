@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/lib/i18n/config";
 import { db } from "@/lib/db";
+import { isOtherFormat } from "@/lib/content-format";
 import { contentPostPath } from "@/lib/content-path";
 
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://msbjapan.org";
@@ -83,7 +84,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const teachings = await db.contentPost.findMany({
     where: {
       status: "PUBLISHED",
-      OR: [{ type: "TEACHING" }, { format: { not: null } }],
+      OR: [
+        { type: "TEACHING" },
+        { format: { in: ["DHARMA_ARTICLE", "MSBJ_LINK"] } },
+      ],
       AND: [
         { OR: [{ publishedAt: { lte: new Date() } }, { publishedAt: null }] },
       ],
@@ -105,7 +109,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const locale of locales) {
       if (
         locale === "en" &&
-        teaching.format &&
+        !isOtherFormat(teaching.format) &&
         !(teaching.titleEn && teaching.bodyEn)
       ) {
         continue;

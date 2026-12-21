@@ -54,6 +54,16 @@ The Vercel build runs only `prisma generate && next build`. It applies no migrat
    - one Stripe test-mode checkout path only if test keys are in use (no real payments);
    - admin sign-in.
 
+## Content format OTHER / その他 (2026-12-21)
+
+Order matters: the previous code throws when it reads a row whose format is `OTHER`.
+
+1. Before the deploy, run `prisma/migrations/20261221000000_content_format_other/migration.sql` with `prisma db execute`. It only adds the enum value.
+2. Deploy the code. It treats posts without a format as `OTHER`.
+3. After the deploy is live, run `prisma/migrations/20261221001000_content_format_backfill/migration.sql`. It sets every post without a format to `OTHER` and makes that the default.
+
+To roll the code back, first run the backfill's `down.sql`.
+
 ## 3. Rollback
 
 - **Code:** promote the previous production deployment in Vercel. The old code ignores the new columns and tables, so the database can stay as it is.

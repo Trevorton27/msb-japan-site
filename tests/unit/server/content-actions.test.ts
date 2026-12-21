@@ -6,6 +6,7 @@ import path from "node:path";
 // action that changes what they list must revalidate them.
 
 const revalidatePath = vi.fn();
+const create = vi.fn();
 const update = vi.fn();
 const remove = vi.fn();
 
@@ -19,14 +20,20 @@ vi.mock("@/lib/auth/rbac", () => ({
 vi.mock("@/lib/db", () => ({
   db: {
     contentPost: {
+      create: (...args: unknown[]) => create(...args),
+      findUnique: vi.fn(),
       update: (...args: unknown[]) => update(...args),
       delete: (...args: unknown[]) => remove(...args),
     },
   },
 }));
 
-const { updatePostStatus, deleteContentPost } =
-  await import("@/server/actions/content");
+const {
+  createContentPost,
+  updateContentPost,
+  updatePostStatus,
+  deleteContentPost,
+} = await import("@/server/actions/content");
 
 // Route patterns (file structure), not URLs: with "layout", a URL such as
 // "/ja/blog" matches nothing and the public page stays stale.
@@ -67,4 +74,32 @@ describe("revalidated route patterns", () => {
       expect(existsSync(path.join("src/app", route as string))).toBe(true);
     }
   });
+});
+
+describe("every post needs a format", () => {
+  const post = {
+    slugJa: "テスト",
+    titleJa: "テスト",
+    type: "TEACHING" as const,
+    status: "PUBLISHED" as const,
+  };
+
+  it.each([undefined, "", "NONE"])("rejects %j", async (format) => {
+    const data = { ...post, format } as never;
+    await expect(createContentPost(data)).rejects.toThrow();
+    await expect(updateContentPost("post_1", data)).rejects.toThrow();
+    expect(create).not.toHaveBeenCalled();
+    expect(update).not.toHaveBeenCalled();
+  });
+
+  it.each(["DHARMA_ARTICLE", "MSBJ_LINK", "OTHER"] as const)(
+    "saves %s",
+    async (format) => {
+      create.mockResolvedValue({ id: "post_1" });
+      await createContentPost({ ...post, format });
+      await updateContentPost("post_1", { ...post, format });
+      expect(create.mock.calls[0]![0].data.format).toBe(format);
+      expect(update.mock.calls[0]![0].data.format).toBe(format);
+    }
+  );
 });

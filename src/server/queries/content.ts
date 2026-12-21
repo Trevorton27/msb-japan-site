@@ -7,9 +7,6 @@ import type {
   TeachingFormat,
 } from "@prisma/client";
 
-/** Admin list filter: a teaching format, or NONE for posts without one. */
-export type AdminFormatFilter = TeachingFormat | "NONE";
-
 export async function getPublishedPosts(filters?: {
   type?: ContentType;
   teacherId?: string;
@@ -45,14 +42,17 @@ export async function getPostBySlug(slug: string, locale: "ja" | "en") {
 export async function getAllPostsAdmin(filters?: {
   type?: ContentType;
   status?: ContentStatus;
-  format?: AdminFormatFilter;
+  format?: TeachingFormat;
   search?: string;
 }) {
   const where: Record<string, unknown> = {};
 
   if (filters?.type) where.type = filters.type;
-  if (filters?.format) {
-    where.format = filters.format === "NONE" ? null : filters.format;
+  if (filters?.format === "OTHER") {
+    // Rows saved before OTHER existed have no format. AND: search uses OR.
+    where.AND = [{ OR: [{ format: "OTHER" }, { format: null }] }];
+  } else if (filters?.format) {
+    where.format = filters.format;
   }
   if (filters?.status) where.status = filters.status;
   if (filters?.search) {

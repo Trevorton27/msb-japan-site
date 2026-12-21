@@ -361,7 +361,7 @@ async function main() {
         where: {
           slugJa: { in: [...slugs] },
           status: "REVIEW",
-          format: { not: null },
+          format: { in: ["DHARMA_ARTICLE", "MSBJ_LINK"] },
         },
       });
       for (const p of toPublish) {

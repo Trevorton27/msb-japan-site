@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { isValidLocale, type Locale } from "@/lib/i18n/config";
+import { decodeSlug } from "@/lib/slug-param";
 import { getPostBySlug } from "@/server/queries/content";
 import { teachingsCopy } from "@/content/tpl/teachings";
 import {
@@ -19,7 +20,7 @@ async function load(params: Props["params"]) {
   if (teaching) return { ...teaching, kind: "article" as const };
   const { locale, slug } = await params;
   if (!isValidLocale(locale)) return null;
-  const post = await getPostBySlug(decodeURIComponent(slug), locale);
+  const post = await getPostBySlug(decodeSlug(slug), locale);
   if (!post || post.type !== "BLOG") return null;
   return { locale, post, kind: "blog" as const };
 }

@@ -1,15 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getDictionary } from "@/lib/i18n/dictionaries";
 import { isValidLocale, type Locale } from "@/lib/i18n/config";
 import { getOtherPublishedPosts, getTopics } from "@/server/queries/teachings";
 import { teachingsCopy } from "@/content/tpl/teachings";
 import { TplPageHero } from "@/components/tpl/simple-page";
 
 // Template v1 "教えに触れる" landing (site/wisdom.html). Topics are Topic rows.
-// Other published posts (legacy pages, audio, video) stay listed after the
-// template sections (data-tpl-extra) and keep their /teachings/[slug] pages.
+// Published posts with the OTHER format (legacy pages, audio, video) are listed
+// under その他 / Other after the template sections (data-tpl-extra) and keep their /teachings/[slug] pages.
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -26,8 +25,8 @@ export default async function TeachingsPage({ params }: Props) {
   const { locale } = await params;
   if (!isValidLocale(locale)) notFound();
   const en = locale === "en";
-  const t = teachingsCopy(locale as Locale).landing;
-  const dict = await getDictionary(locale as Locale);
+  const copy = teachingsCopy(locale as Locale);
+  const t = copy.landing;
   const [topics, others] = await Promise.all([
     getTopics(),
     getOtherPublishedPosts(locale, {
@@ -72,6 +71,15 @@ export default async function TeachingsPage({ params }: Props) {
                 </p>
               </li>
             ))}
+            {otherPosts.length > 0 && (
+              <li data-tpl-extra="">
+                <h3>
+                  <a href="#other">
+                    {copy.formatLabel.OTHER} <span aria-hidden="true">→</span>
+                  </a>
+                </h3>
+              </li>
+            )}
           </ul>
         </section>
         <section>
@@ -88,7 +96,7 @@ export default async function TeachingsPage({ params }: Props) {
         </section>
         {otherPosts.length > 0 && (
           <section id="other" data-tpl-extra="">
-            <h2>{dict.common?.teachings}</h2>
+            <h2>{copy.formatLabel.OTHER}</h2>
             <ul className="related">
               {otherPosts.map((p) => (
                 <li key={p.id}>
