@@ -54,6 +54,16 @@ const labels = {
     formatMsbjLink: "MSBJリンク",
     formatNone: "その他",
     allFormats: "すべての形式",
+    deleting: "削除中...",
+    deleteFailed: "削除できませんでした。",
+    deletePostTitle: "この投稿を削除しますか？",
+    deletePostBody:
+      "公開ページからも削除されます。この操作は取り消せません。下書きに戻すかアーカイブするだけなら、上のステータスボタンを使ってください。",
+    deleteProductTitle: "この商品を削除しますか？",
+    deleteProductBody:
+      "ストアから削除され、すべてのバリエーションも削除されます。この操作は取り消せません。",
+    productHasOrders:
+      "注文履歴があるため、この商品は削除できません。代わりに「Active」のチェックを外して非表示にしてください。",
     author: "著者",
     updated: "更新日",
     noContent: "コンテンツはまだありません。",
@@ -237,6 +247,16 @@ const labels = {
     formatMsbjLink: "MSBJ Link",
     formatNone: "Other",
     allFormats: "All Formats",
+    deleting: "Deleting...",
+    deleteFailed: "Could not delete.",
+    deletePostTitle: "Delete this post?",
+    deletePostBody:
+      "It will also be removed from the public site. This cannot be undone. To take it off the site without deleting it, use the status buttons above to archive it or return it to draft.",
+    deleteProductTitle: "Delete this product?",
+    deleteProductBody:
+      "It will be removed from the store, along with all its variants. This cannot be undone.",
+    productHasOrders:
+      "This product has orders, so it cannot be deleted. Untick \"Active\" to hide it from the store instead.",
     author: "Author",
     updated: "Updated",
     noContent: "No content posts yet.",

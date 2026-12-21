@@ -380,7 +380,15 @@ The **Teaching** box at the bottom of the form controls where a teaching appears
 
 1. Click **Edit** next to any content item.
 2. Modify the fields as needed.
-3. Click **Save**.
+3. Click **Update Post**.
+
+### Deleting Content
+
+1. Open the post with **Edit**.
+2. Click **Delete** at the top right of the page.
+3. Confirm with **Delete** in the dialog.
+
+The post is removed from the dashboard and the public site straight away. **Deleting cannot be undone.** To take a post off the site but keep it, use **Archive** (or return it to draft) instead. Only roles that can edit content see the Delete button.
 
 ### Tips for Content Workflow
 
@@ -529,7 +537,17 @@ To add more variants, click **"Add Variant"**. To remove a variant, click the re
 
 ### Editing a Product
 
-Click **Edit** next to any product to modify its details or manage its variants.
+Click **Edit** next to any product to modify its details or manage its variants, then click **Update Product**.
+
+### Deleting a Product
+
+1. Open the product with **Edit**.
+2. Click **Delete** at the top right of the page.
+3. Confirm with **Delete** in the dialog.
+
+The product and all its variants are removed from the store, and from any shopping carts that held them. **Deleting cannot be undone.**
+
+A product that has ever been ordered **cannot be deleted**, because its orders still refer to it. The dialog says so. Untick **Active** and save instead: the product disappears from the store but its order history stays intact.
 
 ---
 

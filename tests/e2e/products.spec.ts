@@ -68,6 +68,19 @@ test.describe("Products CRUD", () => {
     await expect(page.locator('input[name="slugJa"]')).toHaveValue(SLUG_JA);
   });
 
+  test("6.7a update product saves an edited name", async ({ adminPage: page }) => {
+    test.skip(!productId, "Product not created in 6.5");
+    // Keeps NAME_EN as a prefix, so later tests that match it still do.
+    const edited = `${NAME_EN} edited`;
+    await page.goto(`/admin/products/${productId}`);
+    await page.fill('input[name="nameEn"]', edited);
+    await page.getByRole("button", { name: "Update Product" }).click();
+    await page.waitForURL(/\/admin\/products$/, { timeout: 10_000 });
+    await expect(page.locator("tr").filter({ hasText: edited })).toBeVisible();
+    await page.goto(`/admin/products/${productId}`);
+    await expect(page.locator('input[name="nameEn"]')).toHaveValue(edited);
+  });
+
   test("6.9 active product appears on public shop page", async ({ adminPage: page, browser }) => {
     test.skip(!productId, "Product not created in 6.5");
     // Ensure active checkbox is checked (default)
@@ -138,9 +151,7 @@ test.describe("Products CRUD", () => {
     }
   });
 
-  // The admin edit page has no Delete button: the deleteProduct server action
-  // exists, but no UI calls it. Re-enable once the button is built.
-  test.fixme("6.8 delete product removes it from the list", async ({ adminPage: page }) => {
+  test("6.8 delete product removes it from the list", async ({ adminPage: page }) => {
     test.skip(!productId, "Product not created in 6.5");
     await page.goto(`/admin/products/${productId}`);
     const deleteBtn = page.getByRole("button", { name: /delete/i });
