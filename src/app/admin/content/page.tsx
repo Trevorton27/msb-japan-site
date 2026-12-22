@@ -20,7 +20,7 @@ const statusColors: Record<string, string> = {
 };
 
 const typeLabels: Record<string, string> = {
-  BLOG: "Blog",
+  BLOG: "News / お知らせ",
   TEACHING: "Teaching",
   ARTICLE: "Article",
   AUDIO: "Audio",

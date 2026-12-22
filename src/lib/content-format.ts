@@ -17,3 +17,16 @@ export function isOtherFormat(
 ): format is "OTHER" | null {
   return format === null || format === "OTHER";
 }
+
+/** Prisma filter for posts outside the archive formats (OTHER, or none). */
+export const OTHER_FORMAT_WHERE = {
+  OR: [{ format: "OTHER" as const }, { format: null }],
+};
+
+/** News / お知らせ: blog posts outside the archive formats. */
+export function isNewsPost(post: {
+  type: string;
+  format: TeachingFormat | null;
+}): boolean {
+  return post.type === "BLOG" && isOtherFormat(post.format);
+}

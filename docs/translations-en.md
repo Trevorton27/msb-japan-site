@@ -40,8 +40,8 @@ a reviewer can verify accuracy, tone, and completeness before approval.
 ### [BLOG] Annual teaching audio (MP3) now on sale
 
 - **Status:** PUBLISHED
-- **Japanese URL:** `/ja/blog/onsei-mp3-hanbai`
-- **English URL:** `/en/blog/audio-mp3-on-sale`
+- **Japanese URL:** `/ja/news/onsei-mp3-hanbai`
+- **English URL:** `/en/news/audio-mp3-on-sale`
 
 #### Title
 
@@ -74,8 +74,8 @@ a reviewer can verify accuracy, tone, and completeness before approval.
 ### [BLOG] Japanese edition of It's Up to You published
 
 - **Status:** PUBLISHED
-- **Japanese URL:** `/ja/blog/kokoro-no-kagami-shuppan`
-- **English URL:** `/en/blog/its-up-to-you-published`
+- **Japanese URL:** `/ja/news/kokoro-no-kagami-shuppan`
+- **English URL:** `/en/news/its-up-to-you-published`
 
 #### Title
 
@@ -2999,3 +2999,21 @@ No new translation: the English is the approved outline v11 text (excerpted from
 | 三宝への帰依、敬信、師弟関係、系譜やサンガについて学ぶ。 | Learning about refuge in the Three Jewels, devotion, the teacher–student relationship, the lineage and the sangha. |
 
 Notes: レンチャック is romanized "lenchak". The MSBJ Link page lead (リンポチェの短編法話を日本語で読む。) and intro say the series is in Japanese; translated as written. The 30 teachings themselves have no English yet, so EN teaching lists are empty until translations are added in the admin.
+
+
+### Teachings During Visits to Japan (new program page)
+
+| Japanese | English |
+|---|---|
+| 来日法話 | Teachings During Visits to Japan |
+| 日本で導師から直接教えを受ける機会。 | Opportunities to receive teachings directly from the teachers in Japan. |
+| 来日法話について | About the Teachings During Visits to Japan |
+| ズィガー・コントゥル・リンポチェとドゥンセ・ジャンポール・ノルブが一年おきに交代で来日する予定です。日本で直接教えを受ける機会として、毎年の法話を開催します。 | Dzigar Kongtrul Rinpoche and Dungse Jampal Norbu plan to alternate visits to Japan each year. These annual teachings offer an opportunity to receive teachings directly in Japan. |
+| 各回の導師、法話のテーマ、日程、会場、参加条件および申込み方法は、開催案内をご確認ください。 | Please check each event announcement for the teacher, teaching topic, dates, venue, participation requirements, and registration details. |
+| 来日法話（年次法話会） | Teachings During Visits to Japan (event series) |
+
+### News navigation and empty state
+
+- お知らせ → News
+- お知らせ一覧／一覧へ → All News
+- 現在、お知らせはありません。 → There are no announcements at the moment.

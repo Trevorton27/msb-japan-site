@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import type { ArchiveFormat } from "@/lib/content-format";
+import { OTHER_FORMAT_WHERE, type ArchiveFormat } from "@/lib/content-format";
 import type { Prisma } from "@prisma/client";
 
 // Public reads for the template v1 teaching pages. EN returns only teachings
@@ -78,10 +78,39 @@ export async function getOtherPublishedPosts(
     where: {
       ...(locale === "en" ? { titleEn: { not: null } } : {}),
       status: "PUBLISHED",
-      OR: [{ format: "OTHER" }, { format: null }],
+      ...OTHER_FORMAT_WHERE,
       type: types,
     },
     orderBy: { publishedAt: "desc" },
+  });
+}
+
+/** Published announcements (News / お知らせ), newest first: BLOG posts with
+ *  the OTHER format (or none, for rows saved before it). */
+export async function getPublishedNews(locale: Locale, limit?: number) {
+  return db.contentPost.findMany({
+    where: { AND: [published(locale), { type: "BLOG" }, OTHER_FORMAT_WHERE] },
+    orderBy: [
+      { publishedAt: { sort: "desc", nulls: "last" } },
+      { createdAt: "desc" },
+      { slugJa: "asc" },
+    ],
+    take: limit,
+  });
+}
+
+export async function getNewsBySlug(slug: string, locale: Locale) {
+  return db.contentPost.findFirst({
+    where: {
+      AND: [
+        published(locale),
+        { type: "BLOG" },
+        OTHER_FORMAT_WHERE,
+        locale === "en"
+          ? { OR: [{ slugEn: slug }, { slugJa: slug }] }
+          : { slugJa: slug },
+      ],
+    },
   });
 }
 

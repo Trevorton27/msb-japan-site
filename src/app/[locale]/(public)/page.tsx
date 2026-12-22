@@ -4,15 +4,15 @@ import { notFound } from "next/navigation";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { isValidLocale, type Locale } from "@/lib/i18n/config";
 import { getPublishedBooks } from "@/server/queries/books";
-import { getCurrentDharmaMessage } from "@/server/queries/dharma-messages";
+import { getPublishedNews } from "@/server/queries/teachings";
+import { TplLatestNews } from "@/components/tpl/news";
 import { homeCopy } from "@/content/tpl/home";
 import { TplEntryGrid } from "@/components/tpl/entry-grid";
 import { TplBookGrid, hasVisibleBooks } from "@/components/tpl/book-grid";
 
 // Template v1 home (site/index.html). Markup mirrors the template so its
 // scoped CSS (src/styles/template-v1.css) applies unchanged. Books come from
-// the Book table; the weekly dharma message is DB-driven and sits after the
-// template sections (marked data-tpl-extra, hidden in the visual compare).
+// the Book table; announcements come from published CMS news posts.
 
 export async function generateMetadata({
   params,
@@ -40,34 +40,17 @@ export default async function HomePage({
   const { locale } = await params;
   if (!isValidLocale(locale)) notFound();
 
-  const dict = await getDictionary(locale as Locale);
   const t = homeCopy(locale as Locale);
   const href = (path: string) => `/${locale}${path}`;
 
-  const [books, dharmaMessage] = await Promise.all([
+  const [books, news] = await Promise.all([
     getPublishedBooks(),
-    getCurrentDharmaMessage(),
+    getPublishedNews(locale, 2),
   ]);
   const en = locale === "en";
   const heroLines = en
     ? t.heroLines
     : t.heroLines.flatMap((line) => line.split(/(?<=、)/));
-
-  const quote = dharmaMessage
-    ? en
-      ? dharmaMessage.quoteEn
-      : dharmaMessage.quoteJa
-    : dict.home?.weeklyDharmaQuote;
-  const attribution = dharmaMessage
-    ? en
-      ? dharmaMessage.attributionEn
-      : dharmaMessage.attributionJa
-    : dict.home?.weeklyDharmaAttribution;
-  const source = dharmaMessage
-    ? en
-      ? dharmaMessage.sourceEn
-      : dharmaMessage.sourceJa
-    : null;
 
   return (
     <div className="tpl home">
@@ -91,6 +74,7 @@ export default async function HomePage({
         </div>
       </div>
       <div className="wrap content">
+        <TplLatestNews locale={locale} posts={news} />
         <section>
           <h2>{t.missionTitle}</h2>
           <div className="missions">
@@ -120,7 +104,7 @@ export default async function HomePage({
             ))}
           </div>
           <p>
-            <Link className="text-link" href={href("/participate#japan")}>
+            <Link className="text-link" href={href("/participate/japan")}>
               {t.teachersLink} <Arrow />
             </Link>
           </p>
@@ -163,22 +147,6 @@ export default async function HomePage({
             </Link>
           </p>
         </section>
-        {quote && (
-          <section data-tpl-extra="">
-            <h2>{dict.home?.weeklyDharmaMessage}</h2>
-            <figure className="vision-quote">
-              <blockquote>
-                <p>{quote}</p>
-              </blockquote>
-              {attribution && (
-                <figcaption>
-                  {attribution}
-                  {source && <> ({source})</>}
-                </figcaption>
-              )}
-            </figure>
-          </section>
-        )}
       </div>
     </div>
   );

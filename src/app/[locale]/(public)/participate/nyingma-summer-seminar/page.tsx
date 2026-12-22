@@ -1,9 +1,11 @@
 import { nyingmaSummerSeminarCopy } from "@/content/tpl/participate";
-import {
-  tplStaticMetadata,
-  tplStaticPage,
-} from "@/components/tpl/static-route";
+import { tplStaticMetadata } from "@/components/tpl/static-route";
+import { tplScheduledPage } from "@/components/tpl/scheduled-route";
+import { NYINGMA_SUMMER_SEMINAR_SERIES } from "@/lib/event-series";
 
-// Template v1 site/nyingma-summer-seminar.html, static copy.
 export const generateMetadata = tplStaticMetadata(nyingmaSummerSeminarCopy);
-export default tplStaticPage(nyingmaSummerSeminarCopy);
+export default tplScheduledPage(
+  nyingmaSummerSeminarCopy,
+  NYINGMA_SUMMER_SEMINAR_SERIES.slugJa,
+  "japan-study"
+);

@@ -38,6 +38,8 @@ const {
 // Route patterns (file structure), not URLs: with "layout", a URL such as
 // "/ja/blog" matches nothing and the public page stays stale.
 const PUBLIC_PATHS = [
+  ["/[locale]/(public)", "page"],
+  ["/[locale]/(public)/news", "layout"],
   ["/[locale]/(public)/blog", "layout"],
   ["/[locale]/(public)/teachings", "layout"],
 ];

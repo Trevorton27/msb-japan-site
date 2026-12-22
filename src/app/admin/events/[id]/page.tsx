@@ -1,6 +1,6 @@
 import { requirePermission } from "@/lib/auth/rbac";
 import { PERMISSIONS } from "@/lib/auth/permissions";
-import { getEventById } from "@/server/queries/events";
+import { getEventById, getEventSeriesOptions } from "@/server/queries/events";
 import { notFound } from "next/navigation";
 import { EventForm } from "@/components/admin/event-form";
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +14,10 @@ export default async function EditEventPage({
 }) {
   await requirePermission(PERMISSIONS.EVENTS_MANAGE);
   const { id } = await params;
-  const event = await getEventById(id);
+  const [event, seriesOptions] = await Promise.all([
+    getEventById(id),
+    getEventSeriesOptions(),
+  ]);
 
   if (!event) notFound();
 
@@ -125,7 +128,7 @@ export default async function EditEventPage({
         registrations={currentMemberRegistrations}
       />
 
-      <EventForm initialData={initialData} />
+      <EventForm initialData={initialData} seriesOptions={seriesOptions} />
     </div>
   );
 }

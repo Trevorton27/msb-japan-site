@@ -126,6 +126,7 @@ export const shedraCopy: TplPageCopy = {
     },
     sections: [
       {
+        id: "shedra",
         title: "仏教の古典に基づく毎年の学び",
         blocks: [
           {
@@ -169,6 +170,7 @@ export const shedraCopy: TplPageCopy = {
     },
     sections: [
       {
+        id: "shedra",
         title: "Annual study based on the classical Buddhist texts",
         blocks: [
           {
@@ -234,6 +236,7 @@ export const nyingmaSummerSeminarCopy: TplPageCopy = {
         ],
       },
       {
+        id: "japan-study",
         title: "日本での学び方",
         blocks: [
           {
@@ -288,6 +291,7 @@ export const nyingmaSummerSeminarCopy: TplPageCopy = {
         ],
       },
       {
+        id: "japan-study",
         title: "How We Study in Japan",
         blocks: [
           {
@@ -302,6 +306,84 @@ export const nyingmaSummerSeminarCopy: TplPageCopy = {
               label: "Sessions in Japan and registration",
               href: "/participate#upcoming",
             },
+          },
+        ],
+      },
+    ],
+  },
+};
+
+// Japan visit page: dates, teacher and program details are managed as events.
+export const japanTeachingsCopy: TplPageCopy = {
+  ja: {
+    hero: {
+      titleLines: ["来日法話"],
+      lead: "日本で導師から直接教えを受ける機会。",
+      image: {
+        src: "/images/tpl/annual.jpg",
+        alt: "法話の席に座るズィガー・コントゥル・リンポチェ",
+      },
+    },
+    sections: [
+      {
+        id: "japan-teachings",
+        title: "来日法話について",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              "ズィガー・コントゥル・リンポチェとドゥンセ・ジャンポール・ノルブが一年おきに交代で来日する予定です。日本で直接教えを受ける機会として、毎年の法話を開催します。",
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              "各回の導師、法話のテーマ、日程、会場、参加条件および申込み方法は、開催案内をご確認ください。",
+            ],
+          },
+          {
+            kind: "related",
+            links: [
+              { label: "導師と伝承", href: "/teachers" },
+              { label: "学びと参加", href: "/participate" },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  en: {
+    hero: {
+      titleLines: ["Teachings During Visits to Japan"],
+      lead: "Opportunities to receive teachings directly from the teachers in Japan.",
+      image: {
+        src: "/images/tpl/annual.jpg",
+        alt: "Dzigar Kongtrul Rinpoche seated to give a teaching",
+      },
+    },
+    sections: [
+      {
+        id: "japan-teachings",
+        title: "About the Teachings During Visits to Japan",
+        blocks: [
+          {
+            kind: "p",
+            parts: [
+              "Dzigar Kongtrul Rinpoche and Dungse Jampal Norbu plan to alternate visits to Japan each year. These annual teachings offer an opportunity to receive teachings directly in Japan.",
+            ],
+          },
+          {
+            kind: "p",
+            parts: [
+              "Please check each event announcement for the teacher, teaching topic, dates, venue, participation requirements, and registration details.",
+            ],
+          },
+          {
+            kind: "related",
+            links: [
+              { label: "Teachers and Lineage", href: "/teachers" },
+              { label: "Study and Participation", href: "/participate" },
+            ],
           },
         ],
       },

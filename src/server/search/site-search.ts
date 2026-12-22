@@ -1,5 +1,6 @@
 import { db } from "@/lib/db";
-import { contentPostPath } from "@/lib/content-path";
+import { isNewsPost, OTHER_FORMAT_WHERE } from "@/lib/content-format";
+import { contentPostPath, SUPERSEDED_TEACHING_SLUGS } from "@/lib/content-path";
 import type { Locale } from "@/lib/i18n/config";
 
 export type SearchGroup =
@@ -38,6 +39,7 @@ const STATIC_PATHS = [
   "/lineage-training",
   "/participate",
   "/participate/practice",
+  "/participate/japan",
   "/participate/shedra",
   "/participate/nyingma-summer-seminar",
   "/life-release",
@@ -48,6 +50,7 @@ const STATIC_PATHS = [
   "/teachings",
   "/teachings/msbj-link",
   "/blog",
+  "/news",
   "/books",
   "/videos",
   "/shop",
@@ -248,13 +251,23 @@ export async function searchSite(
     db.contentPost.findMany({
       where: {
         status: "PUBLISHED",
+        slugJa: { notIn: SUPERSEDED_TEACHING_SLUGS },
         AND: [
           { OR: [{ publishedAt: { lte: now } }, { publishedAt: null }] },
           en
             ? anyOf("titleEn", "excerptEn", "bodyEn")
             : anyOf("titleJa", "excerptJa", "bodyJa"),
         ],
-        ...(en ? { slugEn: { not: null }, titleEn: { not: null } } : {}),
+        ...(en ? {
+          titleEn: { not: null },
+          OR: [
+            { type: "BLOG", ...OTHER_FORMAT_WHERE, bodyEn: { not: null } },
+            {
+              NOT: { type: "BLOG", ...OTHER_FORMAT_WHERE },
+              slugEn: { not: null },
+            },
+          ],
+        } : {}),
       },
       take: 50,
     }),
@@ -320,7 +333,7 @@ export async function searchSite(
     })),
     ...posts.map((p) => {
       return {
-        group: "teachings" as const,
+        group: isNewsPost(p) ? ("pages" as const) : ("teachings" as const),
         title: en ? p.titleEn! : p.titleJa,
         href: contentPostPath(locale, p),
         text: htmlToText(

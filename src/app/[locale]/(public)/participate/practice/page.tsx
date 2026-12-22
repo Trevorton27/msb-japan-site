@@ -1,9 +1,11 @@
 import { practiceCopy } from "@/content/tpl/participate";
-import {
-  tplStaticMetadata,
-  tplStaticPage,
-} from "@/components/tpl/static-route";
+import { tplStaticMetadata } from "@/components/tpl/static-route";
+import { tplScheduledPage } from "@/components/tpl/scheduled-route";
+import { MONTHLY_ZAZEN_SERIES } from "@/lib/event-series";
 
-// Template v1 site/practice.html, static copy.
 export const generateMetadata = tplStaticMetadata(practiceCopy);
-export default tplStaticPage(practiceCopy);
+export default tplScheduledPage(
+  practiceCopy,
+  MONTHLY_ZAZEN_SERIES.slugJa,
+  "zazen"
+);

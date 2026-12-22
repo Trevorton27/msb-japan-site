@@ -22,8 +22,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: t.title, description: t.lead };
 }
 
-const MAX_EVENTS = 6;
-
 function eventDate(date: Date, locale: Locale) {
   return new Intl.DateTimeFormat(locale === "en" ? "en-US" : "ja-JP", {
     timeZone: "Asia/Tokyo",
@@ -41,9 +39,7 @@ export default async function ParticipatePage({ params }: Props) {
     getPublishedEvents(),
     getDictionary(locale),
   ]);
-  const shown = events
-    .filter((e) => locale === "ja" || e.titleEn)
-    .slice(0, MAX_EVENTS);
+  const shown = events.filter((e) => locale === "ja" || (e.titleEn && e.slugEn));
 
   const list =
     shown.length > 0 ? (

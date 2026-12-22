@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isValidLocale, type Locale } from "@/lib/i18n/config";
 import { getOtherPublishedPosts, getTopics } from "@/server/queries/teachings";
+import { SUPERSEDED_TEACHING_SLUGS } from "@/lib/content-path";
 import { teachingsCopy } from "@/content/tpl/teachings";
 import { TplPageHero } from "@/components/tpl/simple-page";
 
@@ -12,8 +13,8 @@ import { TplPageHero } from "@/components/tpl/simple-page";
 
 type Props = { params: Promise<{ locale: string }> };
 
-// Legacy index posts replaced by /blog and /teachings/msbj-link.
-const SUPERSEDED = new Set(["dharma-article", "msbj-link"]);
+// Legacy pages that now redirect elsewhere (see content-path.ts).
+const SUPERSEDED = new Set(SUPERSEDED_TEACHING_SLUGS);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
