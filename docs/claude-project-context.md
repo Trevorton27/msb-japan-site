@@ -32,7 +32,7 @@ The app has three parts:
 | Payments | Stripe Checkout for donations (one-time or monthly) and shop orders, with a webhook at `/api/webhooks/stripe` |
 | Email | Brevo (`@getbrevo/brevo`) for transactional email |
 | Calendar | Google Calendar API (`googleapis`) to push events to each connected user's calendar; ICS download per event |
-| AI | Anthropic SDK: an admin dashboard assistant on `claude-opus-5-5` |
+| AI | Anthropic SDK: an admin dashboard assistant on `claude-haiku-5-5` |
 | Social | Meta Graph API (Facebook/Instagram), with a mock provider when it isn't configured |
 | Analytics | Vercel Web Analytics (`<Analytics />`), queried through the Vercel REST API for `/admin/analytics`. DB-backed analytics was removed to save Neon compute |
 | Testing | Vitest + Testing Library + jsdom (unit); Playwright (e2e) |
@@ -249,7 +249,7 @@ Still routed but not in the main nav: `/start`, `/gatherings`, `/member-programs
 
 **Site search.** `/search` covers static pages (by indexing the rendered `<main>` text) and DB content: teachings, events, books, videos and products.
 
-**Admin assistant.** A chat widget in the admin layout streams answers from `/api/admin/assistant` (model `claude-opus-5-5`). Its knowledge is built at runtime from `docs/admin dashboard user's manual.md` and the admin pages, components, server actions, permissions, labels and schemas. Those paths must be listed in `outputFileTracingIncludes` in `next.config.ts`. It requires `ANTHROPIC_API_KEY` and is available only to staff (non-portal) roles.
+**Admin assistant.** A chat widget in the admin layout streams answers from `/api/admin/assistant` (model `claude-haiku-5-5`). Its knowledge is built at runtime from `docs/admin dashboard user's manual.md` and the admin pages, components, server actions, permissions, labels and schemas. Those paths must be listed in `outputFileTracingIncludes` in `next.config.ts`. It requires `ANTHROPIC_API_KEY` and is available only to staff (non-portal) roles.
 
 **Redirects.** Admin-managed redirects (the `Redirect` table) support loop detection and CSV import. Old BiND `.html` URLs are redirected permanently in `next.config.ts` from `prisma/seed-data/legacy-content.ts`.
 

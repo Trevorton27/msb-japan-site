@@ -84,11 +84,11 @@ export async function POST(request: Request) {
   ].join("\n");
 
   const stream = client.beta.messages.stream({
-    model: "claude-opus-5-5",
+    // Haiku has no server-side refusal fallback; a refusal shows the
+    // "couldn't answer" message below.
+    model: "claude-haiku-5-5",
     max_tokens: 16000,
     output_config: { effort: "medium" },
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
     system: [
       {
         type: "text",
