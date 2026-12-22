@@ -6,6 +6,10 @@ import { PERMISSIONS } from "@/lib/auth/permissions";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import {
+  PROGRAM_EVENT_SERIES,
+  newProgramSeriesId,
+} from "@/lib/event-series";
+import {
   syncEventToAllRelevantUsers,
   deleteEventFromAllRelevantUsers,
 } from "@/server/google-calendar/syncService";
@@ -37,6 +41,21 @@ const eventSchema = z.object({
 
 export type EventFormValues = z.infer<typeof eventSchema>;
 
+async function resolveSeriesId(seriesId?: string) {
+  const program = PROGRAM_EVENT_SERIES.find(
+    (item) => newProgramSeriesId(item.slugJa) === seriesId
+  );
+  if (!program) return seriesId || null;
+
+  const series = await db.eventSeries.upsert({
+    where: { slugJa: program.slugJa },
+    create: program,
+    update: {},
+    select: { id: true },
+  });
+  return series.id;
+}
+
 export async function createEvent(data: EventFormValues) {
   await requirePermission(PERMISSIONS.EVENTS_MANAGE);
 
@@ -55,7 +74,7 @@ export async function createEvent(data: EventFormValues) {
         : null,
       onlineUrl: parsed.onlineUrl || null,
       imageUrl: parsed.imageUrl || null,
-      seriesId: parsed.seriesId || null,
+      seriesId: await resolveSeriesId(parsed.seriesId),
       venueId: parsed.venueId || null,
       recurrenceRule: parsed.recurrenceRule || null,
     },
@@ -90,7 +109,7 @@ export async function updateEvent(id: string, data: EventFormValues) {
         : null,
       onlineUrl: parsed.onlineUrl || null,
       imageUrl: parsed.imageUrl || null,
-      seriesId: parsed.seriesId || null,
+      seriesId: await resolveSeriesId(parsed.seriesId),
       venueId: parsed.venueId || null,
       recurrenceRule: parsed.recurrenceRule || null,
     },
@@ -127,10 +146,17 @@ export async function deleteEvent(id: string) {
   return { success: true };
 }
 
-/** Public pages that list events: /events and /participate (#upcoming). */
+/** Refresh the event lists, detail pages, and each program schedule. */
 function revalidatePublicEvents() {
-  for (const locale of ["ja", "en"]) {
-    revalidatePath(`/${locale}/events`);
-    revalidatePath(`/${locale}/participate`);
+  for (const route of [
+    "/[locale]/(public)/events",
+    "/[locale]/(public)/events/[slug]",
+    "/[locale]/(public)/participate",
+    "/[locale]/(public)/participate/practice",
+    "/[locale]/(public)/participate/japan",
+    "/[locale]/(public)/participate/shedra",
+    "/[locale]/(public)/participate/nyingma-summer-seminar",
+  ]) {
+    revalidatePath(route, "page");
   }
 }

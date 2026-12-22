@@ -6,7 +6,7 @@ import { isValidLocale } from "@/lib/i18n/config";
 import { notFound, permanentRedirect } from "next/navigation";
 import { isOtherFormat } from "@/lib/content-format";
 import { decodeSlug } from "@/lib/slug-param";
-import { contentPostPath } from "@/lib/content-path";
+import { contentPostPath, legacyTeachingDestination } from "@/lib/content-path";
 import { getPostBySlug } from "@/server/queries/content";
 import { MetaList } from "@/components/public/editorial";
 import { PostBody } from "@/components/public/post-body";
@@ -44,6 +44,8 @@ export default async function TeachingDetailPage({
 }) {
   const { locale, slug } = await params;
   if (!isValidLocale(locale)) notFound();
+  const destination = legacyTeachingDestination(locale, slug);
+  if (destination) permanentRedirect(destination);
 
   const post = await getPostBySlug(decodeSlug(slug), locale as "ja" | "en");
   if (!post) notFound();

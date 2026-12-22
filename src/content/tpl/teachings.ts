@@ -69,6 +69,7 @@ const ja: TeachingsCopy = {
     related: [
       { label: "月例座禅会", href: "/participate/practice#zazen" },
       { label: "シェダで古典を学ぶ", href: "/participate/shedra" },
+      { label: "系譜オンライントレーニング", href: "/lineage-training" },
     ],
   },
   topic: {
@@ -155,6 +156,7 @@ const en: TeachingsCopy = {
         href: "/participate/practice#zazen",
       },
       { label: "Study the Classics in Shedra", href: "/participate/shedra" },
+      { label: "Online Lineage Course", href: "/lineage-training" },
     ],
   },
   topic: {

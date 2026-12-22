@@ -2,11 +2,11 @@ import type { MetadataRoute } from "next";
 import { locales } from "@/lib/i18n/config";
 import { db } from "@/lib/db";
 import { isOtherFormat } from "@/lib/content-format";
-import { contentPostPath } from "@/lib/content-path";
+import { contentPostPath, SUPERSEDED_TEACHING_SLUGS } from "@/lib/content-path";
 
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://msbjapan.org";
 
-const SUPERSEDED_INDEXES = new Set(["dharma-article", "msbj-link"]);
+const SUPERSEDED_INDEXES = new Set(SUPERSEDED_TEACHING_SLUGS);
 
 const staticPages = [
   "",
@@ -17,6 +17,7 @@ const staticPages = [
   "/lineage-training",
   "/participate",
   "/participate/practice",
+  "/participate/japan",
   "/participate/shedra",
   "/participate/nyingma-summer-seminar",
   "/lineage/modern-path",

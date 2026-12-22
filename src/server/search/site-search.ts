@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import { contentPostPath } from "@/lib/content-path";
+import { contentPostPath, SUPERSEDED_TEACHING_SLUGS } from "@/lib/content-path";
 import type { Locale } from "@/lib/i18n/config";
 
 export type SearchGroup =
@@ -38,6 +38,7 @@ const STATIC_PATHS = [
   "/lineage-training",
   "/participate",
   "/participate/practice",
+  "/participate/japan",
   "/participate/shedra",
   "/participate/nyingma-summer-seminar",
   "/life-release",
@@ -248,6 +249,7 @@ export async function searchSite(
     db.contentPost.findMany({
       where: {
         status: "PUBLISHED",
+        slugJa: { notIn: SUPERSEDED_TEACHING_SLUGS },
         AND: [
           { OR: [{ publishedAt: { lte: now } }, { publishedAt: null }] },
           en
