@@ -43,6 +43,7 @@ test.describe.serial("Public pages refresh after admin changes", () => {
     await page.fill("#titleEn", TITLE);
     await page.fill("#slugJa", `revalidation-ja-${TS}`);
     await page.fill("#slugEn", `revalidation-${TS}`);
+    await page.selectOption("#format", "OTHER");
     await page.selectOption('select[name="type"]', "BLOG");
     await page.selectOption('select[name="status"]', "PUBLISHED");
     await page.getByRole("button", { name: "Create Post" }).click();

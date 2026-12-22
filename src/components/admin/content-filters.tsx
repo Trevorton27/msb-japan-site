@@ -42,7 +42,7 @@ export function ContentFilters({ labels }: { labels: AdminLabels }) {
         <option value="">{labels.allFormats}</option>
         <option value="DHARMA_ARTICLE">{labels.formatDharmaArticle}</option>
         <option value="MSBJ_LINK">{labels.formatMsbjLink}</option>
-        <option value="NONE">{labels.formatNone}</option>
+        <option value="OTHER">{labels.formatOther}</option>
       </select>
 
       <select

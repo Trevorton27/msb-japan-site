@@ -47,7 +47,7 @@ export default async function EditContentPage({
     scheduledAt: post.scheduledAt
       ? post.scheduledAt.toISOString().slice(0, 16)
       : undefined,
-    format: post.format ?? ("" as const),
+    format: post.format ?? ("OTHER" as const),
     displayDate: post.displayDate?.toISOString().slice(0, 10) ?? "",
     talkDate: post.talkDate?.toISOString().slice(0, 10) ?? "",
     issueNumber: post.issueNumber?.toString() ?? "",

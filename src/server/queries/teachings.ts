@@ -1,5 +1,6 @@
 import { db } from "@/lib/db";
-import type { Prisma, TeachingFormat } from "@prisma/client";
+import type { ArchiveFormat } from "@/lib/content-format";
+import type { Prisma } from "@prisma/client";
 
 // Public reads for the template v1 teaching pages. EN returns only teachings
 // with an English title and body (no JA fallback, per AGENTS.md).
@@ -42,7 +43,7 @@ export async function getTeachingsByTopic(topicId: string, locale: Locale) {
 }
 
 export async function getTeachingsByFormat(
-  format: TeachingFormat,
+  format: ArchiveFormat,
   locale: Locale
 ) {
   return db.contentPost.findMany({
@@ -55,7 +56,7 @@ export async function getTeachingsByFormat(
 export async function getTeachingBySlug(
   slug: string,
   locale: Locale,
-  format: TeachingFormat
+  format: ArchiveFormat
 ) {
   return db.contentPost.findFirst({
     where: {
@@ -68,7 +69,7 @@ export async function getTeachingBySlug(
   });
 }
 
-/** Published posts that are not template teachings (legacy pages, audio, video). */
+/** Published posts with the OTHER format (or none, for rows saved before it). */
 export async function getOtherPublishedPosts(
   locale: Locale,
   types: Prisma.ContentPostWhereInput["type"]
@@ -77,7 +78,7 @@ export async function getOtherPublishedPosts(
     where: {
       ...(locale === "en" ? { titleEn: { not: null } } : {}),
       status: "PUBLISHED",
-      format: null,
+      OR: [{ format: "OTHER" }, { format: null }],
       type: types,
     },
     orderBy: { publishedAt: "desc" },
@@ -87,7 +88,7 @@ export async function getOtherPublishedPosts(
 /** Published posts of a series (same seriesJa and format), in series order. */
 export async function getSeries(
   seriesJa: string,
-  format: TeachingFormat,
+  format: ArchiveFormat,
   locale: Locale
 ) {
   return db.contentPost.findMany({

@@ -2966,6 +2966,12 @@ No new translation: the English is the approved outline v11 text (excerpted from
 | 前の記事 | Previous article |
 | 次の記事 | Next article |
 
+#### Content format (app addition, not in the template) — `src/content/tpl/teachings.ts`
+
+| Japanese | English |
+| --- | --- |
+| その他 | Other |
+
 #### Teaching topics (Topic rows) — `scripts/import-template-v1-teachings.ts` (`TOPIC_EN`)
 
 | Japanese (template) | English |

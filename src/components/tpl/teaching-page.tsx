@@ -1,7 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { ContentPost, TeachingFormat } from "@prisma/client";
+import type { ContentPost } from "@prisma/client";
+import type { ArchiveFormat } from "@/lib/content-format";
+import { decodeSlug } from "@/lib/slug-param";
 import { isValidLocale, type Locale } from "@/lib/i18n/config";
 import { getSeries, getTeachingBySlug } from "@/server/queries/teachings";
 import { teachingsCopy } from "@/content/tpl/teachings";
@@ -18,14 +20,10 @@ export type SeriesNav = {
   next?: string;
 };
 
-export async function loadTeaching(params: Params, format: TeachingFormat) {
+export async function loadTeaching(params: Params, format: ArchiveFormat) {
   const { locale, slug } = await params;
   if (!isValidLocale(locale)) return null;
-  const post = await getTeachingBySlug(
-    decodeURIComponent(slug),
-    locale,
-    format
-  );
+  const post = await getTeachingBySlug(decodeSlug(slug), locale, format);
   if (!post) return null;
   let series: SeriesNav | undefined;
   const seriesTitle = locale === "en" ? post.seriesEn : post.seriesJa;
@@ -48,7 +46,7 @@ export async function loadTeaching(params: Params, format: TeachingFormat) {
 
 export async function teachingMetadata(
   params: Params,
-  format: TeachingFormat
+  format: ArchiveFormat
 ): Promise<Metadata> {
   const data = await loadTeaching(params, format);
   if (!data) return {};
@@ -116,7 +114,7 @@ export async function TeachingReadingPage({
   format,
 }: {
   params: Params;
-  format: TeachingFormat;
+  format: ArchiveFormat;
 }) {
   const data = await loadTeaching(params, format);
   if (!data) notFound();

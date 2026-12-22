@@ -1,22 +1,14 @@
 import Link from "next/link";
 import { requirePermission } from "@/lib/auth/rbac";
 import { PERMISSIONS } from "@/lib/auth/permissions";
-import {
-  getAllPostsAdmin,
-  type AdminFormatFilter,
-} from "@/server/queries/content";
+import { CONTENT_FORMATS } from "@/lib/content-format";
+import { getAllPostsAdmin } from "@/server/queries/content";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ContentFilters } from "@/components/admin/content-filters";
 import { getAdminLocale, t } from "@/lib/admin-locale";
 import { getLabels } from "@/lib/admin-labels";
 import type { ContentType, ContentStatus } from "@prisma/client";
-
-const FORMAT_FILTERS: AdminFormatFilter[] = [
-  "DHARMA_ARTICLE",
-  "MSBJ_LINK",
-  "NONE",
-];
 
 const statusColors: Record<string, string> = {
   DRAFT: "bg-gray-100 text-gray-700",
@@ -46,7 +38,7 @@ export default async function AdminContentPage({
     getAllPostsAdmin({
       type: query.type as ContentType | undefined,
       status: query.status as ContentStatus | undefined,
-      format: FORMAT_FILTERS.find((f) => f === query.format),
+      format: CONTENT_FORMATS.find((f) => f === query.format),
       search: query.search,
     }),
     getAdminLocale(),
@@ -92,7 +84,7 @@ export default async function AdminContentPage({
                     ? l.formatDharmaArticle
                     : post.format === "MSBJ_LINK"
                       ? l.formatMsbjLink
-                      : "—"}
+                      : l.formatOther}
                 </td>
                 <td className="px-4 py-3">
                   <Badge
