@@ -3,13 +3,12 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/security/rate-limit";
+import { canUseAssistant } from "@/server/admin-assistant/access";
 import {
   ASSISTANT_INSTRUCTIONS,
-  getAssistantKnowledge,
+  getAssistantContext,
+  getFixedReference,
 } from "@/server/admin-assistant/knowledge";
-
-// Roles that only open the member portal, not the admin dashboard.
-const PORTAL_ONLY_ROLES = new Set(["Member", "Stream Watcher"]);
 
 const requestSchema = z.object({
   locale: z.enum(["ja", "en"]),
@@ -48,7 +47,7 @@ function isAccountError(error: unknown): boolean {
 export async function POST(request: Request) {
   const session = await auth();
   const user = session?.user;
-  if (!user || !user.roles.some((r) => !PORTAL_ONLY_ROLES.has(r))) {
+  if (!user || !canUseAssistant(user.roles)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -72,11 +71,21 @@ export async function POST(request: Request) {
   }
   const { locale, messages } = parsed.data;
 
-  const knowledge = await getAssistantKnowledge();
+  // Retrieve for the latest question, plus the one before it so short
+  // follow-ups ("and how do I delete it?") still find the right material.
+  const userTurns = messages.filter((m) => m.role === "user");
+  const query = userTurns
+    .slice(-2)
+    .map((m) => m.content)
+    .join("\n");
+  const [fixedReference, context] = await Promise.all([
+    getFixedReference(),
+    getAssistantContext(query),
+  ]);
   client ??= new Anthropic();
 
-  // The large, unchanging reference block is cached; the per-user context
-  // comes after the cache breakpoint so it doesn't invalidate it.
+  // The fixed reference block is cached; the per-question excerpts and the
+  // per-user context come after the cache breakpoint so they don't invalidate it.
   const userContext = [
     `Current user's roles: ${user.roles.join(", ") || "(none)"}.`,
     `Current user's permissions: ${user.permissions.join(", ") || "(none)"}.`,
@@ -92,9 +101,10 @@ export async function POST(request: Request) {
     system: [
       {
         type: "text",
-        text: `${ASSISTANT_INSTRUCTIONS}\n\n${knowledge}`,
+        text: `${ASSISTANT_INSTRUCTIONS}\n\n${fixedReference}`,
         cache_control: { type: "ephemeral" },
       },
+      { type: "text", text: context },
       { type: "text", text: userContext },
     ],
     messages,
