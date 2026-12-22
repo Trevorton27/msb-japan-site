@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/lib/i18n/config";
 import { db } from "@/lib/db";
-import { isOtherFormat } from "@/lib/content-format";
+import { isNewsPost, isOtherFormat } from "@/lib/content-format";
 import { contentPostPath, SUPERSEDED_TEACHING_SLUGS } from "@/lib/content-path";
 
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://msbjapan.org";
@@ -31,6 +31,7 @@ const staticPages = [
   "/teachings",
   "/teachings/msbj-link",
   "/blog",
+  "/news",
   "/books",
   "/videos",
   "/contact",
@@ -87,6 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       status: "PUBLISHED",
       OR: [
         { type: "TEACHING" },
+        { type: "BLOG" },
         { format: { in: ["DHARMA_ARTICLE", "MSBJ_LINK"] } },
       ],
       AND: [
@@ -110,7 +112,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const locale of locales) {
       if (
         locale === "en" &&
-        !isOtherFormat(teaching.format) &&
+        (!isOtherFormat(teaching.format) || isNewsPost(teaching)) &&
         !(teaching.titleEn && teaching.bodyEn)
       ) {
         continue;

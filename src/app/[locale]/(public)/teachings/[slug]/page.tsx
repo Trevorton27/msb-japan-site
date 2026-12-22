@@ -4,7 +4,7 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { isValidLocale } from "@/lib/i18n/config";
 import { notFound, permanentRedirect } from "next/navigation";
-import { isOtherFormat } from "@/lib/content-format";
+import { isNewsPost, isOtherFormat } from "@/lib/content-format";
 import { decodeSlug } from "@/lib/slug-param";
 import { contentPostPath, legacyTeachingDestination } from "@/lib/content-path";
 import { getPostBySlug } from "@/server/queries/content";
@@ -31,7 +31,7 @@ export async function generateMetadata({
     title: `${title} — MSB Japan`,
     // Template teachings redirect to their own page (see below); point
     // crawlers there too.
-    ...(!isOtherFormat(post.format)
+    ...(!isOtherFormat(post.format) || isNewsPost(post)
       ? { alternates: { canonical: contentPostPath(locale, post) } }
       : {}),
   };
@@ -51,7 +51,7 @@ export default async function TeachingDetailPage({
   if (!post) notFound();
   // Template teachings (dharma articles, MSBJ Link) have their own pages;
   // send this duplicate URL there.
-  if (!isOtherFormat(post.format))
+  if (!isOtherFormat(post.format) || isNewsPost(post))
     permanentRedirect(contentPostPath(locale, post));
 
   const dict = await getDictionary(locale as Locale);

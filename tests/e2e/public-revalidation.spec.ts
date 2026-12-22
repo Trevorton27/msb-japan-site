@@ -31,12 +31,14 @@ test.describe.serial("Public pages refresh after admin changes", () => {
   const TITLE = `Revalidation Post ${TS}`;
   let postId: string | null = null;
 
-  test("R1 a newly published blog post shows on /blog on the first visit", async ({
+  test("R1 a newly published news post shows on the home and news pages on the first visit", async ({
     adminPage: page,
     browser,
   }) => {
-    await warm(browser, "/ja/blog");
-    await warm(browser, "/en/blog");
+    await warm(browser, "/ja");
+    await warm(browser, "/en");
+    await warm(browser, "/ja/news");
+    await warm(browser, "/en/news");
 
     await page.goto("/admin/content/new");
     await page.fill("#titleJa", `再検証テスト ${TS}`);
@@ -44,6 +46,8 @@ test.describe.serial("Public pages refresh after admin changes", () => {
     await page.fill("#slugJa", `revalidation-ja-${TS}`);
     await page.fill("#slugEn", `revalidation-${TS}`);
     await page.selectOption("#format", "OTHER");
+    await page.fill("#bodyJa", "掲載内容の確認");
+    await page.fill("#bodyEn", "Announcement body");
     await page.selectOption('select[name="type"]', "BLOG");
     await page.selectOption('select[name="status"]', "PUBLISHED");
     await page.getByRole("button", { name: "Create Post" }).click();
@@ -57,8 +61,10 @@ test.describe.serial("Public pages refresh after admin changes", () => {
     expect(postId).toBeTruthy();
 
     for (const [url, text] of [
-      ["/ja/blog", `再検証テスト ${TS}`],
-      ["/en/blog", TITLE],
+      ["/ja", `再検証テスト ${TS}`],
+      ["/en", TITLE],
+      ["/ja/news", `再検証テスト ${TS}`],
+      ["/en/news", TITLE],
     ] as const) {
       const visit = await firstVisit(browser, url);
       await expect(visit.page.getByText(text)).toBeVisible();
@@ -66,12 +72,12 @@ test.describe.serial("Public pages refresh after admin changes", () => {
     }
   });
 
-  test("R2 a deleted blog post is gone from /blog on the first visit", async ({
+  test("R2 a deleted news post is gone from the home and news pages on the first visit", async ({
     adminPage: page,
     browser,
   }) => {
     test.skip(!postId, "Post was not created in R1");
-    await warm(browser, "/en/blog");
+    await warm(browser, "/en/news");
 
     await page.goto(`/admin/content/${postId}`);
     await page.getByRole("button", { name: "Delete" }).click();
@@ -82,9 +88,11 @@ test.describe.serial("Public pages refresh after admin changes", () => {
     await page.waitForURL(/\/admin\/content$/, { timeout: 10_000 });
     postId = null;
 
-    const visit = await firstVisit(browser, "/en/blog");
-    await expect(visit.page.getByText(TITLE)).toHaveCount(0);
-    await visit.close();
+    for (const url of ["/en/news", "/en"]) {
+      const visit = await firstVisit(browser, url);
+      await expect(visit.page.getByText(TITLE)).toHaveCount(0);
+      await visit.close();
+    }
   });
 
   const PRODUCT = `Revalidation Product ${TS}`;

@@ -301,7 +301,7 @@ This section manages all written content on the site -- blog posts, teachings, a
 
 | Type | Description |
 |------|-------------|
-| **Blog** | General blog posts and news |
+| **News / お知らせ** | Announcements, displayed on the News archive and latest two on the homepage when published (existing Blog records are retained). Set the format to **Other**. |
 | **Teaching** | Dharma teachings and talks |
 | **Article** | Long-form articles |
 | **Audio** | Audio recordings (talks, guided meditations, etc.) |
@@ -332,7 +332,7 @@ Content can also be **Archived** at any point, which removes it from the public 
 
 The content list page provides:
 
-- **Filters** at the top to narrow by type, format, status, or search by title. Set the format filter to **Dharma Article** to see the articles listed on the public blog (`/blog`), or to **MSBJ Link** for `/teachings/msbj-link`. **Other** shows posts with no format, such as news posts.
+- **Filters** at the top to narrow by type, format, status, or search by title. Set the format filter to **Dharma Article** to see the articles listed on the public blog (`/blog`), or to **MSBJ Link** for `/teachings/msbj-link`. **Other** shows everything else, such as news posts.
 - A table showing title, type, format, status, author, and last updated date
 - Publishing, archiving or deleting a post updates the public blog and teachings pages straight away
 - Click the **Edit** link to modify any piece of content
@@ -352,7 +352,7 @@ The content list page provides:
 | Excerpt (EN) | No | A short summary in English |
 | Body (JA) | No | The full content in Japanese |
 | Body (EN) | No | The full content in English |
-| Type | Yes | Blog, Teaching, Article, Audio, or Video |
+| Type | Yes | News, Teaching, Article, Audio, or Video |
 | Status | Yes | Draft, Review, Approved, Scheduled, or Published |
 | Teacher/Author | No | Select the teacher or author |
 | Image URL | No | A link to the featured image |
@@ -365,7 +365,7 @@ The **Teaching** box at the bottom of the form controls where a teaching appears
 
 | Field | Required | Description |
 |-------|----------|-------------|
-| Format | No | **Dharma Article** lists the post on the dharma articles page (`/blog`). **MSBJ Link** lists it on `/teachings/msbj-link`. **None** keeps it off both lists. |
+| Format | Yes | **Dharma Article** lists the post on the dharma articles page (`/blog`). **MSBJ Link** lists it on `/teachings/msbj-link`. **Other** keeps it off both lists: a News / お知らせ post then appears on `/news`, and any other type under その他 / Other on `/teachings`. |
 | Display date | No | The date shown on the post and used to sort the lists (newest first) |
 | Talk date | No | The date the talk was given, if different from the display date |
 | Issue number | No | MSBJ Link issue number (digits only) |

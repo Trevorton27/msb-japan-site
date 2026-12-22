@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { isNewsPost, OTHER_FORMAT_WHERE } from "@/lib/content-format";
 import { contentPostPath, SUPERSEDED_TEACHING_SLUGS } from "@/lib/content-path";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -49,6 +50,7 @@ const STATIC_PATHS = [
   "/teachings",
   "/teachings/msbj-link",
   "/blog",
+  "/news",
   "/books",
   "/videos",
   "/shop",
@@ -256,7 +258,16 @@ export async function searchSite(
             ? anyOf("titleEn", "excerptEn", "bodyEn")
             : anyOf("titleJa", "excerptJa", "bodyJa"),
         ],
-        ...(en ? { slugEn: { not: null }, titleEn: { not: null } } : {}),
+        ...(en ? {
+          titleEn: { not: null },
+          OR: [
+            { type: "BLOG", ...OTHER_FORMAT_WHERE, bodyEn: { not: null } },
+            {
+              NOT: { type: "BLOG", ...OTHER_FORMAT_WHERE },
+              slugEn: { not: null },
+            },
+          ],
+        } : {}),
       },
       take: 50,
     }),
@@ -322,7 +333,7 @@ export async function searchSite(
     })),
     ...posts.map((p) => {
       return {
-        group: "teachings" as const,
+        group: isNewsPost(p) ? ("pages" as const) : ("teachings" as const),
         title: en ? p.titleEn! : p.titleJa,
         href: contentPostPath(locale, p),
         text: htmlToText(
