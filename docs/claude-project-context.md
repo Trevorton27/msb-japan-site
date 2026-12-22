@@ -76,7 +76,7 @@ src/
 │   │                                # redirects, settings, social(compose), users, videos
 │   └── api/
 │       ├── auth/[...nextauth]/
-│       ├── admin/assistant/         # streaming Claude chat for staff
+│       ├── admin/assistant/         # streaming Claude chat for staff; search/ = manual search, no model
 │       ├── contact/                 # contact form POST → Brevo
 │       ├── cron/dharma-message/     # weekly publish (CRON_SECRET bearer)
 │       ├── events/[id]/calendar/    # ICS download
@@ -111,7 +111,8 @@ src/
 │   ├── actions/     # "use server" mutations, one file per domain
 │   ├── queries/     # reads, one file per domain
 │   ├── google-calendar/   # googleCalendarClient, syncService, tokenManager
-│   ├── admin-assistant/knowledge.ts   # builds the assistant's context from docs + admin source
+│   ├── admin-assistant/knowledge.ts   # picks the manual sections + admin source for each question
+│   ├── admin-assistant/search.ts      # local BM25 keyword search (English words, Japanese bigrams)
 │   └── search/site-search.ts          # public site search
 ├── dictionaries/    # ja.json, en.json (~390 keys each, kept in parity)
 └── types/next-auth.d.ts
@@ -205,7 +206,7 @@ tests/    unit/ (lib, server, components; 12 files), e2e/ (17 Playwright specs: 
 ### SEO and security
 - Every page has `generateMetadata` with Open Graph data, a canonical URL and `hreflang` alternates. The app also serves `sitemap.ts`, `robots.ts` and Organization JSON-LD.
 - Security headers (CSP, HSTS and others) are set in `src/lib/security/headers.ts` through `next.config.ts`.
-- Rate limiting is in-memory and per instance. It covers the contact form and the assistant (20 requests per minute per user).
+- Rate limiting is in-memory and per instance. It covers the contact form, the assistant (20 requests per minute per user) and the assistant's manual search (60 per minute).
 - The Stripe webhook verifies signatures and dedupes events on `StripeEvent`.
 - Google OAuth tokens are stored encrypted (`ENCRYPTION_SECRET`).
 
@@ -249,7 +250,12 @@ Still routed but not in the main nav: `/start`, `/gatherings`, `/member-programs
 
 **Site search.** `/search` covers static pages (by indexing the rendered `<main>` text) and DB content: teachings, events, books, videos and products.
 
-**Admin assistant.** A chat widget in the admin layout streams answers from `/api/admin/assistant` (model `claude-haiku-5-5`). Its knowledge is built at runtime from `docs/admin dashboard user's manual.md` and the admin pages, components, server actions, permissions, labels and schemas. Those paths must be listed in `outputFileTracingIncludes` in `next.config.ts`. It requires `ANTHROPIC_API_KEY` and is available only to staff (non-portal) roles.
+**Admin assistant.** A chat widget in the admin layout. It works search-first, to keep model calls down:
+1. Each question first goes to `/api/admin/assistant/search`, which searches `docs/admin dashboard user's manual.md` locally (no model call) and returns up to 3 matching sections. The widget shows them with an "Ask the assistant" button.
+2. Only when staff press that button, or nothing in the manual matches, does the widget call `/api/admin/assistant`, which streams an answer from `claude-haiku-5-5`.
+3. That call doesn't send everything. It sends a fixed, cached block (instructions, the manual outline, `admin-labels.ts`, `permissions.ts`), plus the up-to-5 manual sections and up-to-4 admin source files that best match the last two questions (`src/server/admin-assistant/knowledge.ts`). That's about 10–17K tokens, compared with roughly 100K when the whole manual and admin source were sent.
+
+The manual is in English, so Japanese questions are expanded with the English names of the dashboard terms they contain: the admin label table plus a small glossary in `search.ts`. Search quality is checked by `tests/unit/server/admin-assistant-search.test.ts` against the real manual. The files read at runtime must be listed in `outputFileTracingIncludes` in `next.config.ts`. The chat needs `ANTHROPIC_API_KEY` (the manual search doesn't), and both are available only to staff (non-portal) roles.
 
 **Redirects.** Admin-managed redirects (the `Redirect` table) support loop detection and CSV import. Old BiND `.html` URLs are redirected permanently in `next.config.ts` from `prisma/seed-data/legacy-content.ts`.
 
@@ -314,5 +320,5 @@ Setup: `pnpm install`, then `cp .env.sample .env.local` and fill it in, then `pn
 - Store money as integer JPY.
 - Keep webhook handlers idempotent and signature-verified.
 - Never commit secrets. Never seed production. Ask before deleting routes or data, and prefer redirects.
-- When admin features change, update `docs/admin dashboard user's manual.md` so the admin assistant stays accurate. Add any new source path it reads to `outputFileTracingIncludes`.
+- When admin features change, update `docs/admin dashboard user's manual.md` so the admin assistant stays accurate. Keep its `##`/`###`/`####` headings descriptive: the manual search splits on them and weights heading words. If staff often ask a Japanese term the search misses, add it to the glossary in `src/server/admin-assistant/search.ts`. Add any new source path it reads to `outputFileTracingIncludes`.
 - Gates before committing: `pnpm lint`, `pnpm tsc --noEmit`, `pnpm test`, and `pnpm test:e2e` for nav and flow changes.

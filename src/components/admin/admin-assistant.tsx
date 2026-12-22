@@ -2,18 +2,38 @@
 
 import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { MessageCircleQuestionIcon, SendIcon, RotateCcwIcon, XIcon } from "lucide-react";
+import {
+  BookOpenIcon,
+  MessageCircleQuestionIcon,
+  RotateCcwIcon,
+  SendIcon,
+  SparklesIcon,
+  XIcon,
+} from "lucide-react";
 import {
   subscribeAdminLocale,
   getAdminLocaleSnapshot,
   getAdminLocaleServerSnapshot,
 } from "@/lib/admin-locale-store";
 import type { AssistantStreamEvent } from "@/app/api/admin/assistant/route";
+import type { ManualSearchResult } from "@/app/api/admin/assistant/search/route";
 
-interface ChatMessage {
+/** What the widget shows. Manual results are shown but never sent to the model. */
+type ChatItem =
+  | { id: number; kind: "user"; content: string }
+  | { id: number; kind: "reply"; content: string; error?: boolean }
+  | {
+      id: number;
+      kind: "manual";
+      question: string;
+      results: ManualSearchResult[];
+      asked: boolean;
+    };
+
+/** A turn of the conversation the model sees: only questions put to it, and its answers. */
+interface ChatTurn {
   role: "user" | "assistant";
   content: string;
-  error?: boolean;
 }
 
 const labels = {
@@ -25,8 +45,12 @@ const labels = {
     placeholder: "質問を入力（例：新しいイベントの作り方）",
     send: "送信",
     thinking: "考えています…",
+    searching: "マニュアルを検索しています…",
+    fromManual: "ユーザーマニュアル（英語）の該当箇所",
+    notHelpful: "解決しない場合は、アシスタントに質問できます。",
+    ask: "アシスタントに聞く",
     greeting:
-      "こんにちは。管理ダッシュボードの使い方についてご質問ください。日本語でも英語でもお答えします。",
+      "こんにちは。管理ダッシュボードの使い方についてご質問ください。まずユーザーマニュアルから該当する箇所を表示し、それで解決しない場合はアシスタント（AI）がお答えします。日本語でも英語でも質問できます。",
     suggestions: [
       "新しいイベントを作成するには？",
       "お知らせを公開するまでの流れは？",
@@ -43,8 +67,12 @@ const labels = {
     placeholder: "Ask a question (e.g. how do I create an event?)",
     send: "Send",
     thinking: "Thinking…",
+    searching: "Searching the manual…",
+    fromManual: "From the user manual",
+    notHelpful: "Didn't answer your question?",
+    ask: "Ask the assistant",
     greeting:
-      "Hi! Ask me how to do anything in the admin dashboard. I can answer in English or Japanese.",
+      "Hi! Ask how to do anything in the admin dashboard. I'll show the matching parts of the user manual first; if they don't help, the AI assistant can answer. You can ask in English or Japanese.",
     suggestions: [
       "How do I create a new event?",
       "How do I get a blog post published?",
@@ -55,7 +83,7 @@ const labels = {
   },
 } as const;
 
-// ─── Minimal Markdown (bold, inline code, links, lists, paragraphs) ─────────
+// ─── Minimal Markdown (bold, inline code, links, lists, tables, paragraphs) ─
 
 function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
@@ -104,6 +132,8 @@ function Markdown({ text }: { text: string }) {
   const blocks: React.ReactNode[] = [];
   let list: { ordered: boolean; items: string[] } | null = null;
   let paragraph: string[] = [];
+  let table: string[][] | null = null;
+  let code: string[] | null = null;
 
   const flushParagraph = () => {
     if (paragraph.length === 0) return;
@@ -139,9 +169,72 @@ function Markdown({ text }: { text: string }) {
     );
     list = null;
   };
+  const flushTable = () => {
+    if (!table) return;
+    const key = `t${blocks.length}`;
+    const [head, ...rows] = table;
+    blocks.push(
+      <div key={key} className="overflow-x-auto">
+        <table className="w-full border-collapse text-xs">
+          <thead>
+            <tr>
+              {head!.map((cell, i) => (
+                <th key={i} className="border-b px-1.5 py-1 text-left font-semibold dark:border-gray-600">
+                  {renderInline(cell, `${key}-h${i}`)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, r) => (
+              <tr key={r}>
+                {row.map((cell, i) => (
+                  <td key={i} className="border-b px-1.5 py-1 align-top dark:border-gray-600">
+                    {renderInline(cell, `${key}-${r}-${i}`)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+    table = null;
+  };
 
   for (const rawLine of text.split("\n")) {
     const line = rawLine.trimEnd();
+    if (line.startsWith("```")) {
+      if (code) {
+        blocks.push(
+          <pre key={`c${blocks.length}`} className="overflow-x-auto rounded bg-gray-100 p-2 text-xs dark:bg-gray-900">
+            {code.join("\n")}
+          </pre>
+        );
+        code = null;
+      } else {
+        flushParagraph();
+        flushList();
+        flushTable();
+        code = [];
+      }
+      continue;
+    }
+    if (code) {
+      code.push(rawLine);
+      continue;
+    }
+    if (line.startsWith("|")) {
+      flushParagraph();
+      flushList();
+      // Skip the |---|---| row under the header.
+      if (/^\|[\s:|-]+\|$/.test(line)) continue;
+      table ??= [];
+      table.push(line.replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+      continue;
+    }
+    flushTable();
+    if (line.trim() === "---") continue;
     const ordered = line.match(/^\s*\d+[.)]\s+(.*)$/);
     const bullet = line.match(/^\s*[-*•]\s+(.*)$/);
     if (ordered || bullet) {
@@ -161,8 +254,63 @@ function Markdown({ text }: { text: string }) {
   }
   flushParagraph();
   flushList();
+  flushTable();
 
   return <div className="space-y-2">{blocks}</div>;
+}
+
+// ─── Manual results ─────────────────────────────────────────────────────────
+
+function ManualResults({
+  item,
+  labels: l,
+  disabled,
+  onAsk,
+}: {
+  item: Extract<ChatItem, { kind: "manual" }>;
+  labels: (typeof labels)["ja" | "en"];
+  disabled: boolean;
+  onAsk: () => void;
+}) {
+  return (
+    <div className="mr-8 space-y-2 rounded-lg border px-3 py-2 dark:border-gray-600">
+      <p className="flex items-center gap-1.5 text-xs font-medium text-gray-500 dark:text-gray-400">
+        <BookOpenIcon className="h-3.5 w-3.5" aria-hidden="true" />
+        {l.fromManual}
+      </p>
+      <ul className="space-y-1.5">
+        {item.results.map((r) => (
+          <li key={r.id}>
+            <details className="group rounded-md bg-gray-50 px-2 py-1.5 dark:bg-gray-700/60">
+              <summary className="cursor-pointer list-none">
+                <span className="font-medium group-open:underline">{r.title}</span>
+                <span className="mt-0.5 block text-xs text-gray-600 group-open:hidden dark:text-gray-300">
+                  {r.excerpt}
+                </span>
+              </summary>
+              <div className="mt-2 max-h-72 overflow-y-auto border-t pt-2 dark:border-gray-600">
+                <Markdown text={r.body} />
+              </div>
+            </details>
+          </li>
+        ))}
+      </ul>
+      {!item.asked && (
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <span className="text-xs text-gray-600 dark:text-gray-300">{l.notHelpful}</span>
+          <button
+            type="button"
+            onClick={onAsk}
+            disabled={disabled}
+            className="inline-flex items-center gap-1 rounded-full bg-gray-900 px-3 py-1 text-xs text-white disabled:opacity-40 dark:bg-gray-100 dark:text-gray-900"
+          >
+            <SparklesIcon className="h-3.5 w-3.5" aria-hidden="true" />
+            {l.ask}
+          </button>
+        </div>
+      )}
+    </div>
+  );
 }
 
 // ─── Widget ──────────────────────────────────────────────────────────────────
@@ -176,16 +324,20 @@ export function AdminAssistant() {
   const l = labels[locale];
 
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [items, setItems] = useState<ChatItem[]>([]);
   const [input, setInput] = useState("");
-  const [pending, setPending] = useState(false);
+  const [pending, setPending] = useState<"searching" | "asking" | null>(null);
+  // The model's view of the conversation; kept in a ref so a search followed
+  // by an automatic ask in the same call sees the latest value.
+  const conversationRef = useRef<ChatTurn[]>([]);
+  const nextId = useRef(0);
   const abortRef = useRef<AbortController | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
-  }, [messages, pending]);
+  }, [items, pending]);
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
@@ -193,39 +345,87 @@ export function AdminAssistant() {
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
-  async function send(question: string) {
+  const newId = () => nextId.current++;
+
+  /** Search the manual first; call the model only if nothing matches. */
+  async function submit(question: string) {
     const text = question.trim();
     if (!text || pending) return;
 
-    // Earlier failed turns aren't part of the conversation the model sees.
-    const history = messages.filter((m) => !m.error);
-    const outgoing: ChatMessage[] = [...history, { role: "user", content: text }];
-    setMessages([...messages, { role: "user", content: text }]);
+    setItems((prev) => [...prev, { id: newId(), kind: "user", content: text }]);
     setInput("");
-    setPending(true);
+    setPending("searching");
+
+    const controller = new AbortController();
+    abortRef.current = controller;
+    let results: ManualSearchResult[] = [];
+    try {
+      const res = await fetch(
+        `/api/admin/assistant/search?q=${encodeURIComponent(text)}`,
+        { signal: controller.signal }
+      );
+      if (res.ok) results = ((await res.json()) as { results: ManualSearchResult[] }).results;
+    } catch (error) {
+      if ((error as Error).name === "AbortError") return;
+      // Search is only a shortcut: if it fails, ask the model instead.
+    } finally {
+      setPending(null);
+      abortRef.current = null;
+    }
+
+    if (results.length > 0) {
+      setItems((prev) => [
+        ...prev,
+        { id: newId(), kind: "manual", question: text, results, asked: false },
+      ]);
+      return;
+    }
+    await ask(text);
+  }
+
+  /** Put a question to the model and stream its answer. */
+  async function ask(question: string, manualItemId?: number) {
+    if (pending === "asking") return;
+    if (manualItemId !== undefined) {
+      setItems((prev) =>
+        prev.map((it) =>
+          it.id === manualItemId && it.kind === "manual" ? { ...it, asked: true } : it
+        )
+      );
+    }
+    setPending("asking");
+
+    const outgoing: ChatTurn[] = [
+      ...conversationRef.current,
+      { role: "user", content: question },
+    ];
+    const replyId = newId();
+    let reply = "";
+    let failed = false;
 
     const controller = new AbortController();
     abortRef.current = controller;
 
-    const appendToReply = (chunk: string) =>
-      setMessages((prev) => {
-        const last = prev.at(-1);
-        if (last?.role === "assistant" && !last.error) {
-          return [...prev.slice(0, -1), { ...last, content: last.content + chunk }];
+    const appendToReply = (chunk: string) => {
+      reply += chunk;
+      setItems((prev) => {
+        const existing = prev.find((it) => it.id === replyId);
+        if (existing) {
+          return prev.map((it) => (it.id === replyId ? { ...it, content: reply } : it));
         }
-        return [...prev, { role: "assistant", content: chunk }];
+        return [...prev, { id: replyId, kind: "reply", content: reply }];
       });
-    const showError = (message: string) =>
-      setMessages((prev) => [...prev, { role: "assistant", content: message, error: true }]);
+    };
+    const showError = (message: string) => {
+      failed = true;
+      setItems((prev) => [...prev, { id: newId(), kind: "reply", content: message, error: true }]);
+    };
 
     try {
       const res = await fetch("/api/admin/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          locale,
-          messages: outgoing.map(({ role, content }) => ({ role, content })),
-        }),
+        body: JSON.stringify({ locale, messages: outgoing }),
         signal: controller.signal,
       });
 
@@ -251,21 +451,26 @@ export function AdminAssistant() {
           else if (event.type === "error") showError(event.message);
         }
       }
+      // Failed turns aren't part of the conversation the model sees.
+      if (!failed && reply) {
+        conversationRef.current = [...outgoing, { role: "assistant", content: reply }];
+      }
     } catch (error) {
       if ((error as Error).name !== "AbortError") showError(l.failed);
     } finally {
-      setPending(false);
+      setPending(null);
       abortRef.current = null;
     }
   }
 
   function reset() {
     abortRef.current?.abort();
-    setMessages([]);
-    setPending(false);
+    conversationRef.current = [];
+    setItems([]);
+    setPending(null);
   }
 
-  const lastIsStreamingReply = pending && messages.at(-1)?.role === "assistant";
+  const lastIsStreamingReply = pending === "asking" && items.at(-1)?.kind === "reply";
 
   return (
     <>
@@ -311,13 +516,13 @@ export function AdminAssistant() {
 
           <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4 text-sm leading-relaxed" aria-live="polite">
             <div className="rounded-lg bg-gray-100 px-3 py-2 dark:bg-gray-700">{l.greeting}</div>
-            {messages.length === 0 && (
+            {items.length === 0 && (
               <div className="flex flex-col items-start gap-2">
                 {l.suggestions.map((s) => (
                   <button
                     key={s}
                     type="button"
-                    onClick={() => send(s)}
+                    onClick={() => submit(s)}
                     className="rounded-full border px-3 py-1 text-left text-xs text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700"
                   >
                     {s}
@@ -325,27 +530,35 @@ export function AdminAssistant() {
                 ))}
               </div>
             )}
-            {messages.map((m, i) =>
-              m.role === "user" ? (
-                <div key={i} className="ml-8 rounded-lg bg-gray-900 px-3 py-2 whitespace-pre-wrap text-white dark:bg-gray-100 dark:text-gray-900">
-                  {m.content}
+            {items.map((it) =>
+              it.kind === "user" ? (
+                <div key={it.id} className="ml-8 rounded-lg bg-gray-900 px-3 py-2 whitespace-pre-wrap text-white dark:bg-gray-100 dark:text-gray-900">
+                  {it.content}
                 </div>
+              ) : it.kind === "manual" ? (
+                <ManualResults
+                  key={it.id}
+                  item={it}
+                  labels={l}
+                  disabled={pending !== null}
+                  onAsk={() => ask(it.question, it.id)}
+                />
               ) : (
                 <div
-                  key={i}
+                  key={it.id}
                   className={
-                    m.error
+                    it.error
                       ? "mr-8 rounded-lg bg-red-50 px-3 py-2 text-red-700 dark:bg-red-900/30 dark:text-red-300"
                       : "mr-8 rounded-lg bg-gray-100 px-3 py-2 dark:bg-gray-700"
                   }
                 >
-                  <Markdown text={m.content} />
+                  <Markdown text={it.content} />
                 </div>
               )
             )}
             {pending && !lastIsStreamingReply && (
               <div className="mr-8 animate-pulse rounded-lg bg-gray-100 px-3 py-2 text-gray-500 dark:bg-gray-700 dark:text-gray-300">
-                {l.thinking}
+                {pending === "searching" ? l.searching : l.thinking}
               </div>
             )}
           </div>
@@ -353,7 +566,7 @@ export function AdminAssistant() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              send(input);
+              submit(input);
             }}
             className="flex items-end gap-2 border-t p-3 dark:border-gray-700"
           >
@@ -365,7 +578,7 @@ export function AdminAssistant() {
                 // Don't send while a Japanese IME is still composing.
                 if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                   e.preventDefault();
-                  send(input);
+                  submit(input);
                 }
               }}
               rows={2}
@@ -376,7 +589,7 @@ export function AdminAssistant() {
             />
             <button
               type="submit"
-              disabled={pending || !input.trim()}
+              disabled={pending !== null || !input.trim()}
               aria-label={l.send}
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-gray-900 text-white disabled:opacity-40 dark:bg-gray-100 dark:text-gray-900"
             >

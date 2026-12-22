@@ -4,8 +4,8 @@ import { legacyRedirects } from "./prisma/seed-data/legacy-content";
 
 const nextConfig: NextConfig = {
   headers: securityHeaders,
-  // The admin dashboard assistant reads the manual and dashboard source at
-  // runtime (src/server/admin-assistant/knowledge.ts).
+  // The admin dashboard assistant and its manual search read the manual and
+  // dashboard source at runtime (src/server/admin-assistant/knowledge.ts).
   outputFileTracingIncludes: {
     "/api/admin/assistant": [
       "./docs/admin dashboard user's manual.md",
@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
       "./src/lib/auth/permissions.ts",
       "./src/lib/validation/schemas.ts",
     ],
+    // Manual search (search-first) reads only the manual.
+    "/api/admin/assistant/search": ["./docs/admin dashboard user's manual.md"],
   },
   // Preserve inbound links to the old BiND site's .html URLs. The proxy skips
   // paths with a file extension, so these are handled here rather than by the
